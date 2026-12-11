@@ -36,7 +36,7 @@ def lire_json(url, essais=4):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--annee", default="2024")
-    ap.add_argument("--seuil", type=float, default=300, help="en milliers de tonnes : paires plus petites ignorées")
+    ap.add_argument("--seuil", type=float, default=100, help="en milliers de tonnes : paires plus petites ignorées")
     a = ap.parse_args()
     iso2 = {p["iso2"]: p["iso3"] for p in csv.DictReader(open(D / "pays.csv", encoding="utf-8"))}
 
