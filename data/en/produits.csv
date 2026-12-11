@@ -16,7 +16,7 @@ charbon,Coal
 uranium,Uranium
 electricite,Electricity
 ammoniac,Ammonia and hydrogen
-cuivre,Copper (concentrate)
+cuivre,"Copper (concentrate, cathodes)"
 lithium,Lithium
 cobalt,Cobalt
 nickel,Nickel
@@ -34,3 +34,7 @@ solaire,Solar panels
 ferraille,Steel scrap
 plastique,Plastic waste
 edechets,E-waste
+bauxite,Bauxite
+aluminium,Aluminium
+acier,Steel
+electronique,Computers and electronics
