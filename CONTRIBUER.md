@@ -11,6 +11,7 @@
    - `qualite` : `publié`, `converti`, `estimé` ou `extrapolé`, et `methode` dès que ce n'est pas `publié` ;
    - `route` et `sources` : identifiants séparés par des espaces ;
    - `explication` : deux ou trois phrases qui aident à comprendre pourquoi ce flux existe.
-4. **Vérifier** : `python3 scripts/valider.py`, puis regarder le rendu en local.
+4. **Les pays concernés.** Si l'origine ou la destination écrite dans le flux est nouvelle, ajoutez-la à `data/zones.csv` avec les codes ISO à 3 lettres des pays concernés (voir `data/pays.csv`) : c'est ce qui fait apparaître le flux quand on choisit l'un de ces pays.
+5. **Vérifier** : `python3 scripts/valider.py`, puis regarder le rendu en local.
 
 Les longitudes vont de -180 à 180. Une route qui traverse le Pacifique est coupée proprement à l'antiméridien par le code.

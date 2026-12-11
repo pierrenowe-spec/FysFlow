@@ -113,6 +113,8 @@ def main():
                 for p2, brut, v in partenaires_tries(lambda partner, **k: val(partner=partner, indicators="VALUE_IN_EUROS", **k), idx, "partner", **f):
                     if p2 not in i3:
                         continue  # zones confidentielles ou non attribuées (QS, QV…)
+                    if round(v / 1e6, 2) == 0:
+                        break  # triés : le reste est nul aussi
                     lignes.append([code, sens, i3[p2], round(v / 1e6, 2), "M€", round(t(brut)), a.annee, "comext"])
                     gardes += 1
                     if gardes == NB_PARTENAIRES:

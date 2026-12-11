@@ -30,3 +30,8 @@ krChip,The Jakarta Post : exportations sud-coréennes de semi-conducteurs en 202
 icW,"Wikipédia d’après Trade Map : exportations de circuits intégrés par pays, 2024",https://en.wikipedia.org/wiki/List_of_countries_by_integrated_circuit_exports,2026-12-11
 phone,World’s Top Exports : importations américaines de téléphones par pays,https://www.worldstopexports.com/us-imported-mobile-phone-purchases/6219,2026-12-11
 batt,"TechNode : les États-Unis, premier acheteur de batteries chinoises en 2024",https://technode.com/2025/01/27/us-biggest-importer-of-chinese-batteries-for-fifth-straight-year/,2026-12-11
+comext,"Eurostat, Comext (DS-045409) : commerce des pays de l’UE par produit et par partenaire, 2024",https://ec.europa.eu/eurostat/databrowser/view/ds-045409/default/table,2026-12-11
+nrgTiOil,Eurostat (nrg_ti_oil) : importations de pétrole brut par pays d’origine,https://ec.europa.eu/eurostat/databrowser/view/nrg_ti_oil/default/table,2026-12-11
+nrgTiGas,Eurostat (nrg_ti_gas) : importations de gaz naturel par pays d’origine,https://ec.europa.eu/eurostat/databrowser/view/nrg_ti_gas/default/table,2026-12-11
+nrgTiSff,Eurostat (nrg_ti_sff) : importations de houille par pays d’origine,https://ec.europa.eu/eurostat/databrowser/view/nrg_ti_sff/default/table,2026-12-11
+nrgIndId,Eurostat (nrg_ind_id) : taux de dépendance énergétique,https://ec.europa.eu/eurostat/databrowser/view/nrg_ind_id/default/table,2026-12-11

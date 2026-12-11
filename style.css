@@ -112,3 +112,37 @@ svg.sel .fl.hollow{opacity:.12}svg.sel .fl.hollow.on{opacity:1}
 .bar{gap:6px}.grp{gap:6px}
 @media(pointer:coarse){#chips .chip,#modes .chip,.seg button{min-height:40px}}
 @media(max-width:600px){.grp{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;max-width:100%}.grp::-webkit-scrollbar{display:none}.grp .chip,.grp .lab,.grp .tog,.grp .seg{flex:none}#modes{flex-direction:column;align-items:stretch;gap:6px}}
+/* v0.4 : Mon pays */
+:root{--imp:light-dark(#0f6cbd,#5fb0ff);--exp:light-dark(#d1560f,#ff9a4d)}
+#paysbar{margin-top:0}
+.combo{position:relative;display:inline-flex;align-items:center}
+.combo input{font:inherit;font-size:15px;min-height:40px;width:min(300px,70vw);padding:6px 38px 6px 14px;border-radius:999px;border:1px solid var(--edge);background:var(--bg);color:var(--ink)}
+.combo input:focus-visible{outline:3px solid var(--imp);outline-offset:1px}
+.cbt{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:0;background:none;color:var(--mut);font-size:16px;cursor:pointer}
+#pl{position:absolute;z-index:10;top:calc(100% + 4px);left:0;width:min(320px,86vw);max-height:min(360px,60svh);overflow:auto;margin:0;padding:4px 0;list-style:none;background:var(--bg);border:1px solid var(--edge);border-radius:8px;box-shadow:0 8px 24px rgb(0 0 0/.15)}
+#pl li{padding:8px 14px;cursor:pointer;font-size:15px}
+#pl li[role=option]:hover,#pl li[aria-selected=true]{background:var(--soft)}
+#pl .gh{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);cursor:default;padding-top:10px}
+#paysbar .sub{margin-left:6px}
+.land.me{fill:color-mix(in srgb,var(--imp) 45%,var(--land))}
+.land.pt{fill:color-mix(in srgb,var(--imp) 14%,var(--land))}
+#land path{cursor:pointer}
+#land path:hover{fill:color-mix(in srgb,var(--ink) 10%,var(--land))}
+#land path.me:hover{fill:color-mix(in srgb,var(--imp) 55%,var(--land))}
+.arc{fill:none;stroke-linecap:round;opacity:.72}
+.arc.ue{stroke-dasharray:6 5;stroke-linecap:butt}
+.arc.anim{stroke-dasharray:1 9;opacity:.9;animation:run 1.1s linear infinite}
+@media (prefers-reduced-motion:reduce){.arc.anim{display:none}}
+svg.sel .arc{opacity:.12}
+circle.me{fill:var(--imp);stroke:var(--bg)}
+.panel .hl{margin:10px 0}
+.panel .ex{list-style:none;padding:0;margin:4px 0 0;font-size:14px}
+.panel .ex li{padding:2px 0}
+.panel .seg{margin:4px 0 6px}
+.prow{grid-template-columns:minmax(0,1fr) max-content}
+.prow .who{grid-column:1/-1;font-size:13px;color:var(--mut)}
+.prow .import{color:var(--imp)}.prow .export{color:var(--exp)}
+#paysTbl .grp-h th{font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding-top:18px;color:var(--ink)}
+#paysSec .sub{max-width:90ch}
+@media(max-width:600px){#paysbar .sub{display:none}#paysTbl .grp-h{display:block}}
+svg.paysmode:not(.sel) .fl{opacity:.35}svg.paysmode:not(.sel) .fl.anim{opacity:0}
