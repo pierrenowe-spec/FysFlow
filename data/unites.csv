@@ -6,3 +6,4 @@ Gm³,milliards de mètres cubes de gaz,tonnage,0.735,"équivalent GNL : 1 Gm³ �
 Md$,milliards de dollars par an,valeur,1,"valeur en douane : ce qui est payé, pas ce qui pèse"
 M EVP,millions de conteneurs « équivalent vingt pieds » par an,conteneurs,1,1 EVP = une boîte de 6 m ; un conteneur de 12 m compte pour 2
 M sacs,millions de sacs de café de 60 kg,tonnage,0.06,café : 1 sac = 60 kg
+GW,gigawatts de panneaux solaires (puissance crête) par an,puissance,1,"les fabricants et les douanes comptent les panneaux en puissance : 1 GW ≈ 1,7 million de panneaux de 600 W"

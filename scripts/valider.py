@@ -12,7 +12,7 @@ sources = {s["id"]: s for s in lire("sources.csv")}
 unites = {u["unite"]: u for u in lire("unites.csv")}
 transports = {t["id"] for t in lire("transports.csv")}
 QUALITES = {"publié", "converti", "estimé", "extrapolé"}
-MESURES = {"tonnage", "valeur", "conteneurs"}
+MESURES = {"tonnage", "valeur", "conteneurs", "puissance"}
 CATEGORIES = {"matieres", "alimentation", "manufactures"}
 
 for p in lire("produits.csv"):
@@ -86,6 +86,22 @@ if (D / "pays" / "index.csv").exists():
             if x["partenaire"] not in pays and x["partenaire"] not in ("MONDE", "HORS_UE"): erreurs.append(f"pays/{iso}.csv ligne {n}: partenaire inconnu {x['partenaire']}")
             if x["source"] not in sources: erreurs.append(f"pays/{iso}.csv ligne {n}: source inconnue {x['source']}")
 
+# réseau routier (data/routes.csv, écrit par scripts/maj_routes.py) et ses centres routiers
+centres = {c["iso3"]: c for c in lire("centres_routiers.csv")}
+for i, c in centres.items():
+    if i not in pays: erreurs.append(f"centres_routiers.csv: pays inconnu {i}")
+    try: assert -180 <= float(c["lon"]) <= 180 and -90 <= float(c["lat"]) <= 90
+    except Exception: erreurs.append(f"centres_routiers.csv {i}: coordonnées invalides")
+nb_routes = 0
+if (D / "routes.csv").exists():
+    for n, r in enumerate(lire("routes.csv"), 2):
+        nb_routes += 1
+        for col in ("origine", "destination"):
+            if r[col] not in centres: erreurs.append(f"routes.csv ligne {n}: {r[col]} sans centre routier (ajouter une ligne à centres_routiers.csv)")
+        if r["source"] not in sources: erreurs.append(f"routes.csv ligne {n}: source inconnue {r['source']}")
+        try: assert float(r["kt"]) > 0
+        except Exception: erreurs.append(f"routes.csv ligne {n}: kt non numérique ou nul")
+
 if erreurs:
     print("\n".join(erreurs)); print(f"\n{len(erreurs)} erreur(s)."); sys.exit(1)
-print(f"OK : {len(vus)} flux, {len(points)} points, {len(sources)} sources, {nb_pays} pays détaillés.")
+print(f"OK : {len(vus)} flux, {len(points)} points, {len(sources)} sources, {nb_pays} pays détaillés, {nb_routes} liaisons routières.")
