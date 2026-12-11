@@ -21,7 +21,7 @@ python3 -m http.server 8000
 | `data/flux.csv` | Un flux par ligne : produit, origine, destination, volume, unité, année, mode(s) de transport, route, sources, explication |
 | `data/points.csv` | Ports, points de route et détroits (longitude, latitude, description) |
 | `data/sources.csv` | Les sources citées, avec leur URL et la date de consultation |
-| `data/produits.csv` | Les produits, leur catégorie (`matieres` ou `manufactures`) et leurs couleurs (thème clair et sombre) |
+| `data/produits.csv` | Les produits, leur catégorie (`matieres` pour énergie et minerais, `alimentation` ou `manufactures`) et leurs couleurs (thème clair et sombre) |
 | `data/transports.csv` | Les modes de transport (pétrolier, vraquier, porte-conteneurs, oléoduc, train, camion, avion…) et leurs couleurs |
 | `data/unites.csv` | Les unités, leur mesure (`tonnage`, `valeur` ou `conteneurs`) et leur facteur de conversion vers Mt/an, Md$/an ou M EVP/an |
 | `data/zones.csv` | Pour chaque origine ou destination écrite dans `flux.csv` (« Europe », « Golfe persique »…), les pays concernés (codes ISO à 3 lettres) |

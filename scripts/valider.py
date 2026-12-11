@@ -13,7 +13,7 @@ unites = {u["unite"]: u for u in lire("unites.csv")}
 transports = {t["id"] for t in lire("transports.csv")}
 QUALITES = {"publié", "converti", "estimé", "extrapolé"}
 MESURES = {"tonnage", "valeur", "conteneurs"}
-CATEGORIES = {"matieres", "manufactures"}
+CATEGORIES = {"matieres", "alimentation", "manufactures"}
 
 for p in lire("produits.csv"):
     if p["categorie"] not in CATEGORIES: erreurs.append(f"produits.csv {p['id']}: catégorie doit être l'une de {sorted(CATEGORIES)}")

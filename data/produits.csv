@@ -2,8 +2,8 @@ id,nom,categorie,couleur_clair,couleur_sombre
 petrole,Pétrole brut,matieres,#1b1b1d,#f1ede4
 gnl,GNL (méthaniers),matieres,#1f63c9,#6aa8ff
 gaz,Gaz par gazoduc,matieres,#0b8f80,#3fd1bf
-ble,Blé,matieres,#c08200,#f0b53a
-soja,Soja,matieres,#3b8a2e,#80cf6a
+ble,Blé,alimentation,#c08200,#f0b53a
+soja,Soja,alimentation,#3b8a2e,#80cf6a
 fer,Minerai de fer,matieres,#b4371a,#ff7a52
 conteneurs,Conteneurs (toutes marchandises),manufactures,#6d4fb0,#a98ff0
 vetements,Vêtements,manufactures,#c2185b,#f48fb1
@@ -12,3 +12,12 @@ smartphones,Smartphones,manufactures,#3f51b5,#9fa8ff
 voitures,Automobiles et pièces,manufactures,#6d4c41,#c49a8a
 batteries,Batteries lithium-ion,manufactures,#8d8a00,#dce775
 frontiere,Commerce terrestre (toutes marchandises),manufactures,#546e7a,#a7b6bf
+riz,Riz,alimentation,#7a8f00,#c6dc4a
+mais,Maïs,alimentation,#d18f00,#ffcf4d
+palme,Huile de palme,alimentation,#d84315,#ff8a50
+cafe,Café,alimentation,#5d4037,#bc8f7a
+cacao,Cacao,alimentation,#8e3b1f,#e08a64
+poisson,Produits de la mer,alimentation,#0277bd,#4fc3f7
+viande,Viande,alimentation,#8b1e3f,#ff8fab
+engrais,"Engrais (potasse, phosphates)",alimentation,#6a1b9a,#ce93d8
+medicaments,Médicaments et principes actifs,manufactures,#e53935,#ff8a80
