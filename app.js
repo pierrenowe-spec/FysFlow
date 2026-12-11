@@ -13,7 +13,7 @@ for(const p of CSV(tPr)){C[p.id]={n:p.nom,cat:p.categorie};css(p.id,p.couleur_cl
 for(const t of CSV(tTr)){TR[t.id]={n:t.nom,t:t.explication};css('t-'+t.id,t.couleur_clair,t.couleur_sombre);}
 /* quatre mesures qu'on ne mélange jamais : tonnage, valeur, conteneurs, puissance. k = échelle de l'épaisseur des lignes */
 const MES={tonnage:{u:'Mt/an',s:'Mt',k:1,n:'en tonnage'},valeur:{u:'Md$/an',s:'Md$',k:1,n:'en valeur'},conteneurs:{u:'M EVP/an',s:'M EVP',k:10,n:'en conteneurs'},puissance:{u:'GW/an',s:'GW',k:2,n:'en puissance de panneaux'}};
-const CAT={matieres:'Matières premières',manufactures:'Biens manufacturés'};
+const CAT={matieres:'Énergie et minerais',alimentation:'Alimentation et engrais',manufactures:'Biens manufacturés'};
 for(const p of CSV(tPts)){W[p.id]=[+p.lon,+p.lat];if(p.point_de_passage==='oui'){CP[p.id]=p.nom;CPT[p.id]=p.description;}}
 for(const s of CSV(tSrc))S[s.id]=[s.titre,s.url];
 for(const u of CSV(tUn))U[u.unite]={m:u.mesure,k:+u.facteur};
