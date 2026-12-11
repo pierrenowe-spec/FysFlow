@@ -96,12 +96,16 @@ footer{color:var(--mut);font-size:14px;border-top:1px solid var(--rule)}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 #modes .tog{margin-left:12px}
 .fl.conteneurs{stroke-dasharray:7 4;stroke-linecap:butt}
+.fl.puissance{stroke-dasharray:1 5;stroke-linecap:round}
+.fl.energie{stroke-dasharray:2 3;stroke-linecap:butt}
 .fl.hollow{opacity:1}
 svg.sel .fl.hollow{opacity:.12}svg.sel .fl.hollow.on{opacity:1}
 .lg{display:inline-flex;align-items:center;gap:4px;margin-left:6px}
 .lg i{display:inline-block;width:22px;height:6px;border-radius:3px;background:var(--mut)}
 .lg .l2{background:none;border:2px solid var(--mut);height:8px}
+.lg .l4{background:radial-gradient(circle,var(--mut) 2.5px,transparent 3px) 0 50%/7px 6px repeat-x;border-radius:0}
 .lg .l3{background:repeating-linear-gradient(90deg,var(--mut) 0 6px,transparent 6px 9px);border-radius:0}
+.lg .l5{background:repeating-linear-gradient(90deg,var(--mut) 0 2px,transparent 2px 5px);border-radius:0}
 .panel h4{font-size:15px;font-weight:600;margin:18px 0 2px}
 .big.tot{font-size:clamp(22px,2.2vw,28px);white-space:normal}
 .sub.mh{margin-top:10px;font-weight:600}
@@ -146,6 +150,8 @@ circle.me{fill:var(--imp);stroke:var(--bg)}
 #paysSec .sub{max-width:90ch}
 @media(max-width:600px){#paysbar .sub{display:none}#paysTbl .grp-h{display:block}}
 svg.paysmode:not(.sel) .fl{opacity:.35}svg.paysmode:not(.sel) .fl.anim{opacity:0}
+/* réseau routier européen : des centaines de lignes fines, plus discrètes que les grands flux */
+.fl.rt{opacity:.55}
 /* infrastructures : couche à part, en traits fins et symboles, sous les flux pour les câbles */
 :root{--inf-cable:light-dark(#2b7a9b,#6cc4e8);--inf-port:light-dark(#3d4a57,#c9d3dc);--inf-canal:var(--pt);--inf-demolition:light-dark(#8a3b12,#f0a070)}
 .cab{fill:none;stroke:var(--inf-cable);stroke-width:1.6;stroke-dasharray:1 3;stroke-linecap:round;opacity:.9}

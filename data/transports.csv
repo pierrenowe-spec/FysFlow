@@ -9,3 +9,5 @@ gazoduc,Gazoduc,#0b8f80,#3fd1bf,"Tuyau pour le gaz naturel, sur terre ou sous la
 rail,Train,#4e7d24,#8fd14f,"Trains de conteneurs ou de wagons : plus rapide que le navire, moins cher que l’avion."
 camion,Camion,#e06c00,#ffa040,"Le mode roi des échanges entre pays voisins, de porte à porte."
 avion,Avion cargo,#0097c4,#5fd3ff,"Selon l’IATA, moins de 1 % du tonnage échangé dans le monde mais environ un tiers de la valeur : puces, téléphones, médicaments."
+ligne,Ligne électrique à haute tension,#d4a000,#ffd84d,"Lignes aériennes et câbles sous-marins entre réseaux voisins : l’électricité ne se stocke presque pas, elle traverse la frontière à l’instant où elle est produite."
+gazier,"Navire gazier (GPL, ammoniac)",#7b1fa2,#ce93d8,"Navire-citerne réfrigéré ou pressurisé pour les gaz liquéfiés autres que le GNL : propane, butane, ammoniac (liquide à −33 °C)."

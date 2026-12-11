@@ -2,7 +2,7 @@
 
 Site en ligne : https://pierrenowe-spec.github.io/FysFlow/
 
-Une carte du monde interactive des grands flux physiques : pétrole, gaz, céréales, oléagineux, minerais, et les biens manufacturés (conteneurs, vêtements, semi-conducteurs, smartphones, voitures, batteries), mais aussi les déchets (ferraille, plastique, électronique), filtrables par mode de transport. Une couche « Infrastructures » ajoute les câbles sous-marins, les grands ports, les canaux et les chantiers de démolition navale. Pour chacun des 27 pays de l'Union européenne, un sélecteur « Mon pays » montre ce qui y entre et ce qui en sort, et d'où : énergie, alimentation, métaux, biens manufacturés. Son but est pédagogique : montrer d'où vient ce que nous consommons, par quelles routes et quels détroits, avec une source publique pour chaque chiffre.
+Une carte du monde interactive des grands flux physiques : pétrole, gaz, charbon, uranium, électricité, ammoniac, céréales, oléagineux et autres produits alimentaires, minerai de fer et métaux de la transition (cuivre, lithium, cobalt, nickel, terres rares), et les biens manufacturés (conteneurs, vêtements, semi-conducteurs, smartphones, voitures, batteries, médicaments, panneaux solaires), mais aussi les déchets (ferraille, plastique, électronique), filtrables par mode de transport. Une couche « Infrastructures » ajoute les câbles sous-marins, les grands ports, les canaux et les chantiers de démolition navale. Pour chacun des 27 pays de l'Union européenne, un sélecteur « Mon pays » montre ce qui y entre et ce qui en sort, et d'où : énergie, alimentation, métaux, biens manufacturés. Son but est pédagogique : montrer d'où vient ce que nous consommons, par quelles routes et quels détroits, avec une source publique pour chaque chiffre.
 
 ## Voir le site en local
 
@@ -21,16 +21,19 @@ python3 -m http.server 8000
 | `data/flux.csv` | Un flux par ligne : produit, origine, destination, volume, unité, année, mode(s) de transport, route, sources, explication |
 | `data/points.csv` | Ports, points de route et détroits (longitude, latitude, description) |
 | `data/sources.csv` | Les sources citées, avec leur URL et la date de consultation |
-| `data/produits.csv` | Les produits, leur catégorie (`matieres` ou `manufactures`) et leurs couleurs (thème clair et sombre) |
-| `data/transports.csv` | Les modes de transport (pétrolier, vraquier, porte-conteneurs, oléoduc, train, camion, avion…) et leurs couleurs |
-| `data/unites.csv` | Les unités, leur mesure (`tonnage`, `valeur` ou `conteneurs`) et leur facteur de conversion vers Mt/an, Md$/an ou M EVP/an |
+| `data/produits.csv` | Les produits, leur catégorie (`energie`, `metaux`, `alimentation`, `manufactures` ou `dechets` ; `matieres` reste accepté) et leurs couleurs (thème clair et sombre) |
+| `data/transports.csv` | Les modes de transport (pétrolier, vraquier, porte-conteneurs, oléoduc, ligne électrique, train, camion, avion…) et leurs couleurs |
+| `data/unites.csv` | Les unités, leur mesure (`tonnage`, `valeur`, `conteneurs`, `puissance` ou `energie`) et leur facteur de conversion vers Mt/an, Md$/an, M EVP/an, GW/an ou TWh/an |
 | `data/infrastructures.csv` | Une couche à part, activable : câbles sous-marins de données (tracé schématique), grands ports à conteneurs, canaux de Suez et de Panama, chantiers de démolition navale, chacun avec sa source. Ce ne sont pas des flux de marchandises |
 | `data/zones.csv` | Pour chaque origine ou destination écrite dans `flux.csv` (« Europe », « Golfe persique »…), les pays concernés (codes ISO à 3 lettres) |
 | `data/pays.csv` | Les pays : codes ISO, nom en français, point d'ancrage sur la carte |
 | `data/biens.csv` | Les 29 produits suivis par pays (code douanier SH), leur groupe et une phrase d'explication |
 | `data/pays/` | Un fichier par pays de l'UE (`BEL.csv`…) : importations et exportations par produit et par partenaire, plus l'origine réelle du pétrole, du gaz et du charbon ; `index.csv` résume chaque pays. Généré par `scripts/maj_pays.py` |
+| `data/routes.csv` | Le réseau routier européen : tonnes transportées par camion entre deux pays (chargement → déchargement), en milliers de tonnes, toutes les paires d'au moins 100 000 t. Généré par `scripts/maj_routes.py` |
+| `data/centres_routiers.csv` | Pour chaque pays du réseau routier, le carrefour d'où partent ses lignes sur la carte |
 | `data/monde.json` | Fond de carte Natural Earth 1:110m (domaine public), sans l'Antarctique |
 | `scripts/maj_pays.py` | Télécharge les données par pays depuis l'API d'Eurostat ; lancé par le workflow GitHub Actions « Mettre à jour les données par pays » (onglet Actions, « Run workflow ») |
+| `scripts/maj_routes.py` | Télécharge le fret routier international depuis Eurostat (`road_go_ia_rc`) ; lancé par le workflow « Mettre à jour le réseau routier » |
 | `scripts/valider.py` | Vérifie la cohérence des données ; lancé automatiquement par GitHub Actions |
 
 Ajouter un flux se fait sans toucher au code : voir [CONTRIBUER.md](CONTRIBUER.md).
@@ -48,6 +51,6 @@ Pour mettre à jour (nouvelle année, nouveau produit dans `biens.csv`) : onglet
 
 - **Chaque chiffre a une source** publique, citée avec son lien.
 - **Le chiffre publié reste visible.** La conversion en Mt/an sert seulement à comparer et à dessiner l'épaisseur des lignes.
-- **Tonnes, dollars et conteneurs ne se mélangent pas.** Les biens manufacturés sont publiés en valeur (Md$) ou en conteneurs (EVP) : chaque mesure a ses propres totaux et son propre style de ligne.
+- **Tonnes, dollars, conteneurs, gigawatts et électricité ne se mélangent pas.** Les biens manufacturés sont publiés en valeur (Md$) ou en conteneurs (EVP), les panneaux solaires en gigawatts (GW), l'électricité en TWh : chaque mesure a ses propres totaux et son propre style de ligne.
 - **La qualité est affichée** : `publié` (repris tel quel), `converti` (changement d'unité), `estimé` ou `extrapolé` (calculé, méthode obligatoire).
 - **Les routes sont schématiques** : elles indiquent les passages obligés, pas la trajectoire exacte des navires.
