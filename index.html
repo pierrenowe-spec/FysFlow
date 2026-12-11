@@ -3,22 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FysFlow · Les flux physiques du monde</title>
-<meta name="description" content="FysFlow : carte du monde pédagogique des flux physiques, et pour chaque pays de l’UE ce qui y entre et ce qui en sort (pétrole, gaz, charbon, uranium, électricité, fer, cuivre, lithium, cobalt, nickel, terres rares, blé, soja, riz, maïs, café, cacao, viande, engrais, conteneurs, vêtements, puces, voitures, médicaments, panneaux solaires), par produit et par mode de transport, chaque chiffre sourcé.">
+<title>PhysFlow · Physical Flows, les flux physiques du monde</title>
+<meta name="description" content="PhysFlow (Physical Flows) : carte du monde pédagogique des flux physiques, et pour chaque pays de l’UE ce qui y entre et ce qui en sort (pétrole, gaz, charbon, uranium, électricité, fer, cuivre, lithium, cobalt, nickel, terres rares, blé, soja, riz, maïs, café, cacao, viande, engrais, conteneurs, vêtements, puces, voitures, médicaments, panneaux solaires), par produit et par mode de transport, chaque chiffre sourcé.">
 <meta name="claude:search" content="Carte du monde interactive des flux physiques mondiaux : pétrole brut, GNL, gaz par gazoduc, charbon, uranium, électricité, ammoniac, minerai de fer, métaux de la transition (cuivre, lithium, cobalt, nickel, terres rares), blé, soja, riz, maïs, huile de palme, café, cacao, crevettes, viande et engrais, mais aussi conteneurs, vêtements, semi-conducteurs, smartphones, voitures, batteries, médicaments et panneaux solaires, chacun chiffré et sourcé. On filtre par produit ou par mode de transport (pétrolier, vraquier, porte-conteneurs, méthanier, navire gazier, oléoduc, gazoduc, ligne électrique, train, camion, avion), on clique sur un flux ou un détroit pour voir volumes, routes, explications et sources. Style atlas pédagogique, lignes colorées proportionnelles au tonnage sur fond de carte claire.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=0.5">
+<link rel="stylesheet" href="style.css?v=0.6">
 </head>
 <body>
-<header class="band"><div class="wrap">
-<p class="brand">FysFlow</p>
-<h1>Ce que le monde transporte, et comment</h1>
-<p class="lede" id="lede">Les flux physiques majeurs, chiffrés à partir de sources publiques et tracés sur leurs routes réelles. Cliquez sur une ligne ou un détroit pour comprendre d'où vient ce que nous consommons.</p>
-<div class="bar" id="chips"></div>
-<div class="bar" id="modes"></div>
-<div class="bar" id="infra"></div>
-<div class="bar" id="paysbar"></div>
+<header class="band top"><div class="wrap">
+<p class="brand">PhysFlow</p>
+<h1>Physical Flows</h1>
+<p class="tagline">Ce que le monde transporte, et comment : les grands flux physiques, chiffrés et sourcés.</p>
 </div></header>
 
 <section class="band" style="padding-top:0"><div class="wrap main">
@@ -28,6 +24,12 @@
 <div class="hint">Glisser pour déplacer · Ctrl + molette pour zoomer · <span class="lg"><i class="l1"></i>tonnage</span> <span class="lg"><i class="l2"></i>valeur ($)</span> <span class="lg"><i class="l3"></i>conteneurs</span> <span class="lg"><i class="l4"></i>panneaux (GW)</span> <span class="lg"><i class="l5"></i>électricité (TWh)</span></div>
 </div>
 <aside class="panel" id="panel" aria-live="polite"></aside>
+<div class="ctl" id="ctl" aria-label="Réglages de la carte" role="region">
+<div class="bar" id="paysbar"></div>
+<div class="bar" id="chips"></div>
+<div class="bar" id="modes"></div>
+<div class="bar" id="infra"></div>
+</div>
 </div></section>
 
 <section class="band" id="paysSec" style="padding-top:8px" hidden><div class="wrap">
@@ -37,7 +39,9 @@
 <p class="sub">Pour le commerce entre pays de l’Union européenne, la statistique indique le pays d’où la marchandise a été expédiée, pas celui où elle a été produite : du café brésilien débarqué à Rotterdam puis livré en Belgique compte comme venant des Pays-Bas. C’est pourquoi le pétrole brut, le gaz et le charbon sont présentés par pays d’origine, d’après les statistiques de l’énergie d’Eurostat. Un pays peut aussi importer et exporter beaucoup du même produit : c’est le cas des ports comme Anvers ou Rotterdam, et des industries qui transforment ce qu’elles importent (cacao en chocolat, pétrole en carburants).</p>
 </div></section>
 
-<section class="band" style="padding-top:8px"><div class="wrap cols">
+<section class="band" style="padding-top:8px"><div class="wrap">
+<p class="lede" id="lede">Les flux physiques majeurs, chiffrés à partir de sources publiques et tracés sur leurs routes réelles. Cliquez sur une ligne ou un détroit pour comprendre d'où vient ce que nous consommons.</p>
+</div><div class="wrap cols">
 <div>
 <h2 id="th2">Les flux et leurs sources</h2>
 <div class="scroll"><table class="stack" id="tbl"><thead><tr><th>Flux</th><th>Produit</th><th>Volume publié</th><th>Mesure commune</th><th>Transport</th><th>Année</th><th>Source</th></tr></thead><tbody></tbody></table></div>
@@ -56,9 +60,9 @@
 <p><b>Une sélection, pas un inventaire.</b> Cette carte montre une sélection des plus gros flux. Les routes sont schématiques : un même produit peut prendre plusieurs chemins selon la saison, les navires et la géopolitique.</p>
 </div>
 </div></section>
-<footer class="band"><div class="wrap">Version 0.5, décembre 2026. Fond de carte : Natural Earth (domaine public). Données dans le dossier <code>data/</code> du dépôt, chaque flux avec sa source.</div></footer>
+<footer class="band"><div class="wrap">PhysFlow, version 0.6, décembre 2026. Fond de carte : Natural Earth (domaine public). Données dans le dossier <code>data/</code> du dépôt, chaque flux avec sa source.</div></footer>
 <div class="tip" id="tip"></div>
 
-<script src="app.js?v=0.5"></script>
+<script src="app.js?v=0.6"></script>
 </body>
 </html>

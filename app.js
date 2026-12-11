@@ -1,4 +1,4 @@
-/* FysFlow, carte des flux physiques : lit data/*.csv et data/monde.json, dessine la carte en SVG (projection Natural Earth I). */
+/* PhysFlow, carte des flux physiques : lit data/*.csv et data/monde.json, dessine la carte en SVG (projection Natural Earth I). */
 (async()=>{
 
 const CSV=t=>{const rows=[];let r=[],c='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];
@@ -55,8 +55,8 @@ if(fe)$('lede').innerHTML=`En tonnage, le seul minerai de fer australien vers la
 /* chips */
 const chip=(f,lab,c)=>`<button class="chip" data-f="${f}" aria-pressed="${f==='tous'}"${c?` style="--c:${c}"><i></i>`:'>'}${lab}</button>`;
 const usedTr=Object.keys(TR).filter(k=>F.some(f=>f.tr.includes(k)));
-$('chips').innerHTML=`<div class="grp" role="group" aria-label="Filtrer par produit"><span class="lab">Produits</span>${chip('tous','Tout')}${Object.entries(CAT).filter(([ck])=>Object.values(C).some(o=>o.cat===ck)).map(([ck,cn])=>chip('cat:'+ck,cn)+Object.entries(C).filter(([,o])=>o.cat===ck).map(([k,o])=>chip(k,esc(o.n.split(' (')[0]),cv(k))).join('')).join('<span class="sep"></span>')}</div>`;
-$('modes').innerHTML=`<div class="grp" role="group" aria-label="Filtrer par mode de transport"><span class="lab">Transport</span><button class="chip" data-t="tous" aria-pressed="true">Tous</button>${usedTr.map(k=>`<button class="chip" data-t="${k}" aria-pressed="false" style="--c:${cv('t-'+k)}"><i></i>${esc(TR[k].n.split(' (')[0])}</button>`).join('')}</div><div class="grp"><span class="lab">Couleur</span><div class="seg" role="group" aria-label="Colorer les flux par"><button data-col="produit" aria-pressed="true">par produit</button><button data-col="transport" aria-pressed="false">par transport</button></div><label class="tog"><input type="checkbox" id="cpt" checked> Points de passage</label></div>`;
+$('chips').innerHTML=`<div class="grp" role="group" aria-label="Filtrer par produit"><span class="lab">Produits</span><div class="opts cats"><div class="crow">${chip('tous','Tout')}</div>${Object.entries(CAT).filter(([ck])=>Object.values(C).some(o=>o.cat===ck)).map(([ck,cn])=>`<div class="crow">${chip('cat:'+ck,cn).replace('class="chip"','class="chip cat"')}${Object.entries(C).filter(([,o])=>o.cat===ck).map(([k,o])=>chip(k,esc(o.n.split(' (')[0]),cv(k))).join('')}</div>`).join('')}</div></div>`;
+$('modes').innerHTML=`<div class="grp" role="group" aria-label="Filtrer par mode de transport"><span class="lab">Transport</span><div class="opts"><button class="chip" data-t="tous" aria-pressed="true">Tous</button>${usedTr.map(k=>`<button class="chip" data-t="${k}" aria-pressed="false" style="--c:${cv('t-'+k)}"><i></i>${esc(TR[k].n.split(' (')[0])}</button>`).join('')}</div></div><div class="grp"><span class="lab">Affichage</span><div class="opts"><span class="sub">Couleur des flux</span><div class="seg" role="group" aria-label="Colorer les flux par"><button data-col="produit" aria-pressed="true">par produit</button><button data-col="transport" aria-pressed="false">par transport</button></div><label class="tog"><input type="checkbox" id="cpt" checked> Points de passage</label></div></div>`;
 const setF=v=>{filt=v;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===v));};
 const setT=v=>{tfilt=v;document.querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.t===v));};
 const setCol=v=>{colorBy=v;document.querySelectorAll('[data-col]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.col===v));};
@@ -64,7 +64,7 @@ $('chips').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(
 $('modes').addEventListener('click',e=>{const b=e.target.closest('[data-t]'),c=e.target.closest('[data-col]');if(b){setT(b.dataset.t);if(b.dataset.t!=='tous')setCol('transport');if(sel&&sel.f&&!vis(sel.f))sel=null;render();}else if(c){setCol(c.dataset.col);render();}});
 $('cpt').addEventListener('change',e=>{showCP=e.target.checked;render();});
 const usedTy=Object.keys(TY).filter(t=>INF.some(x=>x.ty===t));
-if(usedTy.length)$('infra').innerHTML=`<div class="grp" role="group" aria-label="Afficher les infrastructures"><span class="lab">Infrastructures</span>${usedTy.map(t=>`<button class="chip" data-ty="${t}" aria-pressed="false" style="--c:var(--inf-${t})"><i class="ti-${t}"></i>${TY[t].n}</button>`).join('')}</div>`;
+if(usedTy.length)$('infra').innerHTML=`<div class="grp" role="group" aria-label="Afficher les infrastructures"><span class="lab">Infrastructures</span><div class="opts">${usedTy.map(t=>`<button class="chip" data-ty="${t}" aria-pressed="false" style="--c:var(--inf-${t})"><i class="ti-${t}"></i>${TY[t].n}</button>`).join('')}</div></div>`;
 $('infra').addEventListener('click',e=>{const b=e.target.closest('[data-ty]');if(!b)return;const t=b.dataset.ty,on=!infOn.has(t);on?infOn.add(t):infOn.delete(t);b.setAttribute('aria-pressed',on);if(!on&&sel&&sel.inf&&INF.find(x=>x.id===sel.inf)?.ty===t)sel=null;render();});
 
 /* projection: Natural Earth I */
@@ -216,7 +216,7 @@ function renderPays(list){const n=nomP(pays),ix=IDX[pays],d=PD[pays],mine=list;
  const seg=`<div class="seg" role="group" aria-label="Sens des échanges">${[['import','Ce qui entre'],['export','Ce qui sort'],['tous','Les deux']].map(([k,l])=>`<button data-pdir="${k}" aria-pressed="${pdir===k}">${l}</button>`).join('')}</div>`;
  const flows=mine.length?`<h4>Grands flux de la carte qui concernent ce pays</h4><div class="sub">Directement ou parce que le pays fait partie de la zone de destination (Europe, UE…).</div>${bars(mine)}`:'';
  let h=`<button class="back" data-back>← Tous les flux</button><div class="tag" style="--c:var(--imp)"><i></i>Mon pays</div><h3>${esc(n)}</h3>`;
- if(!ix){panel.innerHTML=h+`<p>Pas encore de données détaillées pour ce pays : FysFlow couvre pour l’instant en détail les 27 pays de l’Union européenne (source Eurostat).</p>${flows||'<p>Aucun des grands flux de la carte ne le concerne directement.</p>'}`;return;}
+ if(!ix){panel.innerHTML=h+`<p>Pas encore de données détaillées pour ce pays : PhysFlow couvre pour l’instant en détail les 27 pays de l’Union européenne (source Eurostat).</p>${flows||'<p>Aucun des grands flux de la carte ne le concerne directement.</p>'}`;return;}
  if(!d){panel.innerHTML=h+'<p class="sub">Chargement…</p>';return;}
  if(pbien){const b=BIENS[pbien];h+=`<button class="back" data-pbien="">← Tous les produits</button><div class="tag" style="--c:var(--${pdir==='export'?'exp':'imp'})"><i></i>${GRP[b.g]}</div><h3>${esc(b.n)}</h3><p>${esc(b.t)}</p>`;
   for(const dir of pdir==='tous'?['import','export']:[pdir]){const pp=parts(d,pbien,dir);if(!pp){h+=`<p class="sub">${dir==='import'?'Aucune importation':'Aucune exportation'} enregistrée.</p>`;continue;}
@@ -243,7 +243,7 @@ async function setPays(iso,push=true){pays=iso||null;pbien=null;sel=null;$('pq')
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const MAPISO=new Set(world.map(c=>c.i==='-99'?'XKX':c.i));
 const CHOIX=Object.keys(PAYS).filter(i=>IDX[i]||MAPISO.has(i)).sort((a,b)=>nomP(a).localeCompare(nomP(b),'fr'));
-$('paysbar').innerHTML=`<div class="grp"><label class="lab" for="pq">Mon pays</label><div class="combo"><input id="pq" type="text" role="combobox" aria-expanded="false" aria-controls="pl" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Choisir un pays, par ex. Belgique"><button class="cbt" id="pbt" tabindex="-1" aria-label="Ouvrir la liste des pays">▾</button><ul id="pl" role="listbox" hidden></ul></div><button class="chip" id="pclear" hidden>Retirer ✕</button><span class="sub">ou cliquez sur un pays de la carte : ce qui y entre, ce qui en sort, et d’où.</span></div>`;
+$('paysbar').innerHTML=`<div class="grp"><label class="lab" for="pq">Mon pays</label><div class="opts"><div class="combo"><input id="pq" type="text" role="combobox" aria-expanded="false" aria-controls="pl" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Choisir un pays, par ex. Belgique"><button class="cbt" id="pbt" tabindex="-1" aria-label="Ouvrir la liste des pays">▾</button><ul id="pl" role="listbox" hidden></ul></div><button class="chip" id="pclear" hidden>Retirer ✕</button><span class="sub">ou cliquez sur un pays de la carte : ce qui y entre, ce qui en sort, et d’où.</span></div></div>`;
 const pq=$('pq'),pl=$('pl');let act=-1;
 function openList(){const q=norm(pq.value.trim());const m=CHOIX.filter(i=>!q||norm(nomP(i)).includes(q)||(pays&&pq.value===nomP(pays)));
  const a=m.filter(i=>IDX[i]),b=m.filter(i=>!IDX[i]);

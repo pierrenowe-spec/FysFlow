@@ -1,4 +1,4 @@
-# FysFlow : les flux physiques du monde
+# PhysFlow (Physical Flows) : les flux physiques du monde
 
 Site en ligne : https://pierrenowe-spec.github.io/FysFlow/
 
@@ -42,7 +42,7 @@ Ajouter un flux se fait sans toucher au code : voir [CONTRIBUER.md](CONTRIBUER.m
 
 Le sélecteur « Mon pays » (ou un clic sur un pays de la carte) affiche les échanges du pays pour 29 produits essentiels, en euros, avec leurs principaux fournisseurs et clients. Source : Eurostat Comext (commerce extérieur de l'UE), année 2024. Deux précautions :
 
-- **Le commerce entre pays de l'UE est attribué au pays d'expédition**, pas au pays de production : du café brésilien débarqué à Rotterdam puis livré en Belgique compte comme venant des Pays-Bas. Ces partenaires sont marqués d'un astérisque. Pour le pétrole brut, le gaz et le charbon, FysFlow utilise donc les statistiques de l'énergie d'Eurostat, qui donnent le **pays d'origine**.
+- **Le commerce entre pays de l'UE est attribué au pays d'expédition**, pas au pays de production : du café brésilien débarqué à Rotterdam puis livré en Belgique compte comme venant des Pays-Bas. Ces partenaires sont marqués d'un astérisque. Pour le pétrole brut, le gaz et le charbon, PhysFlow utilise donc les statistiques de l'énergie d'Eurostat, qui donnent le **pays d'origine**.
 - Les autres pays du monde n'ont pas encore de données détaillées : le sélecteur montre seulement les grands flux de la carte qui les concernent.
 
 Pour mettre à jour (nouvelle année, nouveau produit dans `biens.csv`) : onglet **Actions** du dépôt, workflow « Mettre à jour les données par pays », **Run workflow**. Le workflow enregistre lui-même les nouveaux fichiers dans `data/pays/`.

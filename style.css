@@ -166,4 +166,34 @@ svg.paysmode:not(.sel) .fl{opacity:.35}svg.paysmode:not(.sel) .fl.anim{opacity:0
 .chip i.ti-port{background:color-mix(in srgb,var(--c) 35%,transparent);border:2px solid var(--c)}
 .chip i.ti-canal{border-radius:1px;transform:rotate(45deg) scale(.8)}
 .chip i.ti-demolition{border-radius:1px}
+
+/* v0.6 PhysFlow : titre court en haut, la carte juste dessous, les réglages sous la carte (le panneau reste à droite) */
+.top{padding-bottom:clamp(14px,2vw,22px)}
+.top .brand{margin-bottom:4px}
+.top h1{font-size:clamp(34px,4vw,48px);margin:0 0 6px}
+.tagline{margin:0;font-size:17px;color:var(--mut);max-width:90ch}
+.main{grid-template-areas:"map panel" "ctl panel";row-gap:0}
+.mapbox{grid-area:map}
+.panel{grid-area:panel;position:sticky;top:16px;max-height:calc(100svh - 32px)}
+.ctl{grid-area:ctl;margin-top:14px;border:1px solid var(--rule);border-radius:6px;padding:4px 20px}
+.ctl .bar{margin:0;display:block}
+.ctl .bar:empty{display:none}
+.ctl .grp{display:grid;grid-template-columns:130px minmax(0,1fr);gap:8px 16px;align-items:start;padding:16px 0;border-top:1px solid var(--rule)}
+.ctl .bar:first-child .grp{border-top:0}
+#modes .grp+.grp{border-top:1px solid var(--rule)}
+.ctl .lab{padding-top:8px;margin:0}
+.opts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.opts>.sub{margin-right:2px}
+.cats{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:10px}
+.crow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.crow+.crow{padding-top:10px;border-top:1px dashed var(--rule)}
+.chip.cat{font-weight:600;background:var(--soft)}
+.chip.cat[aria-pressed=true]{background:var(--ink)}
+#modes .tog{margin-left:8px}
+#paysbar .sub{margin-left:2px}
+.lede{margin:0 0 24px;max-width:90ch}
+@media(max-width:900px){.main{grid-template-areas:"map" "ctl" "panel";row-gap:0}.panel{position:static;max-height:none;margin-top:16px}}
+@media(max-width:600px){.ctl{padding:2px 14px}.ctl .grp{grid-template-columns:minmax(0,1fr);gap:8px;padding:14px 0;overflow:visible}.ctl .lab{padding-top:0}#modes{flex-direction:column}#modes .tog{margin-left:0}}
+
+@media(max-width:600px){.crow,#chips .crow,#modes .opts,#infra .opts{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.crow::-webkit-scrollbar,.ctl .opts::-webkit-scrollbar{display:none}.crow>*,#modes .opts>*,#infra .opts>*{flex:none}}
 [hidden]{display:none!important}
