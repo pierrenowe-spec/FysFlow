@@ -16,6 +16,8 @@ on:
       - data/biens.csv
 permissions:
   contents: write
+concurrency:
+  group: donnees-pays
 jobs:
   maj:
     runs-on: ubuntu-latest
