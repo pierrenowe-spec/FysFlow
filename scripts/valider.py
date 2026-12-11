@@ -58,8 +58,34 @@ for f in lire("flux.csv"):
         if k not in sources: erreurs.append(f"flux.csv {i}: source inconnue « {k} »")
     if len(f["explication"].strip()) < 40: erreurs.append(f"flux.csv {i}: explication trop courte")
 
-json.load(open(D / "monde.json", encoding="utf-8"))
+monde = json.load(open(D / "monde.json", encoding="utf-8"))
+
+# Mon pays : pays, produits suivis, zones de flux.csv, données par pays (data/pays/)
+pays = {p["iso3"]: p for p in lire("pays.csv")}
+GROUPES = {"energie", "alimentation", "metaux", "industrie"}
+biens = {b["code"]: b for b in lire("biens.csv")}
+for c, b in biens.items():
+    if b["groupe"] not in GROUPES: erreurs.append(f"biens.csv {c}: groupe doit être l'un de {sorted(GROUPES)}")
+zones = {z["nom"]: z["pays"].split() for z in lire("zones.csv")}
+for nom, l in zones.items():
+    for i in l:
+        if i not in pays: erreurs.append(f"zones.csv « {nom} »: pays inconnu {i}")
+for f in lire("flux.csv"):
+    for col in ("origine", "destination"):
+        if f[col] not in zones: erreurs.append(f"flux.csv {f['id']}: {col} « {f[col]} » absente de zones.csv (indiquer les pays concernés)")
+nb_pays = 0
+if (D / "pays" / "index.csv").exists():
+    for r in lire("pays/index.csv"):
+        nb_pays += 1
+        iso = r["pays"]
+        if iso not in pays: erreurs.append(f"pays/index.csv: pays inconnu {iso}"); continue
+        if not (D / "pays" / f"{iso}.csv").exists(): erreurs.append(f"pays/{iso}.csv manquant"); continue
+        for n, x in enumerate(lire(f"pays/{iso}.csv"), 2):
+            if x["produit"] not in biens: erreurs.append(f"pays/{iso}.csv ligne {n}: produit inconnu {x['produit']}")
+            if x["sens"] not in ("import", "export", "origine"): erreurs.append(f"pays/{iso}.csv ligne {n}: sens inconnu {x['sens']}")
+            if x["partenaire"] not in pays and x["partenaire"] not in ("MONDE", "HORS_UE"): erreurs.append(f"pays/{iso}.csv ligne {n}: partenaire inconnu {x['partenaire']}")
+            if x["source"] not in sources: erreurs.append(f"pays/{iso}.csv ligne {n}: source inconnue {x['source']}")
 
 if erreurs:
     print("\n".join(erreurs)); print(f"\n{len(erreurs)} erreur(s)."); sys.exit(1)
-print(f"OK : {len(vus)} flux, {len(points)} points, {len(sources)} sources.")
+print(f"OK : {len(vus)} flux, {len(points)} points, {len(sources)} sources, {nb_pays} pays détaillés.")

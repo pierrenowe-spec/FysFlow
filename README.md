@@ -2,7 +2,7 @@
 
 Site en ligne : https://pierrenowe-spec.github.io/FysFlow/
 
-Une carte du monde interactive des grands flux physiques : pétrole, gaz, céréales, oléagineux, minerais, et les biens manufacturés (conteneurs, vêtements, semi-conducteurs, smartphones, voitures, batteries), filtrables par mode de transport. Son but est pédagogique : montrer d'où vient ce que nous consommons, par quelles routes et quels détroits, avec une source publique pour chaque chiffre.
+Une carte du monde interactive des grands flux physiques : pétrole, gaz, céréales, oléagineux, minerais, et les biens manufacturés (conteneurs, vêtements, semi-conducteurs, smartphones, voitures, batteries), filtrables par mode de transport. Pour chacun des 27 pays de l'Union européenne, un sélecteur « Mon pays » montre ce qui y entre et ce qui en sort, et d'où : énergie, alimentation, métaux, biens manufacturés. Son but est pédagogique : montrer d'où vient ce que nous consommons, par quelles routes et quels détroits, avec une source publique pour chaque chiffre.
 
 ## Voir le site en local
 
@@ -24,10 +24,24 @@ python3 -m http.server 8000
 | `data/produits.csv` | Les produits, leur catégorie (`matieres` ou `manufactures`) et leurs couleurs (thème clair et sombre) |
 | `data/transports.csv` | Les modes de transport (pétrolier, vraquier, porte-conteneurs, oléoduc, train, camion, avion…) et leurs couleurs |
 | `data/unites.csv` | Les unités, leur mesure (`tonnage`, `valeur` ou `conteneurs`) et leur facteur de conversion vers Mt/an, Md$/an ou M EVP/an |
+| `data/zones.csv` | Pour chaque origine ou destination écrite dans `flux.csv` (« Europe », « Golfe persique »…), les pays concernés (codes ISO à 3 lettres) |
+| `data/pays.csv` | Les pays : codes ISO, nom en français, point d'ancrage sur la carte |
+| `data/biens.csv` | Les 29 produits suivis par pays (code douanier SH), leur groupe et une phrase d'explication |
+| `data/pays/` | Un fichier par pays de l'UE (`BEL.csv`…) : importations et exportations par produit et par partenaire, plus l'origine réelle du pétrole, du gaz et du charbon ; `index.csv` résume chaque pays. Généré par `scripts/maj_pays.py` |
 | `data/monde.json` | Fond de carte Natural Earth 1:110m (domaine public), sans l'Antarctique |
+| `scripts/maj_pays.py` | Télécharge les données par pays depuis l'API d'Eurostat ; lancé par le workflow GitHub Actions « Mettre à jour les données par pays » (onglet Actions, « Run workflow ») |
 | `scripts/valider.py` | Vérifie la cohérence des données ; lancé automatiquement par GitHub Actions |
 
 Ajouter un flux se fait sans toucher au code : voir [CONTRIBUER.md](CONTRIBUER.md).
+
+## Mon pays : les données par pays
+
+Le sélecteur « Mon pays » (ou un clic sur un pays de la carte) affiche les échanges du pays pour 29 produits essentiels, en euros, avec leurs principaux fournisseurs et clients. Source : Eurostat Comext (commerce extérieur de l'UE), année 2024. Deux précautions :
+
+- **Le commerce entre pays de l'UE est attribué au pays d'expédition**, pas au pays de production : du café brésilien débarqué à Rotterdam puis livré en Belgique compte comme venant des Pays-Bas. Ces partenaires sont marqués d'un astérisque. Pour le pétrole brut, le gaz et le charbon, FysFlow utilise donc les statistiques de l'énergie d'Eurostat, qui donnent le **pays d'origine**.
+- Les autres pays du monde n'ont pas encore de données détaillées : le sélecteur montre seulement les grands flux de la carte qui les concernent.
+
+Pour mettre à jour (nouvelle année, nouveau produit dans `biens.csv`) : onglet **Actions** du dépôt, workflow « Mettre à jour les données par pays », **Run workflow**. Le workflow enregistre lui-même les nouveaux fichiers dans `data/pays/`.
 
 ## Principes
 
