@@ -1,0 +1,36 @@
+name: Mettre à jour les données par pays
+# Télécharge les échanges par pays depuis l'API d'Eurostat (scripts/maj_pays.py) et enregistre data/pays/ si quelque chose a changé.
+# À lancer à la main depuis l'onglet Actions (« Run workflow »), par exemple quand Eurostat publie une nouvelle année.
+on:
+  workflow_dispatch:
+    inputs:
+      annee:
+        description: "Année du commerce (Comext)"
+        default: "2024"
+      annee_energie:
+        description: "Année des données énergie"
+        default: "2024"
+  push:
+    paths:
+      - scripts/maj_pays.py
+      - data/biens.csv
+permissions:
+  contents: write
+jobs:
+  maj:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 scripts/maj_pays.py --annee "${{ inputs.annee || '2024' }}" --annee-energie "${{ inputs.annee_energie || '2024' }}"
+      - run: python3 scripts/valider.py
+      - name: Enregistrer les données
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add data/pays
+          if git diff --cached --quiet; then echo "Rien de nouveau"; exit 0; fi
+          git commit -m "Données par pays : mise à jour depuis Eurostat"
+          git push
