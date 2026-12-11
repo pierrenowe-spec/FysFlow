@@ -207,3 +207,5 @@ html[lang=en] [data-lang=fr],html:not([lang=en]) [data-lang=en]{display:none!imp
 
 @media(max-width:600px){.topbar{display:block;position:relative}.langsel{position:absolute;right:0;top:-6px;margin:0}.langsel select{min-height:34px;font-size:14px;padding:4px 10px}}
 [hidden]{display:none!important}
+/* v0.7 : Mon pays, un trait par produit, de la couleur du produit */
+.prow .sw{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:7px;vertical-align:baseline}

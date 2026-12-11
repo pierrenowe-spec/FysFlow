@@ -182,7 +182,11 @@ function renderPanel(list){
 
 /* ---- Mon pays : ce qui entre et ce qui sort d'un pays ---- */
 const PAYS={};for(const p of CSV(tPays))PAYS[p.iso3]={n:pn(p),i2:p.iso2,ll:p.lon!==''?[+p.lon,+p.lat]:null};
-const BIENS={};for(const b of OV(CSV(tBiens),eBi,'code'))BIENS[b.code]={n:b.nom,g:b.groupe,t:b.explication};
+const BIENS={};for(const b of OV(CSV(tBiens),eBi,'code')){BIENS[b.code]={n:b.nom,g:b.groupe,t:b.explication,p:C[b.produit]?b.produit:''};if(!BIENS[b.code].p&&b.couleur_clair)css('b-'+b.code,b.couleur_clair,b.couleur_sombre||b.couleur_clair);}
+/* couleur d'un produit suivi : celle du produit de la carte (produits.csv) s'il existe, sinon la sienne (biens.csv) */
+const bcol=c=>BIENS[c].p?cv(BIENS[c].p):`var(--b-${c},var(--imp))`;
+const GCAT={energie:'energie',alimentation:'alimentation',metaux:'metaux',industrie:'manufactures'};
+const bvis=c=>{const b=BIENS[c];if(filt==='tous'||(b.p&&filt===b.p))return true;return filt==='cat:'+(b.p?C[b.p].cat:GCAT[b.g]);};
 const GRP=ISEN?{energie:'Energy',alimentation:'Food',metaux:'Ores and metals',industrie:'Manufactured goods'}:{energie:'Énergie',alimentation:'Alimentation',metaux:'Minerais et métaux',industrie:'Biens manufacturés'};
 const IDX={};for(const r of CSV(tIdx))if(r.pays)IDX[r.pays]={an:r.annee,imp:+r.import_total_meur,exp:+r.export_total_meur,dep:r.dependance_energetique===''?null:+r.dependance_energetique,ane:r.annee_energie};
 const UE=new Set(Z['Union européenne']||[]);
@@ -205,21 +209,27 @@ function parts(d,code,dir){const o=d[code];if(!o)return null;const x=o[dir];if(!
   p:(src.p||[]).map(q=>({i:q.i,sh:q.v/base,v:q.v,u:q.u,eu:og?(tot*q.v/base):q.v,ue:dir==='import'&&!og&&UE.has(q.i)})).filter(q=>q.sh>=.005)};}
 const pc=x=>ISEN?`${nf(x,0)}%`:`${nf(x,0)} %`;
 function partList(pp,n){return pp.p.slice(0,n).map(q=>`${esc(nomP(q.i))}${q.ue?'*':''} ${pc(q.sh*100)}`).join(', ');}
-/* arcs : un par partenaire, somme des produits suivis (en M€ ; énergie importée répartie selon les pays d'origine) */
-function arcData(d){const dirs=pdir==='tous'?['import','export']:[pdir];const A={};
- for(const dir of dirs)for(const code of Object.keys(BIENS)){if(pbien&&code!==pbien)continue;const pp=parts(d,code,dir);if(!pp)continue;
-  for(const q of pp.p){if(q.i===pays||!PAYS[q.i]?.ll)continue;const k=dir+q.i;const a=A[k]??={i:q.i,dir,v:0,ue:q.ue,est:false,l:[]};a.v+=q.eu;a.est||=pp.orig;a.l.push([code,q.eu]);}}
- return Object.values(A).sort((a,b)=>b.v-a.v);}
+/* arcs : un par produit et par pays partenaire, de la couleur du produit, depuis le pays de provenance
+   (en M€ ; énergie importée répartie selon les pays d'origine réels). Les 6 premiers partenaires de chaque produit,
+   puis les 90 plus gros arcs (40 pour un seul produit) : au-delà, la carte devient illisible */
+const NARC=90,NPART=6;
+function arcData(d){const dirs=pdir==='tous'?['import','export']:[pdir];const L=[];
+ for(const dir of dirs)for(const code of Object.keys(BIENS)){if(pbien?code!==pbien:!bvis(code))continue;const pp=parts(d,code,dir);if(!pp)continue;
+  pp.p.filter(q=>q.i!==pays&&PAYS[q.i]?.ll).slice(0,pbien?40:NPART).forEach(q=>L.push({i:q.i,dir,code,v:q.eu,ue:q.ue,est:pp.orig}));}
+ const out=L.sort((a,b)=>b.v-a.v).slice(0,pbien?40:NARC),n={};
+ for(const a of out){const k=a.dir+a.i;a.j=n[k]=(n[k]??-1)+1;}
+ return out;}
 function arcPath(a){const[p0,p1]=[PAYS[a.i].ll,PAYS[pays].ll];let A=P(...p0),B=P(...p1);if(a.dir==='export')[A,B]=[B,A];
- const dx=B[0]-A[0],dy=B[1]-A[1],L=Math.hypot(dx,dy)||1,h=Math.min(.25*L,120);const cx=(A[0]+B[0])/2-dy/L*h,cy=(A[1]+B[1])/2+dx/L*h;
+ const dx=B[0]-A[0],dy=B[1]-A[1],L=Math.hypot(dx,dy)||1,h=Math.min(.22*L,100)*(.55+.22*Math.min(a.j||0,6));const cx=(A[0]+B[0])/2-dy/L*h,cy=(A[1]+B[1])/2+dx/L*h;
  return `M${A[0].toFixed(1)},${A[1].toFixed(1)}Q${cx.toFixed(1)},${cy.toFixed(1)} ${B[0].toFixed(1)},${B[1].toFixed(1)}`;}
 let ARCS=[];
 function arcsSVG(k){const d=PD[pays];if(!d)return '';ARCS=arcData(d);const mx=ARCS[0]?.v||1;
- return ARCS.map((a,j)=>{const w=1.2+11*Math.sqrt(a.v/mx),dd=arcPath(a),c=a.dir==='import'?'var(--imp)':'var(--exp)';
-  return `<path class="arc${a.ue?' ue':''}" d="${dd}" stroke="${c}" stroke-width="${w.toFixed(1)}" vector-effect="non-scaling-stroke"/><path class="arc anim" d="${dd}" stroke="var(--bg)" stroke-width="${Math.max(1,w*.3).toFixed(1)}" vector-effect="non-scaling-stroke"/><path class="hit" data-arc="${j}" d="${dd}" vector-effect="non-scaling-stroke"/>`}).join('')+
+ /* ARCS est trié du plus gros au plus petit : les petits sont dessinés par-dessus et restent visibles */
+ return ARCS.map((a,j)=>{const w=1.2+10*Math.sqrt(a.v/mx),dd=arcPath(a),c=bcol(a.code),end=a.dir==='export'?P(...PAYS[a.i].ll):null;
+  return `<path class="arc${a.ue?' ue':''}" d="${dd}" stroke="${c}" stroke-width="${w.toFixed(1)}" vector-effect="non-scaling-stroke"/><path class="arc anim" d="${dd}" stroke="var(--bg)" stroke-width="${Math.max(1,w*.3).toFixed(1)}" vector-effect="non-scaling-stroke"/>${end?`<circle class="dest" cx="${end[0]}" cy="${end[1]}" r="${(w/2+1.5)/k}" fill="${c}" stroke-width="${1.5/k}"/>`:''}<path class="hit" data-arc="${j}" d="${dd}" vector-effect="non-scaling-stroke"/>`}).join('')+
   (()=>{const[x,y]=P(...PAYS[pays].ll);return `<circle class="me" cx="${x}" cy="${y}" r="${7/k}" stroke-width="${2.5/k}"/>`})();}
-function arcTip(a){const top=a.l.sort((x,y)=>y[1]-x[1]).slice(0,3).map(([c,v])=>`${BIENS[c].n.split(' (')[0].toLowerCase()} ${eur(v)}`).join(', ');
- return `${a.dir==='import'?`${nomP(a.i)} → ${nomP(pays)}`:`${nomP(pays)} → ${nomP(a.i)}`} · ${a.est?'≈ ':''}${eur(a.v)} · ${top}${a.ue?LG(' · pays de l’UE par où la marchandise est passée',' · EU country the goods passed through'):''}`;}
+function arcTip(a){
+ return `${a.dir==='import'?`${nomP(a.i)} → ${nomP(pays)}`:`${nomP(pays)} → ${nomP(a.i)}`} · ${BIENS[a.code].n} · ${a.est?'≈ ':''}${eur(a.v)}${a.est?LG(' (pays d’origine)',' (country of origin)'):''}${a.ue?LG(' · pays de l’UE par où la marchandise est passée',' · EU country the goods passed through'):''}`;}
 function landClasses(){const part=new Set(ARCS.map(a=>a.i));document.querySelectorAll('#land path').forEach(p=>{const i=p.dataset.iso;p.classList.toggle('me',i===pays);p.classList.toggle('pt',!!pays&&part.has(i));});}
 
 function headline(d,ix){const B=Object.keys(BIENS).filter(c=>d[c]?.import?.MONDE);
@@ -234,17 +244,17 @@ function renderPays(list){const n=nomP(pays),ix=IDX[pays],d=PD[pays],mine=list;
  let h=`<button class="back" data-back>${LG('← Tous les flux','← All flows')}</button><div class="tag" style="--c:var(--imp)"><i></i>${LG('Mon pays','My country')}</div><h3>${esc(n)}</h3>`;
  if(!ix){panel.innerHTML=h+`<p>${LG('Pas encore de données détaillées pour ce pays : PhysFlow couvre pour l’instant en détail les 27 pays de l’Union européenne (source Eurostat).','No detailed data for this country yet: for now PhysFlow covers the 27 European Union countries in detail (source: Eurostat).')}</p>${flows||`<p>${LG('Aucun des grands flux de la carte ne le concerne directement.','None of the major flows on the map involves it directly.')}</p>`}`;return;}
  if(!d){panel.innerHTML=h+`<p class="sub">${LG('Chargement…','Loading…')}</p>`;return;}
- if(pbien){const b=BIENS[pbien];h+=`<button class="back" data-pbien="">${LG('← Tous les produits','← All products')}</button><div class="tag" style="--c:var(--${pdir==='export'?'exp':'imp'})"><i></i>${GRP[b.g]}</div><h3>${esc(b.n)}</h3><p>${esc(b.t)}</p>`;
+ if(pbien){const b=BIENS[pbien];h+=`<button class="back" data-pbien="">${LG('← Tous les produits','← All products')}</button><div class="tag" style="--c:${bcol(pbien)}"><i></i>${GRP[b.g]}</div><h3>${esc(b.n)}</h3><p>${esc(b.t)}</p>`;
   for(const dir of pdir==='tous'?['import','export']:[pdir]){const pp=parts(d,pbien,dir);if(!pp){h+=`<p class="sub">${dir==='import'?LG('Aucune importation enregistrée.','No imports recorded.'):LG('Aucune exportation enregistrée.','No exports recorded.')}</p>`;continue;}
    const mx=pp.p[0]?.sh||1;
    h+=ISEN?`<div class="sub mh">${dir==='import'?'Imported':'Exported'} in ${esc(pp.y)}</div><div class="big tot">${eur(pp.tot)}</div>${pp.hors!=null&&!pp.orig?`<div class="sub">of which ${pc(pp.hors/pp.tot*100)} ${dir==='import'?'directly from':'to'} non-EU countries</div>`:''}
    <div class="sub mh">${pp.orig?`By country of origin (${esc(UNI[pp.unit]||pp.unit)}, ${esc(pp.yo)})`:dir==='import'?'Main suppliers':'Main customers'}</div>`:`<div class="sub mh">${dir==='import'?'Importé':'Exporté'} en ${esc(pp.y)}</div><div class="big tot">${eur(pp.tot)}</div>${pp.hors!=null&&!pp.orig?`<div class="sub">dont ${nf(pp.hors/pp.tot*100,0)} % ${dir==='import'?'en provenance directe de pays':'vers des pays'} hors UE</div>`:''}
-   <div class="sub mh">${pp.orig?`Par pays d’origine (${esc(UNI[pp.unit]||pp.unit)}, ${esc(pp.yo)})`:dir==='import'?'Principaux fournisseurs':'Principaux clients'}</div>`;h+=`<div class="rows">${pp.p.map(q=>`<div class="row" style="--c:var(--${dir==='import'?'imp':'exp'})"><span>${esc(nomP(q.i))}${q.ue?' *':''}</span><span class="v">${pc(q.sh*100)} · ${pp.orig?`${nf(q.v)} ${esc(pp.unit==='Mm3'?'Mm³':pp.unit)}`:eur(q.v)}</span><span class="tr"><span style="width:${(q.sh/mx*100).toFixed(1)}%"></span></span></div>`).join('')}</div>`;}
+   <div class="sub mh">${pp.orig?`Par pays d’origine (${esc(UNI[pp.unit]||pp.unit)}, ${esc(pp.yo)})`:dir==='import'?'Principaux fournisseurs':'Principaux clients'}</div>`;h+=`<div class="rows">${pp.p.map(q=>`<div class="row" style="--c:${bcol(pbien)}"><span>${esc(nomP(q.i))}${q.ue?' *':''}</span><span class="v">${pc(q.sh*100)} · ${pp.orig?`${nf(q.v)} ${esc(pp.unit==='Mm3'?'Mm³':pp.unit)}`:eur(q.v)}</span><span class="tr"><span style="width:${(q.sh/mx*100).toFixed(1)}%"></span></span></div>`).join('')}</div>`;}
   h+=`<p class="sub">${LG('* Pays de l’Union européenne : pour le commerce entre pays de l’UE, la statistique indique le pays d’où la marchandise a été expédiée, pas celui où elle a été produite. Du café brésilien débarqué à Rotterdam compte ainsi comme venant des Pays-Bas.','* European Union country: for trade between EU countries, statistics record the country the goods were shipped from, not where they were produced. Brazilian coffee unloaded in Rotterdam therefore counts as coming from the Netherlands.')}</p>`;
   panel.innerHTML=h;return;}
- h+=seg+`<div class="sub"><span style="color:var(--imp)">━ ${LG('ce qui entre','coming in')}</span> · <span style="color:var(--exp)">━ ${LG('ce qui sort','going out')}</span> · ┅ ${LG('via un autre pays de l’UE','via another EU country')}</div>`+headline(d,ix);
+ h+=seg+`<div class="sub">${LG('Sur la carte, un trait par produit et par pays partenaire, de la couleur du produit, partant du pays de provenance ; épaisseur selon la valeur. ┅ via un autre pays de l’UE. Les boutons Produits filtrent aussi ces traits.','On the map, one line per product and partner country, in the product’s colour, starting from where it comes from; thickness shows value. ┅ via another EU country. The Products buttons filter these lines too.')}</div>`+headline(d,ix);
  for(const[g,gn]of Object.entries(GRP)){const rows=Object.keys(BIENS).filter(c=>BIENS[c].g===g).map(c=>{const dirs=pdir==='tous'?['import','export']:[pdir];const ps=dirs.map(dir=>[dir,parts(d,c,dir)]).filter(x=>x[1]);return ps.length?[c,ps]:null}).filter(Boolean);
-  if(!rows.length)continue;h+=`<h4>${gn}</h4><div class="rows">`+rows.map(([c,ps])=>`<button class="row prow" data-pbien="${c}"><span>${esc(BIENS[c].n)}</span><span class="v">${ps.map(([dir,pp])=>`<span class="${dir}">${dir==='import'?'↓':'↑'} ${eur(pp.tot)}</span>`).join(' ')}</span><span class="who">${ps.map(([dir,pp])=>`${dir==='import'?LG('de','from'):LG('vers','to')} ${partList(pp,3)}`).join(' · ')}</span></button>`).join('')+`</div>`;}
+  if(!rows.length)continue;h+=`<h4>${gn}</h4><div class="rows">`+rows.map(([c,ps])=>`<button class="row prow" data-pbien="${c}" style="--c:${bcol(c)}"><span><i class="sw"></i>${esc(BIENS[c].n)}</span><span class="v">${ps.map(([dir,pp])=>`<span class="${dir}">${dir==='import'?'↓':'↑'} ${eur(pp.tot)}</span>`).join(' ')}</span><span class="who">${ps.map(([dir,pp])=>`${dir==='import'?LG('de','from'):LG('vers','to')} ${partList(pp,3)}`).join(' · ')}</span></button>`).join('')+`</div>`;}
  h+=`<p class="sub">${LG(`↓ importé, ↑ exporté, en ${esc(ix.an)}. Cliquez sur un produit pour voir tous ses fournisseurs. * pays de l’UE par où la marchandise est passée (voir la note sous la carte).`,`↓ imported, ↑ exported, in ${esc(ix.an)}. Click a product to see all its suppliers. * EU country the goods passed through (see the note below the map).`)}</p>`+flows;
  panel.innerHTML=h;}
 function renderPaysTable(){const sec=$('paysSec');if(!pays||!PD[pays]){sec.hidden=true;return;}const d=PD[pays],n=nomP(pays),ix=IDX[pays];sec.hidden=false;
@@ -293,7 +303,7 @@ addEventListener('pointermove',e=>{
  if(h){const t=h.dataset.id?F.find(f=>f.id===h.dataset.id):null;const ix=h.dataset.inf?INF.find(x=>x.id===h.dataset.inf):null;tip.textContent=ix?`${ix.n}${ix.v!=null?' · '+infVal(ix).replace(/&#39;/g,"'"):''} · ${TY[ix.ty].t.toLowerCase()}`:h.dataset.arc!=null?arcTip(ARCS[+h.dataset.arc]):h.dataset.iso?nomP(h.dataset.iso)+(IDX[h.dataset.iso]?LG(' · cliquez pour voir ce qui entre et sort',' · click to see what comes in and goes out'):''):t?`${t.a} → ${t.b} · ${C[t.c].n} · ${t.tr.map(k=>TR[k].n.split(' (')[0]).join(' + ')} · ≈ ${nf(t.mt)} ${MES[t.ms].u}`:CP[h.dataset.cp];tip.style.display='block';const x=Math.min(e.clientX+14,innerWidth-270);tip.style.left=x+'px';tip.style.top=(e.clientY+14)+'px';}else tip.style.display='none';});
 addEventListener('pointerup',()=>{drag=null;fig.classList.remove('drag');});
 addEventListener('pointercancel',()=>{drag=null;moved=false;fig.classList.remove('drag');});
-svg.addEventListener('click',e=>{if(moved){moved=false;return;}const ih=e.target.closest('[data-inf]');if(ih)return pickInf(ih.dataset.inf);const h=e.target.closest('.hit');if(h&&h.dataset.arc!=null){const a=ARCS[+h.dataset.arc];return a&&setPays(a.i);}if(h)return pick(h.dataset.id);const ld=e.target.closest('#land path');if(ld&&PAYS[ld.dataset.iso]){if(ld.dataset.iso===pays&&!sel)return;return setPays(ld.dataset.iso);}const c=e.target.closest('.cp');if(c)return pickCP(c.dataset.cp);if(sel)clear();});
+svg.addEventListener('click',e=>{if(moved){moved=false;return;}const ih=e.target.closest('[data-inf]');if(ih)return pickInf(ih.dataset.inf);const h=e.target.closest('.hit');if(h&&h.dataset.arc!=null){const a=ARCS[+h.dataset.arc];if(!a)return;if(pbien===a.code&&IDX[a.i])return setPays(a.i);pbien=a.code;return render();}if(h)return pick(h.dataset.id);const ld=e.target.closest('#land path');if(ld&&PAYS[ld.dataset.iso]){if(ld.dataset.iso===pays&&!sel)return;return setPays(ld.dataset.iso);}const c=e.target.closest('.cp');if(c)return pickCP(c.dataset.cp);if(sel)clear();});
 function clamp(){const{W:Wd,H:Hd}=dims,k=view.k;let a=Wd-k*cb.x1,b=-k*cb.x0;view.x=a>b?(a+b)/2:Math.min(b,Math.max(a,view.x));a=Hd-k*cb.y1;b=-k*cb.y0;view.y=a>b?(a+b)/2:Math.min(b,Math.max(a,view.y));}
 function zoomAt(f,cx,cy){const k0=view.k,k=Math.max(1,Math.min(8,k0*f));view.x=cx-(cx-view.x)*k/k0;view.y=cy-(cy-view.y)*k/k0;view.k=k;clamp();render();}
 $('zin').onclick=()=>zoomAt(1.6,dims.W/2,dims.H/2);$('zout').onclick=()=>zoomAt(1/1.6,dims.W/2,dims.H/2);$('zre').onclick=()=>draw();
