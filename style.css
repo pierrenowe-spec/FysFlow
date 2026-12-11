@@ -146,3 +146,5 @@ circle.me{fill:var(--imp);stroke:var(--bg)}
 #paysSec .sub{max-width:90ch}
 @media(max-width:600px){#paysbar .sub{display:none}#paysTbl .grp-h{display:block}}
 svg.paysmode:not(.sel) .fl{opacity:.35}svg.paysmode:not(.sel) .fl.anim{opacity:0}
+/* réseau routier européen : des centaines de lignes fines, plus discrètes que les grands flux */
+.fl.rt{opacity:.55}
