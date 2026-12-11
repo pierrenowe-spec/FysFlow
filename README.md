@@ -36,3 +36,12 @@ Ajouter un flux se fait sans toucher au code : voir [CONTRIBUER.md](CONTRIBUER.m
 - **Tonnes, dollars et conteneurs ne se mélangent pas.** Les biens manufacturés sont publiés en valeur (Md$) ou en conteneurs (EVP) : chaque mesure a ses propres totaux et son propre style de ligne.
 - **La qualité est affichée** : `publié` (repris tel quel), `converti` (changement d'unité), `estimé` ou `extrapolé` (calculé, méthode obligatoire).
 - **Les routes sont schématiques** : elles indiquent les passages obligés, pas la trajectoire exacte des navires.
+
+## L'assistant « Poser une question »
+
+Le bouton **Poser une question** ouvre une colonne où une IA (Claude, d'Anthropic) répond à partir des fichiers `data/*.csv` et cite ses sources.
+
+- `assistant.js`, `assistant.css` : la colonne, côté site. L'adresse du serveur se règle dans `index.html`, attribut `data-api` de `<aside id="ia">`. Vide, la colonne affiche « pas encore branché ».
+- `worker/` : le petit serveur (Cloudflare Worker) qui garde la clé API secrète, relit les données publiées sur `main` au plus une fois par heure, limite chaque visiteur à 8 questions par minute et n'accepte que les appels venant du site.
+
+Mise en ligne (une seule fois) : créer un Worker Cloudflare relié à ce dépôt avec `worker` comme dossier racine, ajouter le secret `ANTHROPIC_API_KEY`, puis copier l'adresse du Worker dans `data-api`. Fixer une limite de dépense mensuelle dans la console Anthropic.

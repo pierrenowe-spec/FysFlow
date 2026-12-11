@@ -1,0 +1,21 @@
+# Petit serveur de l'assistant FysFlow (Cloudflare Worker).
+# La clé API Claude n'est PAS ici : elle s'ajoute comme secret
+# dans le tableau de bord Cloudflare (nom : ANTHROPIC_API_KEY).
+name = "fysflow-assistant"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+# Modèle Claude utilisé. claude-haiku-5-5 coûte environ 20 fois moins cher.
+MODELE = "claude-opus-5-5"
+# Sites autorisés à appeler l'assistant (séparés par des virgules).
+ORIGINES = "https://pierrenowe-spec.github.io,http://localhost:8000"
+# D'où le serveur lit les données (toujours la version publiée sur main).
+DONNEES = "https://raw.githubusercontent.com/pierrenowe-spec/FysFlow/main/data/"
+
+# Limite anti-abus : 8 questions par minute et par visiteur.
+[[ratelimits]]
+name = "LIMITE"
+namespace_id = "1001"
+simple = { limit = 8, period = 60 }

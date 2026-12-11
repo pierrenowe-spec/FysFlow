@@ -1,0 +1,30 @@
+/* FysFlow, colonne « Poser une question » : bouton fixe en bas à droite, colonne à droite sur ordinateur, plein écran sur téléphone. */
+.ia-ouvrir{position:fixed;right:max(2vw,14px);bottom:max(2vw,14px);z-index:20;font:600 16px/1 "Hanken Grotesk",system-ui,sans-serif;min-height:48px;padding:0 20px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);cursor:pointer;box-shadow:0 4px 18px rgb(0 0 0/.18);display:inline-flex;align-items:center;gap:10px}
+.ia-ouvrir svg{width:20px;height:20px}
+.ia{position:fixed;top:0;right:0;bottom:0;z-index:30;width:min(420px,100vw);background:var(--bg);border-left:1px solid var(--rule);box-shadow:-8px 0 30px rgb(0 0 0/.12);display:flex;flex-direction:column;transform:translateX(105%);transition:transform .25s ease;visibility:hidden}
+.ia.ouvert{transform:none;visibility:visible}
+@media (prefers-reduced-motion:reduce){.ia{transition:none}}
+.ia-tete{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-bottom:1px solid var(--rule)}
+.ia-tete h2{font-size:20px;margin:0}
+.ia-fermer{width:40px;height:40px;border-radius:6px;border:1px solid var(--edge);background:var(--bg);color:var(--ink);font:400 22px/1 "Hanken Grotesk",sans-serif;cursor:pointer}
+.ia-fil{flex:1;overflow-y:auto;padding:16px 18px;display:flex;flex-direction:column;gap:14px}
+.ia-intro{font-size:15px;color:var(--mut);margin:0}
+.ia-idees{display:flex;flex-wrap:wrap;gap:8px}
+.ia-idees button{font:inherit;font-size:14px;text-align:left;border:1px solid var(--edge);background:var(--bg);color:var(--ink);border-radius:14px;padding:8px 12px;min-height:40px;cursor:pointer}
+.ia-idees button:hover{background:var(--soft)}
+.ia-msg{font-size:15px;line-height:1.5;max-width:100%}
+.ia-msg p{margin:0 0 8px}.ia-msg p:last-child{margin:0}
+.ia-msg.moi{align-self:flex-end;background:var(--ink);color:var(--bg);padding:9px 13px;border-radius:14px 14px 4px 14px;max-width:85%;white-space:pre-wrap}
+.ia-msg.ia-rep{background:var(--soft);border:1px solid var(--rule);padding:12px 14px;border-radius:14px 14px 14px 4px}
+.ia-msg.erreur{color:var(--pt)}
+.ia-src{font-size:13px;margin-top:10px;padding-top:8px;border-top:1px solid var(--rule);color:var(--mut)}
+.ia-src a{display:block;color:var(--ink);margin-top:2px}
+.ia-cite{font-size:12px;vertical-align:super;line-height:0;text-decoration:none;color:var(--mut);margin-left:1px}
+.ia-attente{color:var(--mut);font-size:15px}
+.ia-attente::after{content:"";animation:ia-pts 1.2s steps(4) infinite}
+@keyframes ia-pts{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+.ia-form{display:flex;gap:8px;padding:12px 18px 16px;border-top:1px solid var(--rule)}
+.ia-form textarea{flex:1;font:inherit;font-size:16px;resize:none;min-height:48px;max-height:140px;padding:11px 12px;border-radius:10px;border:1px solid var(--edge);background:var(--bg);color:var(--ink)}
+.ia-form button{font:600 15px/1 "Hanken Grotesk",sans-serif;min-width:48px;min-height:48px;padding:0 14px;border-radius:10px;border:0;background:var(--ink);color:var(--bg);cursor:pointer}
+.ia-form button:disabled{opacity:.45;cursor:default}
+.ia-note{font-size:12px;color:var(--mut);padding:0 18px 12px;margin:-6px 0 0}
