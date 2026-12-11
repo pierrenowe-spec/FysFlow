@@ -1,0 +1,101 @@
+id,titre
+eiaCN,"EIA, Today in Energy: China's crude oil imports in 2024"
+eiaCA,"EIA, Today in Energy: US imports of Canadian crude"
+ind,"Statista, based on the Energy Institute: India's crude suppliers, 2024"
+meesJP,MEES: Japanese crude imports 2024 (2.32 Mb/d)
+spJP,S&P Global: 95% dependence on Middle East crude
+eiaLNG,"EIA, Today in Energy: US LNG exports in 2024"
+gii,"GIIGNL, 2025 annual report (2024 data)"
+gas,Gassco: record Norwegian gas deliveries in 2024
+pos,"Interfax: Gazprom, Power of Siberia deliveries 2024"
+fm,Fastmarkets: Russian wheat exports 2023/24
+soy,"Reuters (via Business Recorder), based on Chinese customs, 2024"
+feAU,Banchero Costa via Hellenic Shipping News: Chinese iron ore imports
+feBR,Hellenic Shipping News: Brazilian iron ore exports to China
+argCN,"Argaam, based on Reuters and Chinese customs: China's crude suppliers in 2024"
+tbsCN,"TBS News, based on Reuters: Chinese crude imports 2024 (Venezuela: 1.5 Mt declared)"
+brOil,"Rigzone, based on Bloomberg: oil, Brazil's top export in 2024"
+veOil,"BOE Report, based on Reuters: Venezuela's oil exports in 2024"
+gyOil,"Investing.com, based on Reuters: Guyana's oil exports in 2024"
+eiaUS,"EIA, Today in Energy: US crude exports in 2024"
+cpc,Trend: 63 Mt loaded at the CPC terminal in 2024
+glob,"BOE Report, based on Reuters: oil routes in 2024 (Trans Mountain)"
+espo,"Wikipedia: Eastern Siberia–Pacific Ocean pipeline, 600,000 barrel/day China branch"
+cts,"The Loadstar, based on Container Trade Statistics: container traffic 2024"
+rail,"Chinese government: 19,000 China–Europe trains in 2024"
+bts,BTS (US Department of Transportation): cross-border freight 2024 by mode
+bea,"BEA: US imports of vehicles, parts and engines by country, 2024"
+dsBD,"The Daily Star, based on Eurostat: clothing from Bangladesh and China to the EU in 2024"
+krChip,The Jakarta Post: South Korean semiconductor exports in 2024
+icW,"Wikipedia, based on Trade Map: integrated circuit exports by country, 2024"
+phone,World's Top Exports: US phone imports by country
+batt,"TechNode: the United States, top buyer of Chinese batteries in 2024"
+comext,"Eurostat, Comext (DS-045409): trade of EU countries by product and partner, 2024"
+nrgTiOil,Eurostat (nrg_ti_oil): crude oil imports by country of origin
+nrgTiGas,Eurostat (nrg_ti_gas): natural gas imports by country of origin
+nrgTiSff,Eurostat (nrg_ti_sff): hard coal imports by country of origin
+nrgIndId,Eurostat (nrg_ind_id): energy import dependency rate
+witsCu,"World Bank WITS (Comtrade): Chinese imports of copper ores and concentrates (HS 2603) by country, 2024"
+smmCu,SMM: Chinese copper concentrate imports in 2024 (28.1 Mt)
+smmLi,"SMM: Chinese lithium concentrate imports, 2024 (Australia 3.03 Mt, 63%)"
+smmLiC,"SMM: Chinese lithium carbonate imports in 2024 (Chile 184,000 t)"
+smmCo11,"SMM: Chinese imports of cobalt intermediates, January–November 2024"
+smmCo12,"SMM: Chinese imports of cobalt intermediates, December 2024"
+witsNi,"World Bank WITS (Comtrade): Chinese imports of nickel ores (HS 2604) by country, 2024"
+mysteelNi,"Mysteel, based on Chinese customs: ferronickel imports in 2024 (Indonesia 8.67 Mt)"
+witsTR,"World Bank WITS (Comtrade): Chinese imports of rare earth compounds (HS 2846.90) by country, 2024"
+adamas,Adamas Intelligence: record Chinese rare earth magnet exports in 2024
+sxcoal,"Sxcoal, based on Chinese customs: China's coal imports in 2024 by country"
+witsChIN,"World Bank WITS (Comtrade): Indian coal imports (HS 2701) by country, 2024"
+witsChJP,"World Bank WITS (Comtrade): Japanese coal imports (HS 2701) by country, 2024"
+witsU,"World Bank WITS (Comtrade): Chinese imports of natural uranium (HS 2844.10) by country, 2024"
+wnnU,"World Nuclear News, based on the EIA: uranium purchases by US power plants in 2024 by origin"
+rte24,"RTE, 2024 Electricity Report: key results (exchanges by border)"
+cer24,Canada Energy Regulator: electricity trade in 2024
+witsNH3,"World Bank WITS (Comtrade): ammonia exports from Trinidad and Tobago (HS 2814.10) by country, 2024"
+phRiz,"Manila Bulletin, based on the Bureau of Plant Industry: Philippine rice imports in 2024"
+usMais,"Illinois Corn, based on the USDA: record Mexican purchases of US maize in 2023/24"
+idPalme,"Investortrust: India, the second-largest market for Indonesian palm oil in 2024"
+brCafe,"Agrolink, based on the Brazilian Ministry of Agriculture: buyers of Brazilian coffee, 2024 coffee year"
+witsCacao,"World Bank, WITS (Comtrade): cocoa beans exported to the Netherlands in 2024"
+cbiCacao,CBI (Dutch Ministry of Foreign Affairs): the European cocoa market
+ecCrevette,World Fishing: Ecuador's shrimp exports in 2024
+abiec,"Tridge, based on ABIEC: Brazilian beef exports in 2024"
+potasse,"Parliament of Canada (HillNotes), based on Statistics Canada: potash in Canada–US trade"
+ocpIn,India Sea Trade News: OCP phosphate fertiliser deliveries to India
+inPharma,"Free Press Journal, based on Pharmexcil: India's pharmaceutical exports in 2024-25"
+cnApi,"ChemAnalyst, based on DGCIS: Indian imports of active ingredients, April-December 2023"
+infolink,"TaiyangNews, based on InfoLink Consulting: Chinese solar panel exports in 2024 (235.9 GW)"
+infolink2,"SolarQuarter, based on InfoLink: Chinese panel exports in 2024 by region and country"
+emberCell,"Ember: Chinese solar cell exports soar (cells and wafers, 2022–2025)"
+cbSaudi,Carbon Brief (based on Ember): Saudi Arabia's surprisingly massive imports of Chinese panels
+spwUS,"Solar Power World, based on the USITC: where US panel imports came from in 2024"
+seaUS,Gulf News (based on Reuters): US tariffs on solar from Southeast Asia
+roadGoIaRc,"Eurostat (road_go_ia_rc): international road freight by country of loading and unloading, in tonnes, 2024"
+gmkScrap,"GMK Center, based on Eurostat: the EU exported 16.7 Mt of scrap in 2024"
+tuikScrap,"SteelOrbis, based on the Turkish Statistical Institute (TÜİK): Turkish scrap imports in 2024"
+euwidPl,"EUWID, based on Eurostat: EU plastic waste exports to Turkey, 2025"
+ueBale,Council of the EU: new rules on waste shipments
+moejPl,"Japanese Ministry of the Environment: Japan's plastic waste exports, Asian network workshop 2025"
+unuPip,"United Nations University and the Basel Convention, “Person in the Port” project: used electronics imported into Nigeria"
+gem24,"ITU and UNITAR, Global E-waste Monitor 2024"
+tgNb,TeleGeography: how many submarine cables are there?
+tg99,TeleGeography: do cables carry over 99% of intercontinental traffic?
+cMarea,Wikipedia: MAREA
+cDunant,Google Cloud: the Dunant cable is live
+c2Africa,Meta Engineering: 2Africa core system completed
+cEquiano,Wikipedia: Equiano
+cElla,Wikipedia: EllaLink
+cPeace,Wikipedia: PEACE Cable
+cFaster,Wikipedia: FASTER
+cSCN,Telecoms.com: Southern Cross NEXT goes live
+llPorts,Lloyd's List: One Hundred Container Ports 2025 (2024 ranking)
+adarPorts,"ADAR: Asia's largest container ports, 2024 traffic"
+rtm24,Port of Rotterdam: 2024 throughput
+lax24,Transport Topics: the Port of Los Angeles in 2024
+suez24,Euronews (AFP): Suez Canal revenue plunges in 2024
+suez26,Transport Topics: the Suez Canal benefits from the Hormuz crisis (September 2026)
+pan26,Panama Canal Authority: fiscal year 2026
+sbp24,NGO Shipbreaking Platform: ships broken up worldwide in 2024
+argusSb,"Argus Media, based on NGO Shipbreaking Platform: ships broken up in 2024 by country"
+mexSb,The Maritime Executive: South Asian yards lead in 2024

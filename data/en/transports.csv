@@ -1,0 +1,13 @@
+id,nom,explication
+petrolier,Oil tanker,"Tanker ship for crude: the largest (VLCCs) carry 2 million barrels, about 300,000 t."
+methanier,LNG carrier,"Ship carrying gas liquefied at −162 °C, about 70,000 t of LNG per voyage."
+vraquier,Bulk carrier,"Ship with open holds for ore, coal and grain; a Valemax carries 400,000 t."
+porteconteneurs,Container ship,"The ship of manufactured goods: the largest stack 24,000 containers."
+roulier,Ro-ro (car carrier),"A floating car park where vehicles drive on and off via ramps, up to 7,000–9,000 vehicles."
+oleoduc,Oil pipeline,"A pipe for oil: cheap to run but fixed, it ties producer and buyer together for the long term."
+gazoduc,Gas pipeline,"A pipe for natural gas, on land or under the sea."
+rail,Train,"Trains of containers or wagons: faster than ships, cheaper than planes."
+camion,Truck,"The leading mode for trade between neighbouring countries, door to door."
+avion,Cargo plane,"According to IATA, less than 1% of world trade by weight but about a third by value: chips, phones, medicines."
+ligne,High-voltage power line,"Overhead lines and submarine cables between neighbouring grids: electricity can hardly be stored, so it crosses the border the instant it is produced."
+gazier,"Gas carrier (LPG, ammonia)","Refrigerated or pressurised tanker for liquefied gases other than LNG: propane, butane, ammonia (liquid at −33 °C)."

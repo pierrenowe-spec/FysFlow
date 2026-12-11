@@ -25,3 +25,7 @@ Les infrastructures (`data/infrastructures.csv`) ne sont pas des flux : ce sont 
 - `port` et `demolition` : remplir `lon` et `lat` ; `valeur` en M EVP (ports) ou en nombre de navires démolis ;
 - `canal` : `passage` est l'identifiant du point de passage dans `data/points.csv` (`SUE`, `PAN`) ; ses chiffres s'affichent quand on clique sur ce point ;
 - `sources` et `explication` comme pour un flux.
+
+# La version anglaise
+
+Le site existe en français et en anglais (sélecteur en haut à droite, ou `?lang=en` dans l'adresse). Les textes de l'interface sont dans `app.js` (fonction `LG('français','English')`) et dans `index.html` (blocs `data-lang="fr"` / `data-lang="en"`). Les textes des données sont traduits dans `data/en/`, un fichier par fichier de `data/`, avec seulement l'identifiant et les colonnes de texte (par ex. `data/en/flux.csv` : `id,methode,mode,explication`). Quand vous ajoutez un flux, une source ou un produit, ajoutez aussi sa ligne anglaise ; sinon le texte français s'affiche dans la version anglaise, et `scripts/valider.py` le signale. Les noms de pays anglais viennent du navigateur (codes ISO de `data/pays.csv`).

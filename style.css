@@ -196,4 +196,14 @@ svg.paysmode:not(.sel) .fl{opacity:.35}svg.paysmode:not(.sel) .fl.anim{opacity:0
 @media(max-width:600px){.ctl{padding:2px 14px}.ctl .grp{grid-template-columns:minmax(0,1fr);gap:8px;padding:14px 0;overflow:visible}.ctl .lab{padding-top:0}#modes{flex-direction:column}#modes .tog{margin-left:0}}
 
 @media(max-width:600px){.crow,#chips .crow,#modes .opts,#infra .opts{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.crow::-webkit-scrollbar,.ctl .opts::-webkit-scrollbar{display:none}.crow>*,#modes .opts>*,#infra .opts>*{flex:none}}
+
+/* langues : chaque texte fixe existe en deux versions, data-lang="fr" et data-lang="en" ; on cache celle qui ne correspond pas à <html lang> */
+html[lang=en] [data-lang=fr],html:not([lang=en]) [data-lang=en]{display:none!important}
+.topbar{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.langsel{display:flex;align-items:center;gap:6px;flex:none;margin-top:2px}
+.langsel select{font:inherit;font-size:15px;min-height:40px;padding:6px 12px;border-radius:999px;border:1px solid var(--edge);background:var(--bg);color:var(--ink);cursor:pointer}
+.langsel select:focus-visible{outline:3px solid var(--imp);outline-offset:1px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+@media(max-width:600px){.topbar{display:block;position:relative}.langsel{position:absolute;right:0;top:-6px;margin:0}.langsel select{min-height:34px;font-size:14px;padding:4px 10px}}
 [hidden]{display:none!important}

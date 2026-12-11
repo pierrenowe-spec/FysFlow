@@ -1,0 +1,12 @@
+unite,affiche,libelle,explication
+Mt,Mt,million tonnes,already in tonnes
+Mb/j,Mb/d,million barrels per day,"crude: 1 t ≈ 7.33 barrels, × 365 days"
+Gpi³/j,Bcf/d,billion cubic feet per day (LNG),1 Mt of LNG ≈ 48 billion cubic feet of gas
+Gm³,bcm,billion cubic metres of gas,"LNG equivalent: 1 bcm ≈ 0.735 Mt"
+Md$,$bn,billion dollars per year,"customs value: what is paid, not what it weighs"
+M EVP,M TEU,million twenty-foot equivalent units per year,1 TEU = one 6 m box; a 12 m container counts as 2
+kt,kt,thousand tonnes,"1,000 t = 0.001 Mt"
+TWh,TWh,terawatt-hours per year,"1 TWh = 1 billion kWh, roughly the annual use of 200,000 French households"
+M sacs,M bags,million 60 kg bags of coffee,coffee: 1 bag = 60 kg
+GW,GW,gigawatts of solar panels (peak capacity) per year,"manufacturers and customs count panels by capacity: 1 GW ≈ 1.7 million 600 W panels"
+navires,ships,ships,
