@@ -97,7 +97,7 @@ def main():
     for o, d, v in lignes[:25]:
         print(f"  {o} -> {d} : {v/1000:.1f} Mt ({len(declarants[(o, d)])} pays déclarants)")
     with open(D / "routes.csv", "w", encoding="utf-8", newline="") as f:
-        w = csv.writer(f, lineterminator="\n")
+        w = csv.writer(f, lineterminator="\r\n")
         w.writerow(["origine", "destination", "kt", "annee", "source"])
         for o, d, v in lignes:
             w.writerow([o, d, round(v), annee, "roadGoIaRc"])

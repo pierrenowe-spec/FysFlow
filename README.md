@@ -28,8 +28,11 @@ python3 -m http.server 8000
 | `data/pays.csv` | Les pays : codes ISO, nom en français, point d'ancrage sur la carte |
 | `data/biens.csv` | Les 29 produits suivis par pays (code douanier SH), leur groupe et une phrase d'explication |
 | `data/pays/` | Un fichier par pays de l'UE (`BEL.csv`…) : importations et exportations par produit et par partenaire, plus l'origine réelle du pétrole, du gaz et du charbon ; `index.csv` résume chaque pays. Généré par `scripts/maj_pays.py` |
+| `data/routes.csv` | Le réseau routier européen : tonnes transportées par camion entre deux pays (chargement → déchargement), en milliers de tonnes, toutes les paires d'au moins 100 000 t. Généré par `scripts/maj_routes.py` |
+| `data/centres_routiers.csv` | Pour chaque pays du réseau routier, le carrefour d'où partent ses lignes sur la carte |
 | `data/monde.json` | Fond de carte Natural Earth 1:110m (domaine public), sans l'Antarctique |
 | `scripts/maj_pays.py` | Télécharge les données par pays depuis l'API d'Eurostat ; lancé par le workflow GitHub Actions « Mettre à jour les données par pays » (onglet Actions, « Run workflow ») |
+| `scripts/maj_routes.py` | Télécharge le fret routier international depuis Eurostat (`road_go_ia_rc`) ; lancé par le workflow « Mettre à jour le réseau routier » |
 | `scripts/valider.py` | Vérifie la cohérence des données ; lancé automatiquement par GitHub Actions |
 
 Ajouter un flux se fait sans toucher au code : voir [CONTRIBUER.md](CONTRIBUER.md).
