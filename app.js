@@ -5,7 +5,7 @@ const CSV=t=>{const rows=[];let r=[],c='',q=false;for(let i=0;i<t.length;i++){co
  if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}
  else if(ch==='"')q=true;else if(ch===','){r.push(c);c=''}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&t[i+1]==='\n')i++;r.push(c);c='';if(r.length>1||r[0]!=='')rows.push(r);r=[]}else c+=ch}
  if(c!==''||r.length){r.push(c);rows.push(r)}const h=rows.shift();return rows.map(x=>Object.fromEntries(h.map((k,i)=>[k,x[i]??''])))};
-const get=(u,j)=>fetch(u).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return j?r.json():r.text()});
+const get=(u,j)=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return j?r.json():r.text()});
 const [tPr,tPts,tSrc,tUn,tFl,tTr,world,tPays,tBiens,tZones,tIdx]=await Promise.all([get('data/produits.csv'),get('data/points.csv'),get('data/sources.csv'),get('data/unites.csv'),get('data/flux.csv'),get('data/transports.csv'),get('data/monde.json',1),get('data/pays.csv'),get('data/biens.csv'),get('data/zones.csv'),get('data/pays/index.csv').catch(()=>'pays\n')]);
 const C={},W={},CP={},CPT={},S={},U={},TR={};
 const css=(k,a,b)=>document.documentElement.style.setProperty('--'+k,`light-dark(${a},${b})`);
