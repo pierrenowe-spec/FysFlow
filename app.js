@@ -11,8 +11,8 @@ const C={},W={},CP={},CPT={},S={},U={},TR={};
 const css=(k,a,b)=>document.documentElement.style.setProperty('--'+k,`light-dark(${a},${b})`);
 for(const p of CSV(tPr)){C[p.id]={n:p.nom,cat:p.categorie};css(p.id,p.couleur_clair,p.couleur_sombre);}
 for(const t of CSV(tTr)){TR[t.id]={n:t.nom,t:t.explication};css('t-'+t.id,t.couleur_clair,t.couleur_sombre);}
-/* trois mesures qu'on ne mélange jamais : tonnage, valeur, conteneurs. k = échelle de l'épaisseur des lignes */
-const MES={tonnage:{u:'Mt/an',s:'Mt',k:1,n:'en tonnage'},valeur:{u:'Md$/an',s:'Md$',k:1,n:'en valeur'},conteneurs:{u:'M EVP/an',s:'M EVP',k:10,n:'en conteneurs'}};
+/* quatre mesures qu'on ne mélange jamais : tonnage, valeur, conteneurs, puissance. k = échelle de l'épaisseur des lignes */
+const MES={tonnage:{u:'Mt/an',s:'Mt',k:1,n:'en tonnage'},valeur:{u:'Md$/an',s:'Md$',k:1,n:'en valeur'},conteneurs:{u:'M EVP/an',s:'M EVP',k:10,n:'en conteneurs'},puissance:{u:'GW/an',s:'GW',k:2,n:'en puissance de panneaux'}};
 const CAT={matieres:'Matières premières',manufactures:'Biens manufacturés'};
 for(const p of CSV(tPts)){W[p.id]=[+p.lon,+p.lat];if(p.point_de_passage==='oui'){CP[p.id]=p.nom;CPT[p.id]=p.description;}}
 for(const s of CSV(tSrc))S[s.id]=[s.titre,s.url];
@@ -127,7 +127,7 @@ function srcs(f){return f.s.map(k=>`<li><a href="${esc(S[k][1])}" target="_blank
 function renderPanel(list){
  if(sel&&sel.f){const f=sel.f;const cps=f.r.filter(k=>CP[k]);
   panel.innerHTML=`<button class="back" data-back>← Tous les flux</button><div class="tag" style="--c:${cv(f.c)}"><i></i>${C[f.c].n} · ${CAT[C[f.c].cat]}</div><h3>${esc(f.a)} → ${esc(f.b)}</h3>
-  <div class="big">${nv(f.v)} ${esc(f.u)}</div><div class="sub">${f.ms==='tonnage'?`≈ ${nf(f.mt)} Mt/an`:f.ms==='valeur'?'valeur par an, pas un tonnage':'conteneurs par an'} · ${esc(f.y)}${f.q?` <span class="q e" title="${esc(f.qm)}">${esc(f.q)}</span>`:' <span class="q">publié</span>'}</div>
+  <div class="big">${nv(f.v)} ${esc(f.u)}</div><div class="sub">${f.ms==='tonnage'?`≈ ${nf(f.mt)} Mt/an`:f.ms==='valeur'?'valeur par an, pas un tonnage':f.ms==='puissance'?'puissance de panneaux par an, pas un tonnage':'conteneurs par an'} · ${esc(f.y)}${f.q?` <span class="q e" title="${esc(f.qm)}">${esc(f.q)}</span>`:' <span class="q">publié</span>'}</div>
   ${f.qm?`<div class="sub" style="margin-top:4px">${esc(f.qm)}</div>`:''}
   <div class="sub" style="margin-top:12px">Transport : ${esc(f.m)}</div><div class="trs">${trTags(f)}</div>
   <p>${esc(f.t)}</p>${cps.length?`<div class="sub">Passe par</div><div class="pass">${cps.map(c=>`<button data-cp="${c}">${esc(CP[c])}</button>`).join('')}</div>`:''}
@@ -139,7 +139,7 @@ function renderPanel(list){
  const fn=filt==='tous'?'Tous produits':filt.startsWith('cat:')?CAT[filt.slice(4)]:C[filt].n,tn=tfilt==='tous'?'':' · '+TR[tfilt].n;
  if(!list.length){panel.innerHTML=`<div class="sub">${esc(fn+tn)}</div><p>Aucun flux de cette carte ne correspond à ce filtre.</p>`;return;}
  const tot=sumBy(list);
- panel.innerHTML=`<div class="sub">${esc(fn+tn)} · ${list.length} flux</div><div class="big tot">${tot.join('<br>')}</div><div class="sub">cumul des flux affichés ; tonnes, dollars et conteneurs ne s’additionnent pas</div>
+ panel.innerHTML=`<div class="sub">${esc(fn+tn)} · ${list.length} flux</div><div class="big tot">${tot.join('<br>')}</div><div class="sub">cumul des flux affichés ; tonnes, dollars, conteneurs et gigawatts ne s’additionnent pas</div>
  <h4>Par mode de transport</h4><div class="sub">Cliquez pour filtrer. Un flux qui combine deux modes compte dans chacun.</div>${modeBars(list)}
  <h4>Flux, du plus gros au plus petit</h4>${bars(list)}`;}
 
