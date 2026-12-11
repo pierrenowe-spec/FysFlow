@@ -56,8 +56,6 @@ produit,sens,partenaire,valeur,unite,tonnes,annee,source
 2701,export,POL,0.03,M€,38,2024,comext
 2701,export,HUN,0.01,M€,19,2024,comext
 2701,export,ALB,0.01,M€,15,2024,comext
-2701,export,SGP,0.0,M€,0,2024,comext
-2701,export,BRA,0.0,M€,0,2024,comext
 1001,import,MONDE,270.88,M€,1127447,2024,comext
 1001,import,HORS_UE,112.19,M€,468131,2024,comext
 1001,import,BGR,109.32,M€,476857,2024,comext
@@ -118,8 +116,6 @@ produit,sens,partenaire,valeur,unite,tonnes,annee,source
 1201,export,HORS_UE,0.0,M€,2,2024,comext
 1201,export,BGR,0.64,M€,1338,2024,comext
 1201,export,CYP,0.52,M€,1022,2024,comext
-1201,export,XKX,0.0,M€,2,2024,comext
-1201,export,GBR,0.0,M€,0,2024,comext
 0901,import,MONDE,395.59,M€,58900,2024,comext
 0901,import,HORS_UE,168.05,M€,37831,2024,comext
 0901,import,ITA,111.53,M€,11118,2024,comext
@@ -141,17 +137,9 @@ produit,sens,partenaire,valeur,unite,tonnes,annee,source
 1801,import,NLD,22.43,M€,3225,2024,comext
 1801,import,BEL,5.63,M€,769,2024,comext
 1801,import,DEU,3.56,M€,417,2024,comext
-1801,import,FRA,0.0,M€,1,2024,comext
-1801,import,ESP,0.0,M€,1,2024,comext
-1801,import,SVK,0.0,M€,0,2024,comext
 1801,export,MONDE,0.01,M€,61,2024,comext
 1801,export,HORS_UE,0.0,M€,1,2024,comext
 1801,export,CYP,0.01,M€,60,2024,comext
-1801,export,CHE,0.0,M€,1,2024,comext
-1801,export,ITA,0.0,M€,0,2024,comext
-1801,export,USA,0.0,M€,0,2024,comext
-1801,export,GBR,0.0,M€,0,2024,comext
-1801,export,IND,0.0,M€,0,2024,comext
 0803,import,MONDE,160.9,M€,235319,2024,comext
 0803,import,HORS_UE,154.91,M€,227306,2024,comext
 0803,import,ECU,143.31,M€,208519,2024,comext
@@ -205,7 +193,6 @@ produit,sens,partenaire,valeur,unite,tonnes,annee,source
 2601,import,SWE,2.16,M€,12614,2024,comext
 2601,import,DEU,0.15,M€,390,2024,comext
 2601,import,FRA,0.01,M€,21,2024,comext
-2601,import,NLD,0.0,M€,0,2024,comext
 7403,import,MONDE,668.54,M€,84084,2024,comext
 7403,import,HORS_UE,436.87,M€,51675,2024,comext
 7403,import,COG,302.11,M€,35329,2024,comext
@@ -253,7 +240,6 @@ produit,sens,partenaire,valeur,unite,tonnes,annee,source
 7102,export,CYP,0.18,M€,0,2024,comext
 7102,export,CHE,0.04,M€,0,2024,comext
 7102,export,THA,0.01,M€,0,2024,comext
-7102,export,DEU,0.0,M€,0,2024,comext
 7108,import,MONDE,18.68,M€,1,2024,comext
 7108,import,HORS_UE,11.93,M€,0,2024,comext
 7108,import,CHE,11.86,M€,0,2024,comext

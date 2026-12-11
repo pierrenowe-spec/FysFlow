@@ -14,7 +14,6 @@ produit,sens,partenaire,valeur,unite,tonnes,annee,source
 2709,export,DEU,1.39,M€,2631,2024,comext
 2709,export,AUT,1.08,M€,81,2024,comext
 2709,export,BEL,0.01,M€,4,2024,comext
-2709,export,BRA,0.0,M€,0,2024,comext
 2710,import,MONDE,25249.47,M€,33143261,2024,comext
 2710,import,HORS_UE,13551.93,M€,18594754,2024,comext
 2710,import,BEL,3561.62,M€,4115436,2024,comext

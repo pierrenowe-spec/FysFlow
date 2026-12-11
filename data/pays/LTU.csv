@@ -53,8 +53,6 @@ produit,sens,partenaire,valeur,unite,tonnes,annee,source
 2701,export,LVA,1.13,M€,5992,2024,comext
 2701,export,SVK,0.1,M€,506,2024,comext
 2701,export,EST,0.08,M€,332,2024,comext
-2701,export,UKR,0.0,M€,1,2024,comext
-2701,export,SRB,0.0,M€,1,2024,comext
 1001,import,MONDE,20.77,M€,47059,2024,comext
 1001,import,HORS_UE,0.32,M€,2300,2024,comext
 1001,import,NLD,11.07,M€,959,2024,comext
@@ -117,8 +115,6 @@ produit,sens,partenaire,valeur,unite,tonnes,annee,source
 1201,export,ROU,0.41,M€,910,2024,comext
 1201,export,DEU,0.18,M€,274,2024,comext
 1201,export,LVA,0.07,M€,243,2024,comext
-1201,export,RUS,0.0,M€,1,2024,comext
-1201,export,EST,0.0,M€,0,2024,comext
 0901,import,MONDE,214.0,M€,26425,2024,comext
 0901,import,HORS_UE,7.62,M€,1670,2024,comext
 0901,import,DNK,81.04,M€,8621,2024,comext
@@ -149,8 +145,6 @@ produit,sens,partenaire,valeur,unite,tonnes,annee,source
 1801,export,NLD,0.06,M€,30,2024,comext
 1801,export,GBR,0.04,M€,5,2024,comext
 1801,export,RUS,0.01,M€,1,2024,comext
-1801,export,EST,0.0,M€,1,2024,comext
-1801,export,LVA,0.0,M€,0,2024,comext
 0803,import,MONDE,34.51,M€,42837,2024,comext
 0803,import,HORS_UE,14.16,M€,19432,2024,comext
 0803,import,ECU,13.67,M€,19147,2024,comext
@@ -204,8 +198,6 @@ produit,sens,partenaire,valeur,unite,tonnes,annee,source
 2601,import,NLD,0.02,M€,2,2024,comext
 2601,export,MONDE,0.0,M€,0,2024,comext
 2601,export,HORS_UE,0.0,M€,0,2024,comext
-2601,export,USA,0.0,M€,0,2024,comext
-2601,export,CHN,0.0,M€,0,2024,comext
 7403,import,MONDE,3.55,M€,631,2024,comext
 7403,import,HORS_UE,3.1,M€,580,2024,comext
 7403,import,KAZ,2.79,M€,525,2024,comext
@@ -236,8 +228,6 @@ produit,sens,partenaire,valeur,unite,tonnes,annee,source
 7601,export,ARE,0.11,M€,96,2024,comext
 7601,export,IND,0.08,M€,47,2024,comext
 7601,export,HKG,0.06,M€,43,2024,comext
-7601,export,BLR,0.0,M€,0,2024,comext
-7601,export,EST,0.0,M€,1,2024,comext
 7102,import,MONDE,0.58,M€,0,2024,comext
 7102,import,HORS_UE,0.53,M€,0,2024,comext
 7102,import,ISR,0.35,M€,0,2024,comext
@@ -248,7 +238,6 @@ produit,sens,partenaire,valeur,unite,tonnes,annee,source
 7102,import,NLD,0.01,M€,0,2024,comext
 7102,export,MONDE,0.0,M€,0,2024,comext
 7102,export,HORS_UE,0.0,M€,0,2024,comext
-7102,export,IND,0.0,M€,0,2024,comext
 7108,import,MONDE,16.42,M€,0,2024,comext
 7108,import,HORS_UE,11.08,M€,0,2024,comext
 7108,import,CHE,11.08,M€,0,2024,comext

@@ -5,12 +5,9 @@ produit,sens,partenaire,valeur,unite,tonnes,annee,source
 2709,import,AZE,58.52,M€,86043,2024,comext
 2709,import,FRA,2.78,M€,5,2024,comext
 2709,import,GBR,0.42,M€,365,2024,comext
-2709,import,DEU,0.0,M€,0,2024,comext
-2709,import,IND,0.0,M€,0,2024,comext
 2709,export,MONDE,0.07,M€,39,2024,comext
 2709,export,HORS_UE,0.07,M€,39,2024,comext
 2709,export,GBR,0.06,M€,38,2024,comext
-2709,export,USA,0.0,M€,1,2024,comext
 2710,import,MONDE,4345.26,M€,5704033,2024,comext
 2710,import,HORS_UE,2404.55,M€,3199325,2024,comext
 2710,import,GBR,1318.83,M€,1738217,2024,comext
@@ -58,7 +55,6 @@ produit,sens,partenaire,valeur,unite,tonnes,annee,source
 2701,export,POL,0.01,M€,17,2024,comext
 2701,export,NLD,0.01,M€,15,2024,comext
 2701,export,PRT,0.01,M€,17,2024,comext
-2701,export,GRC,0.0,M€,3,2024,comext
 1001,import,MONDE,129.15,M€,562932,2024,comext
 1001,import,HORS_UE,62.3,M€,272411,2024,comext
 1001,import,GBR,43.38,M€,187798,2024,comext
@@ -72,8 +68,6 @@ produit,sens,partenaire,valeur,unite,tonnes,annee,source
 1001,export,GBR,11.35,M€,45402,2024,comext
 1001,export,FRA,0.03,M€,122,2024,comext
 1001,export,BEL,0.01,M€,24,2024,comext
-1001,export,LUX,0.0,M€,0,2024,comext
-1001,export,IND,0.0,M€,0,2024,comext
 1005,import,MONDE,331.06,M€,1498221,2024,comext
 1005,import,HORS_UE,296.29,M€,1379645,2024,comext
 1005,import,CAN,166.68,M€,797568,2024,comext
@@ -87,9 +81,6 @@ produit,sens,partenaire,valeur,unite,tonnes,annee,source
 1005,export,GBR,29.54,M€,127269,2024,comext
 1005,export,CZE,0.03,M€,152,2024,comext
 1005,export,FRA,0.02,M€,5,2024,comext
-1005,export,CAN,0.0,M€,0,2024,comext
-1005,export,CHE,0.0,M€,0,2024,comext
-1005,export,ARE,0.0,M€,0,2024,comext
 1006,import,MONDE,54.59,M€,43899,2024,comext
 1006,import,HORS_UE,24.1,M€,19317,2024,comext
 1006,import,NLD,17.14,M€,13116,2024,comext
@@ -120,8 +111,6 @@ produit,sens,partenaire,valeur,unite,tonnes,annee,source
 1201,export,FRA,0.07,M€,123,2024,comext
 1201,export,FIN,0.02,M€,27,2024,comext
 1201,export,DEU,0.01,M€,22,2024,comext
-1201,export,CYP,0.0,M€,1,2024,comext
-1201,export,MLT,0.0,M€,0,2024,comext
 0901,import,MONDE,129.19,M€,14867,2024,comext
 0901,import,HORS_UE,82.56,M€,10468,2024,comext
 0901,import,GBR,41.91,M€,3502,2024,comext
@@ -149,11 +138,6 @@ produit,sens,partenaire,valeur,unite,tonnes,annee,source
 1801,export,MONDE,0.04,M€,6,2024,comext
 1801,export,HORS_UE,0.04,M€,6,2024,comext
 1801,export,GBR,0.04,M€,6,2024,comext
-1801,export,USA,0.0,M€,0,2024,comext
-1801,export,CYP,0.0,M€,0,2024,comext
-1801,export,CAN,0.0,M€,0,2024,comext
-1801,export,MLT,0.0,M€,0,2024,comext
-1801,export,ISR,0.0,M€,0,2024,comext
 0803,import,MONDE,75.37,M€,95701,2024,comext
 0803,import,HORS_UE,74.64,M€,95144,2024,comext
 0803,import,CRI,29.35,M€,44157,2024,comext
@@ -165,11 +149,6 @@ produit,sens,partenaire,valeur,unite,tonnes,annee,source
 0803,export,MONDE,12.8,M€,11137,2024,comext
 0803,export,HORS_UE,12.12,M€,10532,2024,comext
 0803,export,GBR,12.12,M€,10532,2024,comext
-0803,export,CYP,0.0,M€,0,2024,comext
-0803,export,PRT,0.0,M€,1,2024,comext
-0803,export,GRC,0.0,M€,0,2024,comext
-0803,export,USA,0.0,M€,0,2024,comext
-0803,export,MLT,0.0,M€,0,2024,comext
 1511,import,MONDE,138.05,M€,103780,2024,comext
 1511,import,HORS_UE,87.4,M€,63242,2024,comext
 1511,import,NLD,50.62,M€,40519,2024,comext
@@ -201,13 +180,8 @@ produit,sens,partenaire,valeur,unite,tonnes,annee,source
 2601,import,HORS_UE,0.03,M€,12,2024,comext
 2601,import,GBR,0.02,M€,11,2024,comext
 2601,import,NOR,0.01,M€,1,2024,comext
-2601,import,ERI,0.0,M€,0,2024,comext
-2601,import,CHN,0.0,M€,0,2024,comext
-2601,import,BRA,0.0,M€,0,2024,comext
-2601,import,IDN,0.0,M€,0,2024,comext
 2601,export,MONDE,0.0,M€,0,2024,comext
 2601,export,HORS_UE,0.0,M€,0,2024,comext
-2601,export,HKG,0.0,M€,0,2024,comext
 7403,import,MONDE,1.5,M€,137,2024,comext
 7403,import,HORS_UE,0.61,M€,43,2024,comext
 7403,import,ESP,0.41,M€,33,2024,comext
@@ -222,8 +196,6 @@ produit,sens,partenaire,valeur,unite,tonnes,annee,source
 7403,export,ESP,0.01,M€,1,2024,comext
 7403,export,USA,0.01,M€,1,2024,comext
 7403,export,CAN,0.01,M€,5,2024,comext
-7403,export,ARE,0.0,M€,0,2024,comext
-7403,export,DEU,0.0,M€,0,2024,comext
 7601,import,MONDE,28.08,M€,10127,2024,comext
 7601,import,HORS_UE,9.99,M€,3313,2024,comext
 7601,import,NLD,15.95,M€,6042,2024,comext
@@ -269,8 +241,6 @@ produit,sens,partenaire,valeur,unite,tonnes,annee,source
 7108,export,USA,8.07,M€,0,2024,comext
 7108,export,GBR,1.27,M€,1,2024,comext
 7108,export,CHE,0.79,M€,0,2024,comext
-7108,export,TWN,0.0,M€,0,2024,comext
-7108,export,AUS,0.0,M€,0,2024,comext
 8517,import,MONDE,2117.66,M€,16340,2024,comext
 8517,import,HORS_UE,1376.38,M€,3877,2024,comext
 8517,import,CHN,540.94,M€,1581,2024,comext

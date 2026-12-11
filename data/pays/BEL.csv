@@ -10,11 +10,6 @@ produit,sens,partenaire,valeur,unite,tonnes,annee,source
 2709,export,MONDE,855.12,M€,1372451,2024,comext
 2709,export,HORS_UE,0.0,M€,1,2024,comext
 2709,export,NLD,855.11,M€,1372449,2024,comext
-2709,export,FRA,0.0,M€,1,2024,comext
-2709,export,LUX,0.0,M€,0,2024,comext
-2709,export,CIV,0.0,M€,0,2024,comext
-2709,export,CHE,0.0,M€,0,2024,comext
-2709,export,ROU,0.0,M€,0,2024,comext
 2710,import,MONDE,28276.49,M€,39816888,2024,comext
 2710,import,HORS_UE,9183.58,M€,12470252,2024,comext
 2710,import,NLD,11732.64,M€,16518908,2024,comext

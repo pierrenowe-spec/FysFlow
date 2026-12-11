@@ -222,7 +222,6 @@ produit,sens,partenaire,valeur,unite,tonnes,annee,source
 2601,export,DEU,0.02,M€,76,2024,comext
 2601,export,CHE,0.02,M€,0,2024,comext
 2601,export,USA,0.02,M€,1,2024,comext
-2601,export,BRA,0.0,M€,4,2024,comext
 7403,import,MONDE,4807.45,M€,561647,2024,comext
 7403,import,HORS_UE,1455.09,M€,169253,2024,comext
 7403,import,BGR,842.19,M€,97582,2024,comext
