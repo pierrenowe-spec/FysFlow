@@ -12,7 +12,7 @@ sources = {s["id"]: s for s in lire("sources.csv")}
 unites = {u["unite"]: u for u in lire("unites.csv")}
 transports = {t["id"] for t in lire("transports.csv")}
 QUALITES = {"publié", "converti", "estimé", "extrapolé"}
-MESURES = {"tonnage", "valeur", "conteneurs"}
+MESURES = {"tonnage", "valeur", "conteneurs", "puissance"}
 CATEGORIES = {"matieres", "manufactures"}
 
 for p in lire("produits.csv"):
