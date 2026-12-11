@@ -97,6 +97,11 @@ GROUPES = {"energie", "alimentation", "metaux", "industrie"}
 biens = {b["code"]: b for b in lire("biens.csv")}
 for c, b in biens.items():
     if b["groupe"] not in GROUPES: erreurs.append(f"biens.csv {c}: groupe doit être l'un de {sorted(GROUPES)}")
+    # couleur sur la carte « Mon pays » : celle d'un produit de produits.csv, sinon couleur_clair/couleur_sombre
+    if b.get("produit"):
+        if b["produit"] not in produits: erreurs.append(f"biens.csv {c}: produit inconnu « {b['produit']} » (voir produits.csv)")
+    elif not (re.fullmatch(r"#[0-9a-fA-F]{6}", b.get("couleur_clair") or "") and re.fullmatch(r"#[0-9a-fA-F]{6}", b.get("couleur_sombre") or "")):
+        erreurs.append(f"biens.csv {c}: donner un produit (produits.csv) ou couleur_clair et couleur_sombre (#rrggbb)")
 zones = {z["nom"]: z["pays"].split() for z in lire("zones.csv")}
 for nom, l in zones.items():
     for i in l:

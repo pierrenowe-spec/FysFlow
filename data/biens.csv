@@ -1,30 +1,30 @@
-code,nom,groupe,explication
-2709,Pétrole brut,energie,"Matière première des raffineries : carburants, plastiques, engrais. L'Europe n'en produit presque pas."
-2710,Carburants et produits pétroliers,energie,"Essence, diesel, kérosène, fioul : souvent raffinés dans un pays voisin à partir de brut importé."
-2711,Gaz naturel (gazoduc et GNL),energie,"Chauffage, électricité, industrie chimique ; arrive par gazoduc ou par méthanier."
-2701,Charbon,energie,Encore utilisé pour l'acier (charbon à coke) et dans quelques centrales.
-1001,Blé,alimentation,"Pain, pâtes, biscuits, alimentation animale."
-1005,Maïs,alimentation,"Surtout pour nourrir le bétail, aussi amidon et biocarburant."
-1006,Riz,alimentation,Ne pousse presque pas en Europe du Nord.
-1201,Soja (graines),alimentation,Les tourteaux nourrissent porcs et volailles : une partie de la viande européenne dépend du soja des Amériques.
-0901,Café,alimentation,Ne pousse qu'entre les tropiques : tout le café bu en Europe est importé.
-1801,Cacao (fèves),alimentation,"Matière première du chocolat, cultivée surtout en Afrique de l'Ouest."
-0803,Bananes,alimentation,"Fruit tropical, presque entièrement importé d'Amérique latine et d'Afrique."
-1511,Huile de palme,alimentation,"Dans les biscuits, les cosmétiques et certains carburants ; vient d'Asie du Sud-Est."
-03,Poissons et fruits de mer,alimentation,Une grande partie du poisson consommé en Europe est pêchée ou élevée ailleurs.
-2601,Minerai de fer,metaux,"Base de l'acier : voitures, bâtiments, machines."
-7403,Cuivre affiné,metaux,"Câbles électriques, moteurs, électronique."
-7601,Aluminium brut,metaux,"Canettes, avions, voitures, fenêtres ; sa fabrication demande énormément d'électricité."
-7102,Diamants,metaux,Anvers est l'une des plaques tournantes mondiales du diamant brut et taillé.
-7108,Or,metaux,"Bijoux, électronique et réserves des banques."
-8517,Téléphones et équipements réseau,industrie,"Smartphones, routeurs, antennes : assemblés surtout en Chine, au Viêt Nam et en Inde."
-8471,Ordinateurs,industrie,"Portables, serveurs, périphériques."
-8542,Puces électroniques,industrie,Dans tout ce qui a une prise ou une batterie ; fabriquées surtout en Asie de l'Est.
-8507,Batteries,industrie,"Batteries lithium-ion pour voitures électriques, téléphones et stockage."
-61,Vêtements en maille,industrie,"T-shirts, pulls, chaussettes : cousus surtout en Asie."
-62,Vêtements tissés,industrie,"Pantalons, chemises, manteaux."
-64,Chaussures,industrie,"Fabriquées surtout au Viêt Nam, en Chine et en Indonésie."
-8703,Voitures,industrie,"Voitures particulières, neuves et d'occasion."
-3004,Médicaments,industrie,Médicaments conditionnés ; la Belgique en est un grand producteur et exportateur.
-3002,Vaccins et produits du sang,industrie,"Vaccins, sang, anticorps : l'un des premiers postes d'exportation belges."
-9503,Jouets,industrie,Fabriqués majoritairement en Chine.
+code,nom,groupe,explication,produit,couleur_clair,couleur_sombre
+2709,Pétrole brut,energie,"Matière première des raffineries : carburants, plastiques, engrais. L'Europe n'en produit presque pas.",petrole,,
+2710,Carburants et produits pétroliers,energie,"Essence, diesel, kérosène, fioul : souvent raffinés dans un pays voisin à partir de brut importé.",,#9e7c0c,#e8c65a
+2711,Gaz naturel (gazoduc et GNL),energie,"Chauffage, électricité, industrie chimique ; arrive par gazoduc ou par méthanier.",gaz,,
+2701,Charbon,energie,Encore utilisé pour l'acier (charbon à coke) et dans quelques centrales.,charbon,,
+1001,Blé,alimentation,"Pain, pâtes, biscuits, alimentation animale.",ble,,
+1005,Maïs,alimentation,"Surtout pour nourrir le bétail, aussi amidon et biocarburant.",mais,,
+1006,Riz,alimentation,Ne pousse presque pas en Europe du Nord.,riz,,
+1201,Soja (graines),alimentation,Les tourteaux nourrissent porcs et volailles : une partie de la viande européenne dépend du soja des Amériques.,soja,,
+0901,Café,alimentation,Ne pousse qu'entre les tropiques : tout le café bu en Europe est importé.,cafe,,
+1801,Cacao (fèves),alimentation,"Matière première du chocolat, cultivée surtout en Afrique de l'Ouest.",cacao,,
+0803,Bananes,alimentation,"Fruit tropical, presque entièrement importé d'Amérique latine et d'Afrique.",,#b8a200,#ffe55c
+1511,Huile de palme,alimentation,"Dans les biscuits, les cosmétiques et certains carburants ; vient d'Asie du Sud-Est.",palme,,
+03,Poissons et fruits de mer,alimentation,Une grande partie du poisson consommé en Europe est pêchée ou élevée ailleurs.,poisson,,
+2601,Minerai de fer,metaux,"Base de l'acier : voitures, bâtiments, machines.",fer,,
+7403,Cuivre affiné,metaux,"Câbles électriques, moteurs, électronique.",cuivre,,
+7601,Aluminium brut,metaux,"Canettes, avions, voitures, fenêtres ; sa fabrication demande énormément d'électricité.",,#78909c,#b0bec5
+7102,Diamants,metaux,Anvers est l'une des plaques tournantes mondiales du diamant brut et taillé.,,#4a6fa5,#a5c8ff
+7108,Or,metaux,"Bijoux, électronique et réserves des banques.",,#a87b00,#ffd54f
+8517,Téléphones et équipements réseau,industrie,"Smartphones, routeurs, antennes : assemblés surtout en Chine, au Viêt Nam et en Inde.",smartphones,,
+8471,Ordinateurs,industrie,"Portables, serveurs, périphériques.",,#455a64,#90a4ae
+8542,Puces électroniques,industrie,Dans tout ce qui a une prise ou une batterie ; fabriquées surtout en Asie de l'Est.,puces,,
+8507,Batteries,industrie,"Batteries lithium-ion pour voitures électriques, téléphones et stockage.",batteries,,
+61,Vêtements en maille,industrie,"T-shirts, pulls, chaussettes : cousus surtout en Asie.",vetements,,
+62,Vêtements tissés,industrie,"Pantalons, chemises, manteaux.",vetements,,
+64,Chaussures,industrie,"Fabriquées surtout au Viêt Nam, en Chine et en Indonésie.",,#9c4a2f,#e0a080
+8703,Voitures,industrie,"Voitures particulières, neuves et d'occasion.",voitures,,
+3004,Médicaments,industrie,Médicaments conditionnés ; la Belgique en est un grand producteur et exportateur.,medicaments,,
+3002,Vaccins et produits du sang,industrie,"Vaccins, sang, anticorps : l'un des premiers postes d'exportation belges.",medicaments,,
+9503,Jouets,industrie,Fabriqués majoritairement en Chine.,,#00897b,#4db6ac
