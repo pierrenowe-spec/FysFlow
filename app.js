@@ -5,7 +5,7 @@ const CSV=t=>{const rows=[];let r=[],c='',q=false;for(let i=0;i<t.length;i++){co
  if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}
  else if(ch==='"')q=true;else if(ch===','){r.push(c);c=''}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&t[i+1]==='\n')i++;r.push(c);c='';if(r.length>1||r[0]!=='')rows.push(r);r=[]}else c+=ch}
  if(c!==''||r.length){r.push(c);rows.push(r)}const h=rows.shift();return rows.map(x=>Object.fromEntries(h.map((k,i)=>[k,x[i]??''])))};
-const get=(u,j)=>fetch(u).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return j?r.json():r.text()});
+const get=(u,j)=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return j?r.json():r.text()});
 const [tPr,tPts,tSrc,tUn,tFl,tTr,world,tPays,tBiens,tZones,tIdx]=await Promise.all([get('data/produits.csv'),get('data/points.csv'),get('data/sources.csv'),get('data/unites.csv'),get('data/flux.csv'),get('data/transports.csv'),get('data/monde.json',1),get('data/pays.csv'),get('data/biens.csv'),get('data/zones.csv'),get('data/pays/index.csv').catch(()=>'pays\n')]);
 const C={},W={},CP={},CPT={},S={},U={},TR={};
 const css=(k,a,b)=>document.documentElement.style.setProperty('--'+k,`light-dark(${a},${b})`);
@@ -22,6 +22,18 @@ const F=CSV(tFl).map(x=>({id:x.id,pa:Z[x.origine]||[],pb:Z[x.destination]||[],c:
  .filter(f=>{const ok=C[f.c]&&MES[f.ms]&&isFinite(f.mt)&&f.tr.length&&f.tr.every(k=>TR[k])&&f.r.length>1&&f.r.every(k=>W[k])&&f.s.every(k=>S[k]);if(!ok)console.warn('Flux ignoré (données incomplètes) :',f.id);return ok;});
 const nv=x=>x.toLocaleString('fr-FR',{maximumFractionDigits:2});
 const nf=(x,d)=>x.toLocaleString('fr-FR',{maximumFractionDigits:d??(x<10?1:0)});
+/* réseau routier européen (data/routes.csv, Eurostat road_go_ia_rc) : une ligne fine par paire de pays et par sens,
+   tracée entre deux centres routiers (data/centres_routiers.csv) et légèrement courbée à droite pour séparer l'aller du retour */
+const [tRt,tCr]=await Promise.all([get('data/routes.csv'),get('data/centres_routiers.csv')]).catch(e=>{console.warn(e);return['origine\n','iso3\n']});
+const NP={};const EN={NLD:'aux',PRT:'au',LUX:'au',GBR:'au',DNK:'au',LIE:'au',MNE:'au',XKX:'au',BLR:'au',GIB:'à',MCO:'à',MLT:'à',CYP:'à',SMR:'à',AND:'en'},en=(i,n)=>`${EN[i]||'en'} ${n}`,dV=n=>/^[AEIOUYÉÈÊÎÔH]/i.test(n)?`d’${n}`:`de ${n}`;for(const p of CSV(tPays))NP[p.iso3]=p.nom;const CR={};for(const c of CSV(tCr))CR[c.iso3]=c;
+const RT=CSV(tRt).filter(x=>CR[x.origine]&&CR[x.destination]&&+x.kt>0&&S[x.source]).sort((a,b)=>b.kt-a.kt);
+const RKT=Object.fromEntries(RT.map(x=>[x.origine+x.destination,+x.kt]));
+RT.forEach((x,n)=>{const o=x.origine,d=x.destination,A=CR[o],B=CR[d],ax=+A.lon,ay=+A.lat,bx=+B.lon,by=+B.lat,L=Math.hypot(bx-ax,by-ay)||1,h=Math.min(.12*L,1.2);
+ for(const[k,c]of[[o,A],[d,B]])W['R'+k]??=[+c.lon,+c.lat];
+ const mid=[];for(const t of[.25,.5,.75]){const b=4*t*(1-t)*h;mid.push('R'+o+d+t);W['R'+o+d+t]=[ax+(bx-ax)*t+(by-ay)/L*b,ay+(by-ay)*t-(bx-ax)/L*b];}
+ const mt=x.kt/1000,ret=RKT[d+o],a=NP[o]||o,b=NP[d]||d;
+ F.push({id:`route-${o}-${d}`.toLowerCase(),rt:1,pa:[o],pb:[d],c:'frontiere',a,b,v:mt,u:'Mt',ms:'tonnage',mt,tr:['camion'],y:x.annee,q:'',qm:'',m:`Camions, ${dV(A.ville.split(' (')[0])} à ${B.ville.split(' (')[0]} (tracé schématique entre deux centres routiers)`,r:['R'+o,...mid,'R'+d],s:[x.source],
+  t:`Marchandises chargées sur un camion ${en(o,a)} et déchargées ${en(d,b)} en ${x.annee}, toutes marchandises confondues : ${nf(mt,mt<1?2:1)} millions de tonnes, ${n+1}e liaison routière internationale d’Europe sur les ${RT.length} de la carte.${ret?` Dans l’autre sens : ${nf(ret/1000,ret<1000?2:1)} Mt.`:''} Chaque pays européen déclare ce que transportent ses propres camions, où qu’ils roulent : le chiffre additionne donc les camions de tous les pays (allemands, polonais, lituaniens…). Les camions immatriculés hors de l’UE, de la Norvège et de la Suisse (turcs, ukrainiens, britanniques…) n’y sont pas.`});});
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const cv=c=>`var(--${c})`;
 const $=id=>document.getElementById(id);
@@ -30,9 +42,10 @@ const fig=$('fig'),svg=$('map'),panel=$('panel'),tip=$('tip');
 
 /* finding */
 const oilSum=F.filter(f=>f.c==='petrole'&&f.ms==='tonnage').reduce((a,f)=>a+f.mt,0),nOil=F.filter(f=>f.c==='petrole').length,fe=F.find(f=>f.id==='au-cn-fer');
-$('th2').textContent=`Les ${F.length} flux et leurs sources`;
+const nR=F.filter(f=>f.rt).length,nM=F.length-nR;
+$('th2').textContent=`Les ${nM} grands flux${nR?` et ${nR} liaisons routières`:''}, avec leurs sources`;
 const bd=F.find(f=>f.id==='bd-eu-vetements');
-if(fe)$('lede').innerHTML=`En tonnage, le seul minerai de fer australien vers la Chine (<b>≈ ${nf(fe.mt)} Mt/an</b>) ${fe.mt>=oilSum?'pèse plus que':`pèse à lui seul ${Math.round(fe.mt/oilSum*100)} % du tonnage de`} l’ensemble des ${nOil} flux de pétrole brut de cette carte (<b>≈ ${nf(oilSum)} Mt</b>)${bd?`, alors que les vêtements du Bangladesh vers l’Europe ne pèsent que 1,2 Mt pour <b>${nf(bd.mt)} Md$</b>`:''}. ${F.length} flux, chiffrés et sourcés, tracés sur leurs routes réelles : cliquez sur une ligne ou un détroit, filtrez par produit ou par mode de transport.`;
+if(fe)$('lede').innerHTML=`En tonnage, le seul minerai de fer australien vers la Chine (<b>≈ ${nf(fe.mt)} Mt/an</b>) ${fe.mt>=oilSum?'pèse plus que':`pèse à lui seul ${Math.round(fe.mt/oilSum*100)} % du tonnage de`} l’ensemble des ${nOil} flux de pétrole brut de cette carte (<b>≈ ${nf(oilSum)} Mt</b>)${bd?`, alors que les vêtements du Bangladesh vers l’Europe ne pèsent que 1,2 Mt pour <b>${nf(bd.mt)} Md$</b>`:''}. ${nM} grands flux${nR?` et ${nR} liaisons routières entre pays européens`:''}, chiffrés et sourcés, tracés sur leurs routes réelles : cliquez sur une ligne ou un détroit, filtrez par produit ou par mode de transport.`;
 
 /* chips */
 const chip=(f,lab,c)=>`<button class="chip" data-f="${f}" aria-pressed="${f==='tous'}"${c?` style="--c:${c}"><i></i>`:'>'}${lab}</button>`;
@@ -88,10 +101,10 @@ function render(){
  const list=F.filter(f=>vis(f)&&(!pays||touch(f))).sort((a,b)=>width(b)-width(a));
  const on=f=>sel&&((sel.f&&sel.f===f)||(sel.cp&&f.r.includes(sel.cp)));
  g.innerHTML=list.map(f=>{const w=width(f),end=P(...W[f.r[f.r.length-1]]),o=on(f)?' on':'',c=col(f),val=f.ms==='valeur';
-  return `<path class="fl ${f.ms}${o}" d="${f.d}" stroke="${c}" stroke-width="${w}" vector-effect="non-scaling-stroke"/>`+
+  return `<path class="fl ${f.ms}${f.rt?' rt':''}${o}" d="${f.d}" stroke="${c}" stroke-width="${w}" vector-effect="non-scaling-stroke"/>`+
   (val?`<path class="fl hollow${o}" d="${f.d}" stroke="var(--bg)" stroke-width="${Math.max(1,w-4)}" vector-effect="non-scaling-stroke"/>`:'')+
-  `<path class="fl anim${o}" d="${f.d}" stroke="${val?c:'var(--bg)'}" stroke-width="${Math.max(1,w*.35)}" vector-effect="non-scaling-stroke"/>`+
-  `<circle class="dest" cx="${end[0]}" cy="${end[1]}" r="${(w/2+1.5)/k}" fill="${c}" stroke-width="${1.5/k}"/>`+
+  (f.rt&&f.mt<2&&!o?'':`<path class="fl anim${o}" d="${f.d}" stroke="${val?c:'var(--bg)'}" stroke-width="${Math.max(1,w*.35)}" vector-effect="non-scaling-stroke"/>`)+
+  (f.rt?'':`<circle class="dest" cx="${end[0]}" cy="${end[1]}" r="${(w/2+1.5)/k}" fill="${c}" stroke-width="${1.5/k}"/>`)+
   `<path class="hit" data-id="${f.id}" d="${f.d}" vector-effect="non-scaling-stroke"/>`}).join('');
  svg.classList.toggle('sel',!!sel);svg.classList.toggle('paysmode',!!pays);
  $('arcs').innerHTML=pays&&PAYS[pays]?.ll?arcsSVG(k):(ARCS=[],'');landClasses();renderPaysTable();
@@ -104,7 +117,7 @@ function render(){
 
 /* barres : une échelle par mesure, jamais de tonnes comparées à des dollars */
 function bars(list){return Object.keys(MES).map(m=>{const l=list.filter(f=>f.ms===m);if(!l.length)return'';const mx=Math.max(...l.map(f=>f.mt));
- return `<div class="sub mh">${MES[m].n} (${MES[m].u})</div><div class="rows">`+l.map(f=>`<button class="row" data-id="${f.id}" style="--c:${col(f)}"><span>${esc(f.a)} → ${esc(f.b)}</span><span class="v">${qty(f)}</span><span class="tr"><span style="width:${(f.mt/mx*100).toFixed(1)}%"></span></span></button>`).join('')+`</div>`;}).join('');}
+ return `<div class="sub mh">${MES[m].n} (${MES[m].u})</div><div class="rows">`+l.slice(0,30).map(f=>`<button class="row" data-id="${f.id}" style="--c:${col(f)}"><span>${esc(f.a)} → ${esc(f.b)}</span><span class="v">${qty(f)}</span><span class="tr"><span style="width:${(f.mt/mx*100).toFixed(1)}%"></span></span></button>`).join('')+`</div>`+(l.length>30?`<div class="sub">… et ${l.length-30} flux plus petits, visibles sur la carte (survolez une ligne).</div>`:'');}).join('');}
 /* poids de chaque mode de transport : un flux qui combine deux modes compte dans chacun */
 function modeBars(list){return Object.keys(MES).map(m=>{const l=list.filter(f=>f.ms===m);if(!l.length)return'';
  const t=usedTr.map(k=>[k,l.filter(f=>f.tr.includes(k)).reduce((a,f)=>a+f.mt,0)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);const mx=t[0][1];
@@ -247,7 +260,8 @@ svg.addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey))return;e.preventDefa
 addEventListener('keydown',e=>{if(e.key!=='Escape'||e.target===$('pq'))return;if(sel)clear();else if(pbien){pbien=null;render();}else if(pays)setPays(null);});
 
 /* table */
-$('tbl').querySelector('tbody').innerHTML=[...F].sort((a,b)=>a.c===b.c?width(b)-width(a):Object.keys(C).indexOf(a.c)-Object.keys(C).indexOf(b.c)).map(f=>`<tr data-id="${f.id}"><td data-l="Flux">${esc(f.a)} → ${esc(f.b)}</td><td data-l="Produit"><span class="tag" style="--c:${cv(f.c)}"><i></i>${C[f.c].n}</span></td><td class="n" data-l="Volume publié">${nv(f.v)} ${esc(f.u)}${f.q?` <span class="q e">${esc(f.q)}</span>`:''}</td><td class="n" data-l="Mesure commune">${nf(f.mt)} ${MES[f.ms].u}</td><td data-l="Transport">${f.tr.map(k=>`<span class="tag" style="--c:${cv('t-'+k)}"><i></i>${esc(TR[k].n.split(' (')[0])}</span>`).join('<br>')}</td><td data-l="Année">${esc(f.y)}</td><td class="src" data-l="Source">${f.s.map(k=>`<a href="${esc(S[k][1])}" target="_blank" rel="noopener">${esc(S[k][0].split(' : ')[0])}</a>`).join('')}</td></tr>`).join('');
+const RTOP=new Set(F.filter(f=>f.rt).slice(0,20));
+$('tbl').querySelector('tbody').innerHTML=F.filter(f=>!f.rt||RTOP.has(f)).sort((a,b)=>a.c===b.c?width(b)-width(a):Object.keys(C).indexOf(a.c)-Object.keys(C).indexOf(b.c)).map(f=>`<tr data-id="${f.id}"><td data-l="Flux">${esc(f.a)} → ${esc(f.b)}</td><td data-l="Produit"><span class="tag" style="--c:${cv(f.c)}"><i></i>${C[f.c].n}</span></td><td class="n" data-l="Volume publié">${nv(f.v)} ${esc(f.u)}${f.q?` <span class="q e">${esc(f.q)}</span>`:''}</td><td class="n" data-l="Mesure commune">${nf(f.mt)} ${MES[f.ms].u}</td><td data-l="Transport">${f.tr.map(k=>`<span class="tag" style="--c:${cv('t-'+k)}"><i></i>${esc(TR[k].n.split(' (')[0])}</span>`).join('<br>')}</td><td data-l="Année">${esc(f.y)}</td><td class="src" data-l="Source">${f.s.map(k=>`<a href="${esc(S[k][1])}" target="_blank" rel="noopener">${esc(S[k][0].split(' : ')[0])}</a>`).join('')}</td></tr>`).join('')+(nR>20?`<tr><td colspan="7" class="sub">… et ${nR-20} autres liaisons routières entre pays européens, de ${nf(Math.min(...F.filter(f=>f.rt).map(f=>f.mt)),2)} à ${nf([...F.filter(f=>f.rt)][20].mt)} Mt/an : toutes sur la carte (filtre Camion) et dans le fichier <a href="data/routes.csv">data/routes.csv</a>.</td></tr>`:'');
 
 let lastW=0;const ro=new ResizeObserver(()=>{if(fig.clientWidth===lastW)return;lastW=fig.clientWidth;draw();});
 $('loading').remove();ro.observe(fig);draw();{const h=location.hash.slice(1);if(h.startsWith('pays=')&&PAYS[h.slice(5)])setPays(h.slice(5),false);else if(h&&F.some(f=>f.id===h))pick(h);}

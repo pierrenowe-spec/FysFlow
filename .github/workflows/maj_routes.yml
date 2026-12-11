@@ -1,0 +1,31 @@
+name: Mettre à jour le réseau routier
+# Télécharge le fret routier entre pays européens depuis l'API d'Eurostat (scripts/maj_routes.py) et enregistre data/routes.csv si quelque chose a changé.
+# À lancer à la main depuis l'onglet Actions (« Run workflow »), par exemple quand Eurostat publie une nouvelle année.
+on:
+  workflow_dispatch:
+    inputs:
+      annee:
+        description: "Année du fret routier"
+        default: "2024"
+  push:
+    paths:
+      - scripts/maj_routes.py
+permissions:
+  contents: write
+jobs:
+  maj:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 scripts/maj_routes.py --annee "${{ inputs.annee || '2024' }}"
+      - name: Enregistrer les données
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add data/routes.csv
+          if git diff --cached --quiet; then echo "Rien de nouveau"; exit 0; fi
+          git commit -m "Réseau routier : mise à jour depuis Eurostat"
+          git push
