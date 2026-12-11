@@ -1,0 +1,7 @@
+id,nom,couleur_clair,couleur_sombre
+petrole,Pétrole brut,#1b1b1d,#f1ede4
+gnl,GNL (méthaniers),#1f63c9,#6aa8ff
+gaz,Gaz par gazoduc,#0b8f80,#3fd1bf
+ble,Blé,#c08200,#f0b53a
+soja,Soja,#3b8a2e,#80cf6a
+fer,Minerai de fer,#b4371a,#ff7a52

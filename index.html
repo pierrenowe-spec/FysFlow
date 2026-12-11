@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FysFlow · Les flux physiques du monde</title>
+<meta name="description" content="FysFlow : carte du monde pédagogique des flux physiques (pétrole, gaz, blé, soja, fer), chaque chiffre sourcé.">
+<meta name="claude:search" content="Carte du monde interactive des flux physiques mondiaux : pétrole brut, GNL, gaz par gazoduc, blé, soja et minerai de fer, chacun chiffré et sourcé. On filtre par produit, on clique sur un flux ou un détroit pour voir volumes, routes, explications et sources. Style atlas pédagogique, lignes colorées proportionnelles au tonnage sur fond de carte claire.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band"><div class="wrap">
+<p class="brand">FysFlow</p>
+<h1>Ce que le monde transporte : pétrole, gaz, blé, soja, fer</h1>
+<p class="lede" id="lede">Les flux physiques majeurs, chiffrés à partir de sources publiques et tracés sur leurs routes réelles. Cliquez sur une ligne ou un détroit pour comprendre d'où vient ce que nous consommons.</p>
+<div class="bar" id="chips" role="group" aria-label="Filtrer par produit"></div>
+</div></header>
+
+<section class="band" style="padding-top:0"><div class="wrap main">
+<div class="mapbox">
+<div class="fig" id="fig"><div class="loading" id="loading">Chargement de la carte…</div><svg id="map" role="img" aria-label="Carte du monde des flux physiques"></svg></div>
+<div class="zm"><button class="zb" id="zin" aria-label="Zoomer">+</button><button class="zb" id="zout" aria-label="Dézoomer">−</button><button class="zb" id="zre" aria-label="Recentrer" style="font-size:15px">⟲</button></div>
+<div class="hint">Glisser pour déplacer · Ctrl + molette pour zoomer · Épaisseur ∝ tonnage</div>
+</div>
+<aside class="panel" id="panel" aria-live="polite"></aside>
+</div></section>
+
+<section class="band" style="padding-top:8px"><div class="wrap cols">
+<div>
+<h2 id="th2">Les flux et leurs sources</h2>
+<div class="scroll"><table class="stack" id="tbl"><thead><tr><th>Flux</th><th>Produit</th><th>Volume publié</th><th>≈ Mt/an</th><th>Année</th><th>Source</th></tr></thead><tbody></tbody></table></div>
+</div>
+<div class="meth">
+<h2>Comment lire ces chiffres</h2>
+<p><b>Une unité commune.</b> Pour comparer des choses différentes, chaque flux est converti en millions de tonnes par an (Mt/an) : 1 million de barils/jour de brut ≈ 50 Mt/an ; 1 milliard de pieds cubes/jour de GNL ≈ 7,6 Mt/an ; 1 milliard de m³ de gaz ≈ 0,73 Mt d'équivalent GNL. Le chiffre publié par la source reste affiché à côté.</p>
+<p><b>Le tonnage n'est pas la valeur.</b> Une tonne de minerai de fer vaut environ 100 $, une tonne de pétrole environ 550 $. La carte montre ce qui est physiquement déplacé, pas ce qui est payé.</p>
+<p><b>Des années et des méthodes différentes.</b> Douanes chinoises, suivi des navires, statistiques d'opérateurs : chaque source compte à sa façon. Les chiffres marqués « estimé » ou « extrapolé » sont calculés à partir d'une source, la méthode est indiquée.</p>
+<p><b>Une sélection, pas un inventaire.</b> Cette carte montre une sélection des plus gros flux. Les routes sont schématiques : un même produit peut prendre plusieurs chemins selon la saison, les navires et la géopolitique.</p>
+</div>
+</div></section>
+<footer class="band"><div class="wrap">Version 0.2, décembre 2026. Fond de carte : Natural Earth (domaine public). Données dans le dossier <code>data/</code> du dépôt, chaque flux avec sa source.</div></footer>
+<div class="tip" id="tip"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

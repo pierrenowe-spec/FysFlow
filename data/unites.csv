@@ -1,0 +1,5 @@
+unite,libelle,vers_mt_an,explication
+Mt,millions de tonnes,1,déjà en tonnes
+Mb/j,millions de barils par jour,49.8,"brut : 1 t ≈ 7,33 barils, × 365 jours"
+Gpi³/j,milliards de pieds cubes par jour (GNL),7.6,1 Mt de GNL ≈ 48 milliards de pieds cubes de gaz
+Gm³,milliards de mètres cubes de gaz,0.735,"équivalent GNL : 1 Gm³ ≈ 0,735 Mt"

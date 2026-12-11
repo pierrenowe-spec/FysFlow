@@ -1,0 +1,15 @@
+# Ajouter ou corriger un flux
+
+1. **La source.** Si elle n'existe pas encore, ajoutez une ligne à `data/sources.csv` : un identifiant court (`eiaCN`), un titre lisible, l'URL en `https://` et la date de consultation.
+2. **Les points de route.** La route est une suite d'identifiants de `data/points.csv`, séparés par des espaces, de l'origine à la destination. Réutilisez les points existants (détroits, couloirs maritimes) et n'ajoutez que les ports manquants. Mettez `oui` dans `point_de_passage` uniquement pour un détroit ou un canal, avec une description.
+3. **Le flux.** Ajoutez une ligne à `data/flux.csv` :
+   - `id` : `origine-destination-produit` en minuscules (ex. `br-cn-soja`) ;
+   - `produit` : un identifiant de `data/produits.csv` ;
+   - `valeur` et `unite` : le chiffre **tel que publié** par la source, dans une unité de `data/unites.csv` ;
+   - `annee` : `2024` ou une campagne agricole comme `2023/24` ;
+   - `qualite` : `publié`, `converti`, `estimé` ou `extrapolé`, et `methode` dès que ce n'est pas `publié` ;
+   - `route` et `sources` : identifiants séparés par des espaces ;
+   - `explication` : deux ou trois phrases qui aident à comprendre pourquoi ce flux existe.
+4. **Vérifier** : `python3 scripts/valider.py`, puis regarder le rendu en local.
+
+Les longitudes vont de -180 à 180. Une route qui traverse le Pacifique est coupée proprement à l'antiméridien par le code.

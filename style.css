@@ -1,0 +1,87 @@
+/* VOICE everyday learning: calm, exact, an atlas you can question
+   IDEA a printed economic atlas plate: one world map, coloured trade ribbons, straits as marked points
+   PICTURE the world map itself, flows drawn to tonnage, full width under a modest title
+   COLOUR white sea, warm grey land, one ink per commodity (oil black, LNG blue, pipeline gas teal, wheat gold, soy green, iron rust)
+   TYPE Hanken Grotesk 300 for the title, Hanken Grotesk for text
+   LAYOUT laptop: title + chips across, map left with side panel right; phone: title, map, chips, panel */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1419);--ink:light-dark(#14181d,#e8e6e1);--mut:light-dark(#5d646c,#9aa3ad);--land:light-dark(#e8e3d9,#242b33);--edge:light-dark(#cfc8ba,#38414b);--rule:light-dark(#e3ded5,#2a323b);--soft:light-dark(#f6f3ee,#161c22);
+--pt:light-dark(#d4145a,#ff6a9e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:2px}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1400px;margin:0 auto}
+.brand{font-weight:700;font-size:14px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 8px;color:var(--mut)}
+h1{font-weight:300;font-size:clamp(32px,4.4vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+h2{font-weight:600;font-size:24px;line-height:1.15;margin:0 0 12px;letter-spacing:-.01em}
+.lede{font-size:17px;max-width:70ch;margin:0;color:var(--mut)}
+.lede b{color:var(--ink);font-weight:600}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0 12px}
+.chip{font:inherit;font-size:15px;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--edge);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.chip i{width:12px;height:12px;border-radius:50%;background:var(--c)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:focus-visible,.zb:focus-visible,button:focus-visible{outline:3px solid var(--gnl);outline-offset:2px}
+.tog{display:inline-flex;align-items:center;gap:8px;font-size:15px;margin-left:auto;min-height:40px;cursor:pointer}
+.tog input{width:18px;height:18px;accent-color:var(--pt)}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:20px;align-items:start}
+.mapbox{position:relative;border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:var(--bg)}
+.fig{position:relative;width:100%;aspect-ratio:2.28;min-height:220px;touch-action:pan-y}
+.fig.zoomed{touch-action:none}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;cursor:grab;display:block}
+.fig.drag>svg{cursor:grabbing}
+.loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut)}
+.zm{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
+.zb{width:40px;height:40px;border-radius:6px;border:1px solid var(--edge);background:var(--bg);color:var(--ink);font:600 20px/1 "Hanken Grotesk",sans-serif;cursor:pointer}
+.hint{position:absolute;left:10px;bottom:8px;font-size:13px;color:var(--mut);background:color-mix(in srgb,var(--bg) 80%,transparent);padding:2px 6px;border-radius:4px}
+.land{fill:var(--land);stroke:var(--edge);stroke-width:.6}
+.grat{fill:none;stroke:var(--rule);stroke-width:.6}
+.fl{fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:.78;transition:opacity .2s}
+.fl.anim{stroke-dasharray:1 9;opacity:.9}
+.hit{fill:none;stroke:transparent;stroke-width:16;cursor:pointer;pointer-events:stroke}
+svg.sel .fl{opacity:.12}
+svg.sel .fl.on{opacity:1}
+svg.sel .fl.anim{opacity:0}
+svg.sel .fl.anim.on{opacity:1}
+.dest{stroke:var(--bg)}
+.cp circle{fill:var(--bg);stroke:var(--pt);cursor:pointer}
+.cp text{fill:var(--ink);paint-order:stroke;stroke:var(--bg);font-weight:600;pointer-events:none}
+.cp.on circle{fill:var(--pt)}
+@keyframes run{to{stroke-dashoffset:-20}}
+.fl.anim{animation:run 1.1s linear infinite}
+@media (prefers-reduced-motion:reduce){.fl.anim{animation:none;display:none}}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;padding:6px 10px;border-radius:5px;max-width:260px;display:none;z-index:5}
+.panel{border:1px solid var(--rule);border-radius:6px;padding:18px;background:var(--soft);max-height:calc(min(100svh,900px) - 40px);overflow:auto}
+.panel h3{font-size:22px;font-weight:600;line-height:1.15;margin:4px 0 8px}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--mut)}
+.tag i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.big{font-size:clamp(30px,3vw,40px);font-weight:300;line-height:1.1;margin:10px 0 2px;white-space:nowrap}
+.sub{font-size:14px;color:var(--mut)}
+.q{display:inline-block;font-size:13px;padding:1px 8px;border-radius:999px;border:1px solid var(--edge);margin-left:4px}
+.q.e{border-color:var(--ble)}
+.panel p{margin:12px 0}
+.panel ul{padding-left:18px;margin:8px 0}
+.back{display:block;font:inherit;font-size:14px;background:none;border:0;color:var(--mut);padding:8px 0;min-height:40px;cursor:pointer}
+.rows{display:grid;gap:4px;margin-top:10px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:2px 10px;font:inherit;font-size:14px;text-align:left;background:none;border:0;color:var(--ink);padding:6px 4px;border-radius:4px;cursor:pointer;min-height:44px}
+.row:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.row .v{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--mut)}
+.row .tr{grid-column:1/-1;height:6px;background:color-mix(in srgb,var(--ink) 8%,transparent);border-radius:3px}
+.row .tr span{display:block;height:100%;border-radius:3px;background:var(--c)}
+.pass{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.pass button{font:inherit;font-size:13px;border:1px solid var(--pt);color:var(--ink);background:none;border-radius:999px;padding:4px 10px;min-height:32px;cursor:pointer}
+.cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;font-size:13px;color:var(--mut)}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td .tag{color:var(--ink)}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--soft)}
+.src a{display:block}
+.meth p{margin:0 0 12px;max-width:70ch}
+footer{color:var(--mut);font-size:14px;border-top:1px solid var(--rule)}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}.panel{max-height:none}.cols{grid-template-columns:minmax(0,1fr);gap:24px}}
+@media(max-width:600px){.fig{aspect-ratio:1.45}.tog{margin-left:0}.hint{display:none}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mut);text-align:left}.stack td.n{white-space:normal}}
