@@ -85,3 +85,30 @@ tbody tr:hover{background:var(--soft)}
 footer{color:var(--mut);font-size:14px;border-top:1px solid var(--rule)}
 @media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}.panel{max-height:none}.cols{grid-template-columns:minmax(0,1fr);gap:24px}}
 @media(max-width:600px){.fig{aspect-ratio:1.45}.tog{margin-left:0}.hint{display:none}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mut);text-align:left}.stack td.n{white-space:normal}}
+/* v0.3 : groupes de filtres, mesures, modes de transport */
+#chips{margin-bottom:6px}#modes{margin-top:0}
+.grp{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#modes{gap:10px 24px}
+.lab{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-right:2px}
+.sep{width:1px;height:26px;background:var(--rule);margin:0 4px}
+.seg{display:inline-flex;border:1px solid var(--edge);border-radius:999px;overflow:hidden}
+.seg button{font:inherit;font-size:15px;min-height:40px;padding:6px 14px;border:0;background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#modes .tog{margin-left:12px}
+.fl.conteneurs{stroke-dasharray:7 4;stroke-linecap:butt}
+.fl.hollow{opacity:1}
+svg.sel .fl.hollow{opacity:.12}svg.sel .fl.hollow.on{opacity:1}
+.lg{display:inline-flex;align-items:center;gap:4px;margin-left:6px}
+.lg i{display:inline-block;width:22px;height:6px;border-radius:3px;background:var(--mut)}
+.lg .l2{background:none;border:2px solid var(--mut);height:8px}
+.lg .l3{background:repeating-linear-gradient(90deg,var(--mut) 0 6px,transparent 6px 9px);border-radius:0}
+.panel h4{font-size:15px;font-weight:600;margin:18px 0 2px}
+.big.tot{font-size:clamp(22px,2.2vw,28px);white-space:normal}
+.sub.mh{margin-top:10px;font-weight:600}
+.trs{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:4px}
+@media(max-width:600px){#modes .tog{margin-left:0}.sep{display:none}}
+#chips .chip,#modes .chip,.seg button{font-size:14px;min-height:34px;padding:4px 11px}
+#chips .chip i,#modes .chip i{width:10px;height:10px}
+.bar{gap:6px}.grp{gap:6px}
+@media(pointer:coarse){#chips .chip,#modes .chip,.seg button{min-height:40px}}
+@media(max-width:600px){.grp{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;max-width:100%}.grp::-webkit-scrollbar{display:none}.grp .chip,.grp .lab,.grp .tog,.grp .seg{flex:none}#modes{flex-direction:column;align-items:stretch;gap:6px}}

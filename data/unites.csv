@@ -1,5 +1,7 @@
-unite,libelle,vers_mt_an,explication
-Mt,millions de tonnes,1,déjà en tonnes
-Mb/j,millions de barils par jour,49.8,"brut : 1 t ≈ 7,33 barils, × 365 jours"
-Gpi³/j,milliards de pieds cubes par jour (GNL),7.6,1 Mt de GNL ≈ 48 milliards de pieds cubes de gaz
-Gm³,milliards de mètres cubes de gaz,0.735,"équivalent GNL : 1 Gm³ ≈ 0,735 Mt"
+unite,libelle,mesure,facteur,explication
+Mt,millions de tonnes,tonnage,1,déjà en tonnes
+Mb/j,millions de barils par jour,tonnage,49.8,"brut : 1 t ≈ 7,33 barils, × 365 jours"
+Gpi³/j,milliards de pieds cubes par jour (GNL),tonnage,7.6,1 Mt de GNL ≈ 48 milliards de pieds cubes de gaz
+Gm³,milliards de mètres cubes de gaz,tonnage,0.735,"équivalent GNL : 1 Gm³ ≈ 0,735 Mt"
+Md$,milliards de dollars par an,valeur,1,"valeur en douane : ce qui est payé, pas ce qui pèse"
+M EVP,millions de conteneurs « équivalent vingt pieds » par an,conteneurs,1,1 EVP = une boîte de 6 m ; un conteneur de 12 m compte pour 2
