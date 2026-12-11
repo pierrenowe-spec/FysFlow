@@ -6,6 +6,7 @@
    - `id` : `origine-destination-produit` en minuscules (ex. `br-cn-soja`) ;
    - `produit` : un identifiant de `data/produits.csv` ;
    - `valeur` et `unite` : le chiffre **tel que publié** par la source, dans une unité de `data/unites.csv` ;
+   - `transport` : un ou plusieurs identifiants de `data/transports.csv` séparés par des espaces (ex. `oleoduc petrolier`), le mode principal en premier ; `mode` reste une description libre ;
    - `annee` : `2024` ou une campagne agricole comme `2023/24` ;
    - `qualite` : `publié`, `converti`, `estimé` ou `extrapolé`, et `methode` dès que ce n'est pas `publié` ;
    - `route` et `sources` : identifiants séparés par des espaces ;

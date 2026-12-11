@@ -1,0 +1,11 @@
+id,nom,couleur_clair,couleur_sombre,explication
+petrolier,Pétrolier,#3a3a3c,#d9d4c7,"Navire-citerne pour le brut : les plus gros (VLCC) portent 2 millions de barils, environ 300 000 t."
+methanier,Méthanier,#1f63c9,#6aa8ff,"Navire qui transporte le gaz liquéfié à −162 °C, environ 70 000 t de GNL par voyage."
+vraquier,Vraquier,#b4371a,#ff7a52,"Navire à cales ouvertes pour le minerai, le charbon et les céréales ; un Valemax porte 400 000 t."
+porteconteneurs,Porte-conteneurs,#7b3fb5,#b98af0,Le navire des biens manufacturés : les plus grands empilent 24 000 conteneurs.
+roulier,Roulier (navire transporteur de voitures),#c2185b,#f06292,"Garage flottant où les voitures entrent et sortent par rampes, jusqu’à 7 000–9 000 véhicules."
+oleoduc,Oléoduc,#8a6d00,#e0b93c,"Tuyau pour le pétrole : peu coûteux à exploiter mais figé, il lie durablement producteur et acheteur."
+gazoduc,Gazoduc,#0b8f80,#3fd1bf,"Tuyau pour le gaz naturel, sur terre ou sous la mer."
+rail,Train,#4e7d24,#8fd14f,"Trains de conteneurs ou de wagons : plus rapide que le navire, moins cher que l’avion."
+camion,Camion,#e06c00,#ffa040,"Le mode roi des échanges entre pays voisins, de porte à porte."
+avion,Avion cargo,#0097c4,#5fd3ff,"Selon l’IATA, moins de 1 % du tonnage échangé dans le monde mais environ un tiers de la valeur : puces, téléphones, médicaments."
