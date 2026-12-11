@@ -1,0 +1,36 @@
+id,nom
+petrole,Crude oil
+gnl,LNG (LNG carriers)
+gaz,Pipeline gas
+ble,Wheat
+soja,Soybeans
+fer,Iron ore
+conteneurs,Containers (all goods)
+vetements,Clothing
+puces,Semiconductors
+smartphones,Smartphones
+voitures,Cars and parts
+batteries,Lithium-ion batteries
+frontiere,Overland trade (all goods)
+charbon,Coal
+uranium,Uranium
+electricite,Electricity
+ammoniac,Ammonia and hydrogen
+cuivre,Copper (concentrate)
+lithium,Lithium
+cobalt,Cobalt
+nickel,Nickel
+terres_rares,Rare earths
+riz,Rice
+mais,Maize
+palme,Palm oil
+cafe,Coffee
+cacao,Cocoa
+poisson,Seafood
+viande,Meat
+engrais,"Fertilisers (potash, phosphates)"
+medicaments,Medicines and active ingredients
+solaire,Solar panels
+ferraille,Steel scrap
+plastique,Plastic waste
+edechets,E-waste

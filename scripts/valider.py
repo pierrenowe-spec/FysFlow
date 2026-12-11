@@ -133,6 +133,26 @@ if (D / "routes.csv").exists():
         try: assert float(r["kt"]) > 0
         except Exception: erreurs.append(f"routes.csv ligne {n}: kt non numérique ou nul")
 
+# version anglaise (data/en/) : chaque ligne doit correspondre à un identifiant existant ; ce qui manque s'affiche en français
+EN = D / "en"
+manque_en = []
+if EN.exists():
+    infra_unites = {x["unite"] for x in lire("infrastructures.csv")} if (D / "infrastructures.csv").exists() else set()
+    for nom, cle, ref in [("produits.csv", "id", produits), ("transports.csv", "id", transports), ("points.csv", "id", points),
+                          ("sources.csv", "id", sources), ("unites.csv", "unite", set(unites) | infra_unites), ("flux.csv", "id", vus),
+                          ("zones.csv", "nom", zones), ("infrastructures.csv", "id", {x["id"] for x in lire("infrastructures.csv")}),
+                          ("biens.csv", "code", biens), ("centres_routiers.csv", "iso3", centres)]:
+        if not (EN / nom).exists(): continue
+        lignes = list(csv.DictReader(open(EN / nom, encoding="utf-8")))
+        for x in lignes:
+            if x.get(cle) not in ref: erreurs.append(f"en/{nom}: identifiant inconnu « {x.get(cle)} »")
+            if None in x: erreurs.append(f"en/{nom} {x.get(cle)}: trop de colonnes (guillemets manquants ?)")
+        if nom in ("flux.csv", "sources.csv", "produits.csv", "zones.csv"):
+            faits = {x[cle] for x in lignes}
+            manque_en += [f"{nom} {i}" for i in sorted(ref) if i not in faits]
+if manque_en:
+    print(f"À traduire dans data/en/ (affiché en français en attendant) : {', '.join(manque_en)}")
+
 if erreurs:
     print("\n".join(erreurs)); print(f"\n{len(erreurs)} erreur(s)."); sys.exit(1)
 print(f"OK : {len(vus)} flux, {nb_inf} infrastructures, {len(points)} points, {len(sources)} sources, {nb_pays} pays détaillés, {nb_routes} liaisons routières.")

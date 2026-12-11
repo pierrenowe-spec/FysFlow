@@ -3,46 +3,58 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FysFlow · Les flux physiques du monde</title>
-<meta name="description" content="FysFlow : carte du monde pédagogique des flux physiques, et pour chaque pays de l’UE ce qui y entre et ce qui en sort (pétrole, gaz, charbon, uranium, électricité, fer, cuivre, lithium, cobalt, nickel, terres rares, blé, soja, riz, maïs, café, cacao, viande, engrais, conteneurs, vêtements, puces, voitures, médicaments, panneaux solaires), par produit et par mode de transport, chaque chiffre sourcé.">
+<title>PhysFlow · Physical Flows, les flux physiques du monde</title>
+<meta name="description" content="PhysFlow (Physical Flows) : carte du monde pédagogique des flux physiques, et pour chaque pays de l’UE ce qui y entre et ce qui en sort (pétrole, gaz, charbon, uranium, électricité, fer, cuivre, lithium, cobalt, nickel, terres rares, blé, soja, riz, maïs, café, cacao, viande, engrais, conteneurs, vêtements, puces, voitures, médicaments, panneaux solaires), par produit et par mode de transport, chaque chiffre sourcé.">
 <meta name="claude:search" content="Carte du monde interactive des flux physiques mondiaux : pétrole brut, GNL, gaz par gazoduc, charbon, uranium, électricité, ammoniac, minerai de fer, métaux de la transition (cuivre, lithium, cobalt, nickel, terres rares), blé, soja, riz, maïs, huile de palme, café, cacao, crevettes, viande et engrais, mais aussi conteneurs, vêtements, semi-conducteurs, smartphones, voitures, batteries, médicaments et panneaux solaires, chacun chiffré et sourcé. On filtre par produit ou par mode de transport (pétrolier, vraquier, porte-conteneurs, méthanier, navire gazier, oléoduc, gazoduc, ligne électrique, train, camion, avion), on clique sur un flux ou un détroit pour voir volumes, routes, explications et sources. Style atlas pédagogique, lignes colorées proportionnelles au tonnage sur fond de carte claire.">
+<script>/* langue : ?lang=en|fr dans l'adresse, sinon le dernier choix, sinon celle du navigateur */
+(function(){var l=null;try{l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('lang')}catch(e){}
+if(l!=='fr'&&l!=='en')l=/^fr\b/i.test(navigator.language||'fr')?'fr':'en';document.documentElement.lang=l;
+if(l==='en')document.title='PhysFlow · Physical Flows, the world\u2019s physical flows';})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=0.5">
+<link rel="stylesheet" href="style.css?v=0.6">
 </head>
 <body>
-<header class="band"><div class="wrap">
-<p class="brand">FysFlow</p>
-<h1>Ce que le monde transporte, et comment</h1>
-<p class="lede" id="lede">Les flux physiques majeurs, chiffrés à partir de sources publiques et tracés sur leurs routes réelles. Cliquez sur une ligne ou un détroit pour comprendre d'où vient ce que nous consommons.</p>
-<div class="bar" id="chips"></div>
-<div class="bar" id="modes"></div>
-<div class="bar" id="infra"></div>
-<div class="bar" id="paysbar"></div>
+<header class="band top"><div class="wrap topbar">
+<div>
+<p class="brand">PhysFlow</p>
+<h1>Physical Flows</h1>
+<p class="tagline"><span data-lang="fr">Principaux flux de matières et de biens entre pays, avec leurs volumes, leurs modes de transport et leurs sources.</span><span data-lang="en">The main flows of materials and goods between countries, with their volumes, modes of transport and sources.</span></p>
+</div>
+<div class="langsel"><label for="lang"><span aria-hidden="true">🌐</span><span class="sr">Langue / Language</span></label><select id="lang"><option value="fr">Français</option><option value="en">English</option></select></div>
 </div></header>
 
 <section class="band" style="padding-top:0"><div class="wrap main">
 <div class="mapbox">
-<div class="fig" id="fig"><div class="loading" id="loading">Chargement de la carte…</div><svg id="map" role="img" aria-label="Carte du monde des flux physiques"></svg></div>
-<div class="zm"><button class="zb" id="zin" aria-label="Zoomer">+</button><button class="zb" id="zout" aria-label="Dézoomer">−</button><button class="zb" id="zre" aria-label="Recentrer" style="font-size:15px">⟲</button></div>
-<div class="hint">Glisser pour déplacer · Ctrl + molette pour zoomer · <span class="lg"><i class="l1"></i>tonnage</span> <span class="lg"><i class="l2"></i>valeur ($)</span> <span class="lg"><i class="l3"></i>conteneurs</span> <span class="lg"><i class="l4"></i>panneaux (GW)</span> <span class="lg"><i class="l5"></i>électricité (TWh)</span></div>
+<div class="fig" id="fig"><div class="loading" id="loading"><span data-lang="fr">Chargement de la carte…</span><span data-lang="en">Loading the map…</span></div><svg id="map" role="img" aria-label="Carte du monde des flux physiques"></svg></div>
+<div class="zm"><button class="zb" id="zin" aria-label="Zoom in">+</button><button class="zb" id="zout" aria-label="Zoom out">−</button><button class="zb" id="zre" aria-label="Reset" style="font-size:15px">⟲</button></div>
+<div class="hint"><span data-lang="fr">Glisser pour déplacer · Ctrl + molette pour zoomer</span><span data-lang="en">Drag to move · Ctrl + scroll to zoom</span> · <span class="lg"><i class="l1"></i><span data-lang="fr">tonnage</span><span data-lang="en">weight</span></span> <span class="lg"><i class="l2"></i><span data-lang="fr">valeur ($)</span><span data-lang="en">value ($)</span></span> <span class="lg"><i class="l3"></i><span data-lang="fr">conteneurs</span><span data-lang="en">containers</span></span> <span class="lg"><i class="l4"></i><span data-lang="fr">panneaux (GW)</span><span data-lang="en">solar panels (GW)</span></span> <span class="lg"><i class="l5"></i><span data-lang="fr">électricité (TWh)</span><span data-lang="en">electricity (TWh)</span></span></div>
 </div>
 <aside class="panel" id="panel" aria-live="polite"></aside>
+<div class="ctl" id="ctl" aria-label="Réglages de la carte" role="region">
+<div class="bar" id="paysbar"></div>
+<div class="bar" id="chips"></div>
+<div class="bar" id="modes"></div>
+<div class="bar" id="infra"></div>
+</div>
 </div></section>
 
 <section class="band" id="paysSec" style="padding-top:8px" hidden><div class="wrap">
 <h2 id="paysH2"></h2>
-<div class="scroll"><table class="stack" id="paysTbl"><thead><tr><th>Produit</th><th>Importé</th><th>D’où (part de la valeur)</th><th>Exporté</th><th>Vers où</th></tr></thead><tbody></tbody></table></div>
+<div class="scroll"><table class="stack" id="paysTbl"><thead><tr><th><span data-lang="fr">Produit</span><span data-lang="en">Product</span></th><th><span data-lang="fr">Importé</span><span data-lang="en">Imported</span></th><th><span data-lang="fr">D’où (part de la valeur)</span><span data-lang="en">From (share of value)</span></th><th><span data-lang="fr">Exporté</span><span data-lang="en">Exported</span></th><th><span data-lang="fr">Vers où</span><span data-lang="en">To</span></th></tr></thead><tbody></tbody></table></div>
 <p class="sub" id="paysSrc"></p>
-<p class="sub">Pour le commerce entre pays de l’Union européenne, la statistique indique le pays d’où la marchandise a été expédiée, pas celui où elle a été produite : du café brésilien débarqué à Rotterdam puis livré en Belgique compte comme venant des Pays-Bas. C’est pourquoi le pétrole brut, le gaz et le charbon sont présentés par pays d’origine, d’après les statistiques de l’énergie d’Eurostat. Un pays peut aussi importer et exporter beaucoup du même produit : c’est le cas des ports comme Anvers ou Rotterdam, et des industries qui transforment ce qu’elles importent (cacao en chocolat, pétrole en carburants).</p>
+<p class="sub" data-lang="fr">Pour le commerce entre pays de l’Union européenne, la statistique indique le pays d’où la marchandise a été expédiée, pas celui où elle a été produite : du café brésilien débarqué à Rotterdam puis livré en Belgique compte comme venant des Pays-Bas. C’est pourquoi le pétrole brut, le gaz et le charbon sont présentés par pays d’origine, d’après les statistiques de l’énergie d’Eurostat. Un pays peut aussi importer et exporter beaucoup du même produit : c’est le cas des ports comme Anvers ou Rotterdam, et des industries qui transforment ce qu’elles importent (cacao en chocolat, pétrole en carburants).</p>
+<p class="sub" data-lang="en">For trade between European Union countries, statistics record the country the goods were shipped from, not the country where they were produced: Brazilian coffee unloaded in Rotterdam and then delivered to Belgium counts as coming from the Netherlands. This is why crude oil, gas and coal are shown by country of origin, using Eurostat energy statistics. A country can also import and export a lot of the same product: this is the case for ports such as Antwerp or Rotterdam, and for industries that process what they import (cocoa into chocolate, oil into fuels).</p>
 </div></section>
 
-<section class="band" style="padding-top:8px"><div class="wrap cols">
+<section class="band" style="padding-top:8px"><div class="wrap">
+<p class="lede" id="lede"><span data-lang="fr">Les flux physiques majeurs, chiffrés à partir de sources publiques et tracés sur leurs routes réelles. Cliquez sur une ligne ou un détroit pour comprendre d'où vient ce que nous consommons.</span><span data-lang="en">The major physical flows, measured from public sources and drawn along their real routes. Click a line or a strait to understand where what we consume comes from.</span></p>
+</div><div class="wrap cols">
 <div>
 <h2 id="th2">Les flux et leurs sources</h2>
-<div class="scroll"><table class="stack" id="tbl"><thead><tr><th>Flux</th><th>Produit</th><th>Volume publié</th><th>Mesure commune</th><th>Transport</th><th>Année</th><th>Source</th></tr></thead><tbody></tbody></table></div>
+<div class="scroll"><table class="stack" id="tbl"><thead><tr><th><span data-lang="fr">Flux</span><span data-lang="en">Flow</span></th><th><span data-lang="fr">Produit</span><span data-lang="en">Product</span></th><th><span data-lang="fr">Volume publié</span><span data-lang="en">Published volume</span></th><th><span data-lang="fr">Mesure commune</span><span data-lang="en">Common measure</span></th><th>Transport</th><th><span data-lang="fr">Année</span><span data-lang="en">Year</span></th><th>Source</th></tr></thead><tbody></tbody></table></div>
 </div>
-<div class="meth">
+<div class="meth" data-lang="fr">
 <h2>Comment lire ces chiffres</h2>
 <p><b>Une unité commune.</b> Pour comparer des matières premières différentes, chaque flux est converti en millions de tonnes par an (Mt/an) : 1 million de barils/jour de brut ≈ 50 Mt/an ; 1 milliard de pieds cubes/jour de GNL ≈ 7,6 Mt/an ; 1 milliard de m³ de gaz ≈ 0,73 Mt d'équivalent GNL. Le chiffre publié par la source reste affiché à côté.</p>
 <p><b>Le tonnage n'est pas la valeur.</b> Une tonne de minerai de fer vaut environ 100 $, une tonne de pétrole environ 550 $, une tonne de vêtements environ 16 000 $, une tonne de puces bien plus encore. Pour les matières premières, la carte montre ce qui est physiquement déplacé, en tonnes.</p>
@@ -55,10 +67,25 @@
 <p><b>Les infrastructures ne sont pas des flux.</b> Câbles sous-marins, grands ports, canaux et chantiers de démolition navale forment une couche à part, à activer avec les boutons « Infrastructures ». Leur taille sur la carte ne se compare pas à l’épaisseur des flux, et le tracé des câbles est schématique.</p>
 <p><b>Une sélection, pas un inventaire.</b> Cette carte montre une sélection des plus gros flux. Les routes sont schématiques : un même produit peut prendre plusieurs chemins selon la saison, les navires et la géopolitique.</p>
 </div>
+<div class="meth" data-lang="en">
+<h2>How to read these figures</h2>
+<p><b>A common unit.</b> To compare different raw materials, each flow is converted into million tonnes per year (Mt/yr): 1 million barrels/day of crude ≈ 50 Mt/yr; 1 billion cubic feet/day of LNG ≈ 7.6 Mt/yr; 1 billion m³ of gas ≈ 0.73 Mt of LNG equivalent. The figure published by the source is still shown alongside.</p>
+<p><b>Weight is not value.</b> A tonne of iron ore is worth about $100, a tonne of oil about $550, a tonne of clothing about $16,000, and a tonne of chips far more still. For raw materials, the map shows what is physically moved, in tonnes.</p>
+<p><b>Manufactured goods, in dollars or containers.</b> Nobody publishes the weight of the smartphones or chips that are traded: customs count them by value. These flows are therefore given in billions of dollars per year (hollow lines), and general cargo traffic in millions of twenty-foot equivalent units (TEU, dashed lines). Solar panels are counted in gigawatts of capacity (GW, dotted lines): that is the unit used by manufacturers and industry statistics. Electricity, which weighs nothing, is counted in terawatt-hours per year (TWh, short dashes). Tonnes, dollars, containers, gigawatts and TWh are never added together: each measure has its own totals, and line thickness can only be compared within the same measure.</p>
+<p><b>Modes of transport.</b> Each flow shows how it travels. A flow that combines two modes, such as a pipeline and then a tanker, counts in both. Ships dominate world tonnage; trucks dominate trade between neighbours, such as between Mexico, Canada and the United States, or in Europe, where trucks carried about one billion tonnes from one country to another in 2024; aircraft carry almost nothing by weight but a lot by value.</p>
+<p><b>Transition metals weigh little.</b> Copper, lithium, cobalt, nickel and rare earths usually travel as concentrate or intermediate products, not pure metal: the map gives the weight actually shipped, stated in the mode of transport. A few hundred thousand tonnes of cobalt or rare earths make very thin lines next to coal, yet the battery, electric motor and wind turbine industries depend on them. The same goes for uranium: a few thousand tonnes fuel dozens of reactors.</p>
+<p><b>Different years and methods.</b> Chinese customs, ship tracking, operator statistics: each source counts in its own way. Figures marked “estimated” or “extrapolated” are calculated from a source, and the method is given.</p>
+<p><b>The European road network.</b> Each thin line links two European countries between which trucks carried at least 100,000 tonnes in 2024 (Eurostat), one line per direction, curved to the right to separate the outbound and return legs. It starts from each country’s main road or logistics hub (Kassel for Germany, Łódź for Poland, Zaragoza for Spain…): the line is schematic, not the motorway actually used. The figures add up what EU countries, Norway and Switzerland report for their own trucks; trucks registered elsewhere (Turkey, Ukraine, the United Kingdom…) are missing, so links with those countries are underestimated.</p>
+<p><b>Waste travels too.</b> Scrap metal, plastic and used electronics go from rich countries to those that recycle them, often at lower cost and sometimes in poor conditions. The Basel Convention regulates these shipments; the figures come from customs and surveys, and part of the trade escapes statistics.</p>
+<p><b>Infrastructure is not a flow.</b> Submarine cables, major ports, canals and ship-breaking yards form a separate layer, switched on with the “Infrastructure” buttons. Their size on the map cannot be compared with the thickness of the flows, and cable routes are schematic.</p>
+<p><b>A selection, not an inventory.</b> This map shows a selection of the largest flows. Routes are schematic: the same product can take several paths depending on the season, the ships and geopolitics.</p>
+</div>
 </div></section>
-<footer class="band"><div class="wrap">Version 0.5, décembre 2026. Fond de carte : Natural Earth (domaine public). Données dans le dossier <code>data/</code> du dépôt, chaque flux avec sa source.</div></footer>
+<footer class="band"><div class="wrap"><span data-lang="fr">PhysFlow, version 0.6, décembre 2026. Fond de carte : Natural Earth (domaine public). Données dans le dossier <code>data/</code> du dépôt, chaque flux avec sa source.</span><span data-lang="en">PhysFlow, version 0.6, December 2026. Base map: Natural Earth (public domain). Data in the repository’s <code>data/</code> folder, each flow with its source (texts translated in <code>data/en/</code>).</span></div></footer>
 <div class="tip" id="tip"></div>
 
-<script src="app.js?v=0.5"></script>
+<script>/* sélecteur de langue : mémorise le choix et recharge la page dans l'autre langue */
+(function(){var sl=document.getElementById('lang');sl.value=document.documentElement.lang;sl.addEventListener('change',function(){try{localStorage.setItem('lang',sl.value)}catch(e){}var u=new URL(location.href);u.searchParams.set('lang',sl.value);location.href=u.href;});})();</script>
+<script src="app.js?v=0.6"></script>
 </body>
 </html>

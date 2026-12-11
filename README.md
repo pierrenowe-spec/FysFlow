@@ -1,8 +1,8 @@
-# FysFlow : les flux physiques du monde
+# PhysFlow (Physical Flows) : les flux physiques du monde
 
-Site en ligne : https://pierrenowe-spec.github.io/FysFlow/
+Site en ligne : https://pierrenowe-spec.github.io/FysFlow/ (en anglais : https://pierrenowe-spec.github.io/FysFlow/?lang=en)
 
-Une carte du monde interactive des grands flux physiques : pétrole, gaz, charbon, uranium, électricité, ammoniac, céréales, oléagineux et autres produits alimentaires, minerai de fer et métaux de la transition (cuivre, lithium, cobalt, nickel, terres rares), et les biens manufacturés (conteneurs, vêtements, semi-conducteurs, smartphones, voitures, batteries, médicaments, panneaux solaires), mais aussi les déchets (ferraille, plastique, électronique), filtrables par mode de transport. Une couche « Infrastructures » ajoute les câbles sous-marins, les grands ports, les canaux et les chantiers de démolition navale. Pour chacun des 27 pays de l'Union européenne, un sélecteur « Mon pays » montre ce qui y entre et ce qui en sort, et d'où : énergie, alimentation, métaux, biens manufacturés. Son but est pédagogique : montrer d'où vient ce que nous consommons, par quelles routes et quels détroits, avec une source publique pour chaque chiffre.
+Une carte du monde interactive des grands flux physiques : pétrole, gaz, charbon, uranium, électricité, ammoniac, céréales, oléagineux et autres produits alimentaires, minerai de fer et métaux de la transition (cuivre, lithium, cobalt, nickel, terres rares), et les biens manufacturés (conteneurs, vêtements, semi-conducteurs, smartphones, voitures, batteries, médicaments, panneaux solaires), mais aussi les déchets (ferraille, plastique, électronique), filtrables par mode de transport. Une couche « Infrastructures » ajoute les câbles sous-marins, les grands ports, les canaux et les chantiers de démolition navale. Pour chacun des 27 pays de l'Union européenne, un sélecteur « Mon pays » montre ce qui y entre et ce qui en sort, et d'où : énergie, alimentation, métaux, biens manufacturés. Son but est pédagogique : montrer d'où vient ce que nous consommons, par quelles routes et quels détroits, avec une source publique pour chaque chiffre. Le site existe en français et en anglais (sélecteur de langue en haut à droite ; voir CONTRIBUER.md).
 
 ## Voir le site en local
 
@@ -42,7 +42,7 @@ Ajouter un flux se fait sans toucher au code : voir [CONTRIBUER.md](CONTRIBUER.m
 
 Le sélecteur « Mon pays » (ou un clic sur un pays de la carte) affiche les échanges du pays pour 29 produits essentiels, en euros, avec leurs principaux fournisseurs et clients. Source : Eurostat Comext (commerce extérieur de l'UE), année 2024. Deux précautions :
 
-- **Le commerce entre pays de l'UE est attribué au pays d'expédition**, pas au pays de production : du café brésilien débarqué à Rotterdam puis livré en Belgique compte comme venant des Pays-Bas. Ces partenaires sont marqués d'un astérisque. Pour le pétrole brut, le gaz et le charbon, FysFlow utilise donc les statistiques de l'énergie d'Eurostat, qui donnent le **pays d'origine**.
+- **Le commerce entre pays de l'UE est attribué au pays d'expédition**, pas au pays de production : du café brésilien débarqué à Rotterdam puis livré en Belgique compte comme venant des Pays-Bas. Ces partenaires sont marqués d'un astérisque. Pour le pétrole brut, le gaz et le charbon, PhysFlow utilise donc les statistiques de l'énergie d'Eurostat, qui donnent le **pays d'origine**.
 - Les autres pays du monde n'ont pas encore de données détaillées : le sélecteur montre seulement les grands flux de la carte qui les concernent.
 
 Pour mettre à jour (nouvelle année, nouveau produit dans `biens.csv`) : onglet **Actions** du dépôt, workflow « Mettre à jour les données par pays », **Run workflow**. Le workflow enregistre lui-même les nouveaux fichiers dans `data/pays/`.
