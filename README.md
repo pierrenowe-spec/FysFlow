@@ -2,7 +2,7 @@
 
 Site en ligne : https://pierrenowe-spec.github.io/FysFlow/
 
-Une carte du monde interactive des grands flux physiques : pétrole, gaz, charbon, uranium, électricité, ammoniac, céréales, oléagineux et autres produits alimentaires, minerai de fer et métaux de la transition (cuivre, lithium, cobalt, nickel, terres rares), et les biens manufacturés (conteneurs, vêtements, semi-conducteurs, smartphones, voitures, batteries, médicaments, panneaux solaires), filtrables par mode de transport. Pour chacun des 27 pays de l'Union européenne, un sélecteur « Mon pays » montre ce qui y entre et ce qui en sort, et d'où : énergie, alimentation, métaux, biens manufacturés. Son but est pédagogique : montrer d'où vient ce que nous consommons, par quelles routes et quels détroits, avec une source publique pour chaque chiffre.
+Une carte du monde interactive des grands flux physiques : pétrole, gaz, charbon, uranium, électricité, ammoniac, céréales, oléagineux et autres produits alimentaires, minerai de fer et métaux de la transition (cuivre, lithium, cobalt, nickel, terres rares), et les biens manufacturés (conteneurs, vêtements, semi-conducteurs, smartphones, voitures, batteries, médicaments, panneaux solaires), mais aussi les déchets (ferraille, plastique, électronique), filtrables par mode de transport. Une couche « Infrastructures » ajoute les câbles sous-marins, les grands ports, les canaux et les chantiers de démolition navale. Pour chacun des 27 pays de l'Union européenne, un sélecteur « Mon pays » montre ce qui y entre et ce qui en sort, et d'où : énergie, alimentation, métaux, biens manufacturés. Son but est pédagogique : montrer d'où vient ce que nous consommons, par quelles routes et quels détroits, avec une source publique pour chaque chiffre.
 
 ## Voir le site en local
 
@@ -21,9 +21,10 @@ python3 -m http.server 8000
 | `data/flux.csv` | Un flux par ligne : produit, origine, destination, volume, unité, année, mode(s) de transport, route, sources, explication |
 | `data/points.csv` | Ports, points de route et détroits (longitude, latitude, description) |
 | `data/sources.csv` | Les sources citées, avec leur URL et la date de consultation |
-| `data/produits.csv` | Les produits, leur catégorie (`energie`, `metaux`, `alimentation` ou `manufactures` ; `matieres` reste accepté) et leurs couleurs (thème clair et sombre) |
+| `data/produits.csv` | Les produits, leur catégorie (`energie`, `metaux`, `alimentation`, `manufactures` ou `dechets` ; `matieres` reste accepté) et leurs couleurs (thème clair et sombre) |
 | `data/transports.csv` | Les modes de transport (pétrolier, vraquier, porte-conteneurs, oléoduc, ligne électrique, train, camion, avion…) et leurs couleurs |
 | `data/unites.csv` | Les unités, leur mesure (`tonnage`, `valeur`, `conteneurs`, `puissance` ou `energie`) et leur facteur de conversion vers Mt/an, Md$/an, M EVP/an, GW/an ou TWh/an |
+| `data/infrastructures.csv` | Une couche à part, activable : câbles sous-marins de données (tracé schématique), grands ports à conteneurs, canaux de Suez et de Panama, chantiers de démolition navale, chacun avec sa source. Ce ne sont pas des flux de marchandises |
 | `data/zones.csv` | Pour chaque origine ou destination écrite dans `flux.csv` (« Europe », « Golfe persique »…), les pays concernés (codes ISO à 3 lettres) |
 | `data/pays.csv` | Les pays : codes ISO, nom en français, point d'ancrage sur la carte |
 | `data/biens.csv` | Les 29 produits suivis par pays (code douanier SH), leur groupe et une phrase d'explication |

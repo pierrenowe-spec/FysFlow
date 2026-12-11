@@ -31,3 +31,6 @@ viande,Viande,alimentation,#8b1e3f,#ff8fab
 engrais,"Engrais (potasse, phosphates)",alimentation,#6a1b9a,#ce93d8
 medicaments,Médicaments et principes actifs,manufactures,#e53935,#ff8a80
 solaire,Panneaux solaires,manufactures,#e8590c,#ff922b
+ferraille,Ferraille d’acier,dechets,#6b6b6b,#bdbdbd
+plastique,Déchets plastiques,dechets,#8e24aa,#ce93d8
+edechets,Déchets électroniques,dechets,#e65100,#ffab40

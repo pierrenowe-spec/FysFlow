@@ -152,3 +152,18 @@ circle.me{fill:var(--imp);stroke:var(--bg)}
 svg.paysmode:not(.sel) .fl{opacity:.35}svg.paysmode:not(.sel) .fl.anim{opacity:0}
 /* réseau routier européen : des centaines de lignes fines, plus discrètes que les grands flux */
 .fl.rt{opacity:.55}
+/* infrastructures : couche à part, en traits fins et symboles, sous les flux pour les câbles */
+:root{--inf-cable:light-dark(#2b7a9b,#6cc4e8);--inf-port:light-dark(#3d4a57,#c9d3dc);--inf-canal:var(--pt);--inf-demolition:light-dark(#8a3b12,#f0a070)}
+.cab{fill:none;stroke:var(--inf-cable);stroke-width:1.6;stroke-dasharray:1 3;stroke-linecap:round;opacity:.9}
+.cab.on{stroke-width:3;stroke-dasharray:none}
+.port{fill:color-mix(in srgb,var(--inf-port) 35%,transparent);stroke:var(--inf-port);cursor:pointer}
+.port.on,.demo.on{fill:var(--inf-port)}
+.canal{fill:var(--bg);stroke:var(--inf-canal);cursor:pointer}
+.canal.on{fill:var(--inf-canal)}
+.demo{fill:color-mix(in srgb,var(--inf-demolition) 30%,var(--bg));stroke:var(--inf-demolition);cursor:pointer}
+.demo.on{fill:var(--inf-demolition)}
+.chip i.ti-cable{border-radius:0;height:3px;width:16px}
+.chip i.ti-port{background:color-mix(in srgb,var(--c) 35%,transparent);border:2px solid var(--c)}
+.chip i.ti-canal{border-radius:1px;transform:rotate(45deg) scale(.8)}
+.chip i.ti-demolition{border-radius:1px}
+[hidden]{display:none!important}
