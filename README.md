@@ -2,7 +2,7 @@
 
 Site en ligne : https://pierrenowe-spec.github.io/FysFlow/
 
-Une carte du monde interactive des grands flux physiques : pétrole, gaz, céréales, oléagineux, minerais, et les biens manufacturés (conteneurs, vêtements, semi-conducteurs, smartphones, voitures, batteries), filtrables par mode de transport. Pour chacun des 27 pays de l'Union européenne, un sélecteur « Mon pays » montre ce qui y entre et ce qui en sort, et d'où : énergie, alimentation, métaux, biens manufacturés. Son but est pédagogique : montrer d'où vient ce que nous consommons, par quelles routes et quels détroits, avec une source publique pour chaque chiffre.
+Une carte du monde interactive des grands flux physiques : pétrole, gaz, céréales, oléagineux, minerais, et les biens manufacturés (conteneurs, vêtements, semi-conducteurs, smartphones, voitures, batteries), mais aussi les déchets (ferraille, plastique, électronique), filtrables par mode de transport. Une couche « Infrastructures » ajoute les câbles sous-marins, les grands ports, les canaux et les chantiers de démolition navale. Pour chacun des 27 pays de l'Union européenne, un sélecteur « Mon pays » montre ce qui y entre et ce qui en sort, et d'où : énergie, alimentation, métaux, biens manufacturés. Son but est pédagogique : montrer d'où vient ce que nous consommons, par quelles routes et quels détroits, avec une source publique pour chaque chiffre.
 
 ## Voir le site en local
 
@@ -24,6 +24,7 @@ python3 -m http.server 8000
 | `data/produits.csv` | Les produits, leur catégorie (`matieres` ou `manufactures`) et leurs couleurs (thème clair et sombre) |
 | `data/transports.csv` | Les modes de transport (pétrolier, vraquier, porte-conteneurs, oléoduc, train, camion, avion…) et leurs couleurs |
 | `data/unites.csv` | Les unités, leur mesure (`tonnage`, `valeur` ou `conteneurs`) et leur facteur de conversion vers Mt/an, Md$/an ou M EVP/an |
+| `data/infrastructures.csv` | Une couche à part, activable : câbles sous-marins de données (tracé schématique), grands ports à conteneurs, canaux de Suez et de Panama, chantiers de démolition navale, chacun avec sa source. Ce ne sont pas des flux de marchandises |
 | `data/zones.csv` | Pour chaque origine ou destination écrite dans `flux.csv` (« Europe », « Golfe persique »…), les pays concernés (codes ISO à 3 lettres) |
 | `data/pays.csv` | Les pays : codes ISO, nom en français, point d'ancrage sur la carte |
 | `data/biens.csv` | Les 29 produits suivis par pays (code douanier SH), leur groupe et une phrase d'explication |

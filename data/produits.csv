@@ -12,3 +12,6 @@ smartphones,Smartphones,manufactures,#3f51b5,#9fa8ff
 voitures,Automobiles et pièces,manufactures,#6d4c41,#c49a8a
 batteries,Batteries lithium-ion,manufactures,#8d8a00,#dce775
 frontiere,Commerce terrestre (toutes marchandises),manufactures,#546e7a,#a7b6bf
+ferraille,Ferraille d’acier,dechets,#6b6b6b,#bdbdbd
+plastique,Déchets plastiques,dechets,#8e24aa,#ce93d8
+edechets,Déchets électroniques,dechets,#e65100,#ffab40

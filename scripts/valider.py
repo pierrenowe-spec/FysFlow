@@ -13,7 +13,7 @@ unites = {u["unite"]: u for u in lire("unites.csv")}
 transports = {t["id"] for t in lire("transports.csv")}
 QUALITES = {"publié", "converti", "estimé", "extrapolé"}
 MESURES = {"tonnage", "valeur", "conteneurs"}
-CATEGORIES = {"matieres", "manufactures"}
+CATEGORIES = {"matieres", "manufactures", "dechets"}
 
 for p in lire("produits.csv"):
     if p["categorie"] not in CATEGORIES: erreurs.append(f"produits.csv {p['id']}: catégorie doit être l'une de {sorted(CATEGORIES)}")
@@ -58,6 +58,37 @@ for f in lire("flux.csv"):
         if k not in sources: erreurs.append(f"flux.csv {i}: source inconnue « {k} »")
     if len(f["explication"].strip()) < 40: erreurs.append(f"flux.csv {i}: explication trop courte")
 
+# Infrastructures : câbles (tracé lon/lat), ports et chantiers (lon, lat), canaux (point de passage de points.csv)
+TYPES = {"cable", "port", "canal", "demolition"}
+nb_inf = 0
+if (D / "infrastructures.csv").exists():
+    vus_inf = set()
+    for x in lire("infrastructures.csv"):
+        nb_inf += 1
+        i = x["id"]
+        if i in vus_inf: erreurs.append(f"infrastructures.csv {i}: identifiant en double")
+        vus_inf.add(i)
+        if x["type"] not in TYPES: erreurs.append(f"infrastructures.csv {i}: type doit être l'un de {sorted(TYPES)}"); continue
+        if x["type"] == "cable":
+            try:
+                pts = [tuple(map(float, t.split("/"))) for t in x["trace"].split()]
+                assert len(pts) >= 2 and all(-180 <= a <= 180 and -90 <= b <= 90 for a, b in pts)
+            except Exception: erreurs.append(f"infrastructures.csv {i}: tracé invalide (au moins 2 points « lon/lat » séparés par des espaces)")
+        elif x["type"] == "canal":
+            if points.get(x["passage"], {}).get("point_de_passage") != "oui": erreurs.append(f"infrastructures.csv {i}: passage doit être un point de passage de points.csv")
+        else:
+            try: assert -180 <= float(x["lon"]) <= 180 and -90 <= float(x["lat"]) <= 90
+            except Exception: erreurs.append(f"infrastructures.csv {i}: coordonnées invalides")
+        if x["valeur"]:
+            try: float(x["valeur"])
+            except Exception: erreurs.append(f"infrastructures.csv {i}: valeur non numérique")
+            if not x["unite"]: erreurs.append(f"infrastructures.csv {i}: unité manquante")
+        srcs = x["sources"].split()
+        if not srcs: erreurs.append(f"infrastructures.csv {i}: au moins une source est obligatoire")
+        for k in srcs:
+            if k not in sources: erreurs.append(f"infrastructures.csv {i}: source inconnue « {k} »")
+        if len(x["explication"].strip()) < 40: erreurs.append(f"infrastructures.csv {i}: explication trop courte")
+
 monde = json.load(open(D / "monde.json", encoding="utf-8"))
 
 # Mon pays : pays, produits suivis, zones de flux.csv, données par pays (data/pays/)
@@ -88,4 +119,4 @@ if (D / "pays" / "index.csv").exists():
 
 if erreurs:
     print("\n".join(erreurs)); print(f"\n{len(erreurs)} erreur(s)."); sys.exit(1)
-print(f"OK : {len(vus)} flux, {len(points)} points, {len(sources)} sources, {nb_pays} pays détaillés.")
+print(f"OK : {len(vus)} flux, {nb_inf} infrastructures, {len(points)} points, {len(sources)} sources, {nb_pays} pays détaillés.")

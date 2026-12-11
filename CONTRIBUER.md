@@ -15,3 +15,13 @@
 5. **Vérifier** : `python3 scripts/valider.py`, puis regarder le rendu en local.
 
 Les longitudes vont de -180 à 180. Une route qui traverse le Pacifique est coupée proprement à l'antiméridien par le code.
+
+# Ajouter une infrastructure
+
+Les infrastructures (`data/infrastructures.csv`) ne sont pas des flux : ce sont des équipements fixes, affichés dans une couche que l'on active avec les boutons « Infrastructures ». Une ligne par équipement :
+
+- `type` : `cable` (câble sous-marin), `port`, `canal` ou `demolition` (chantier de démolition navale) ;
+- `cable` : remplir `trace`, une suite de points `lon/lat` séparés par des espaces, en restant en mer (le tracé est schématique) ; `valeur` est la capacité en Tbit/s si elle est publiée, `annee` l'année de mise en service ;
+- `port` et `demolition` : remplir `lon` et `lat` ; `valeur` en M EVP (ports) ou en nombre de navires démolis ;
+- `canal` : `passage` est l'identifiant du point de passage dans `data/points.csv` (`SUE`, `PAN`) ; ses chiffres s'affichent quand on clique sur ce point ;
+- `sources` et `explication` comme pour un flux.
