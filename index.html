@@ -6,6 +6,25 @@
 <title>PhysFlow · Physical Flows, les flux physiques du monde</title>
 <meta name="description" content="PhysFlow (Physical Flows) : carte du monde pédagogique des flux physiques, et pour chaque pays de l’UE ce qui y entre et ce qui en sort (pétrole, gaz, charbon, uranium, électricité, fer, cuivre, lithium, cobalt, nickel, terres rares, blé, soja, riz, maïs, café, cacao, viande, engrais, conteneurs, vêtements, puces, voitures, médicaments, panneaux solaires), par produit et par mode de transport, chaque chiffre sourcé.">
 <meta name="claude:search" content="Carte du monde interactive des flux physiques mondiaux : pétrole brut, GNL, gaz par gazoduc, charbon, uranium, électricité, ammoniac, minerai de fer, métaux de la transition (cuivre, lithium, cobalt, nickel, terres rares), blé, soja, riz, maïs, huile de palme, café, cacao, crevettes, viande et engrais, mais aussi conteneurs, vêtements, semi-conducteurs, smartphones, voitures, batteries, médicaments et panneaux solaires, chacun chiffré et sourcé. On filtre par produit ou par mode de transport (pétrolier, vraquier, porte-conteneurs, méthanier, navire gazier, oléoduc, gazoduc, ligne électrique, train, camion, avion), on clique sur un flux ou un détroit pour voir volumes, routes, explications et sources. Style atlas pédagogique, lignes colorées proportionnelles au tonnage sur fond de carte claire.">
+<link rel="canonical" href="https://pierrenowe-spec.github.io/FysFlow/">
+<!-- aperçu des liens sur les réseaux sociaux et messageries (Open Graph, X/Twitter) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PhysFlow">
+<meta property="og:title" content="PhysFlow · Physical Flows">
+<meta property="og:description" content="Carte des principaux flux de matières et de biens entre pays : pétrole, gaz, métaux, blé, puces, vêtements… avec leurs volumes, leurs modes de transport et leurs sources. Choisissez votre pays et voyez d’où vient ce qu’il consomme.">
+<meta property="og:url" content="https://pierrenowe-spec.github.io/FysFlow/">
+<meta property="og:image" content="https://pierrenowe-spec.github.io/FysFlow/apercu.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Carte du monde PhysFlow : lignes colorées des flux de pétrole, gaz, minerais, alimentation et biens manufacturés entre pays">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PhysFlow · Physical Flows">
+<meta name="twitter:description" content="Les grands flux physiques du monde sur une carte, chaque chiffre sourcé. The world’s main physical flows on one map, every figure sourced.">
+<meta name="twitter:image" content="https://pierrenowe-spec.github.io/FysFlow/apercu.png">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
 <script>/* langue : ?lang=en|fr dans l'adresse, sinon le dernier choix, sinon celle du navigateur */
 (function(){var l=null;try{l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('lang')}catch(e){}
 if(l!=='fr'&&l!=='en')l=/^fr\b/i.test(navigator.language||'fr')?'fr':'en';document.documentElement.lang=l;
@@ -28,6 +47,7 @@ if(l==='en')document.title='PhysFlow · Physical Flows, the world\u2019s physica
 <div class="mapbox">
 <div class="fig" id="fig"><div class="loading" id="loading"><span data-lang="fr">Chargement de la carte…</span><span data-lang="en">Loading the map…</span></div><svg id="map" role="img" aria-label="Carte du monde des flux physiques"></svg></div>
 <div class="zm"><button class="zb" id="zin" aria-label="Zoom in">+</button><button class="zb" id="zout" aria-label="Zoom out">−</button><button class="zb" id="zre" aria-label="Reset" style="font-size:15px">⟲</button></div>
+<div class="share"><button class="sharebtn" id="shareBtn" aria-haspopup="true" aria-expanded="false" aria-controls="shareMenu"><span aria-hidden="true">↗</span> <span data-lang="fr">Partager</span><span data-lang="en">Share</span></button><div class="sharemenu" id="shareMenu" hidden></div></div>
 <div class="hint"><span data-lang="fr">Glisser pour déplacer · Ctrl + molette pour zoomer</span><span data-lang="en">Drag to move · Ctrl + scroll to zoom</span> · <span class="lg"><i class="l1"></i><span data-lang="fr">tonnage</span><span data-lang="en">weight</span></span> <span class="lg"><i class="l2"></i><span data-lang="fr">valeur ($)</span><span data-lang="en">value ($)</span></span> <span class="lg"><i class="l3"></i><span data-lang="fr">conteneurs</span><span data-lang="en">containers</span></span> <span class="lg"><i class="l4"></i><span data-lang="fr">panneaux (GW)</span><span data-lang="en">solar panels (GW)</span></span> <span class="lg"><i class="l5"></i><span data-lang="fr">électricité (TWh)</span><span data-lang="en">electricity (TWh)</span></span></div>
 </div>
 <aside class="panel" id="panel" aria-live="polite"></aside>
@@ -85,6 +105,7 @@ if(l==='en')document.title='PhysFlow · Physical Flows, the world\u2019s physica
 </div></section>
 <footer class="band"><div class="wrap"><span data-lang="fr">PhysFlow, version 0.7, décembre 2026. Fond de carte : Natural Earth (domaine public). Données dans le dossier <code>data/</code> du dépôt, chaque flux avec sa source.</span><span data-lang="en">PhysFlow, version 0.7, December 2026. Base map: Natural Earth (public domain). Data in the repository’s <code>data/</code> folder, each flow with its source (texts translated in <code>data/en/</code>).</span></div></footer>
 <div class="tip" id="tip"></div>
+<div class="toast" id="toast" role="status" hidden></div>
 
 <script>/* sélecteur de langue : mémorise le choix et recharge la page dans l'autre langue */
 (function(){var sl=document.getElementById('lang');sl.value=document.documentElement.lang;sl.addEventListener('change',function(){try{localStorage.setItem('lang',sl.value)}catch(e){}var u=new URL(location.href);u.searchParams.set('lang',sl.value);location.href=u.href;});})();</script>
