@@ -135,7 +135,7 @@ function render(){
   return `<g class="cp${sel&&sel.cp===c?' on':''}" data-cp="${c}"><circle cx="${x}" cy="${y}" r="${6/k}" stroke-width="${2.5/k}"/><text x="${x+(right?10:-10)/k}" y="${y+dy/k}" font-size="${13/k}" stroke-width="${3.5/k}" text-anchor="${right?'start':'end'}">${esc(CP[c])}</text></g>`}).join(''):'';
  const vp=$('vp');vp.setAttribute('transform',`translate(${view.x},${view.y}) scale(${k})`);
  fig.classList.toggle('zoomed',k>1.01);
- renderPanel(list);}
+ renderPanel(list);syncHash();}
 
 function renderInfra(k){const on=x=>infOn.has(x.ty),is=x=>sel&&sel.inf===x.id?' on':'';
  $('cables').innerHTML=INF.filter(x=>x.ty==='cable'&&on(x)).map(x=>`<path class="cab${is(x)}" d="${x.d}" vector-effect="non-scaling-stroke"/><path class="hit" data-inf="${x.id}" d="${x.d}" vector-effect="non-scaling-stroke"/>`).join('');
@@ -263,8 +263,7 @@ function renderPaysTable(){const sec=$('paysSec');if(!pays||!PD[pays]){sec.hidde
   return `<tr class="grp-h"><th colspan="5">${gn}</th></tr>`+cs.map(c=>{const pi=parts(d,c,'import'),pe=parts(d,c,'export');return `<tr data-pbien="${c}"><td data-l="${LG('Produit','Product')}">${esc(BIENS[c].n)}</td><td class="n" data-l="${LG('Importé','Imported')}">${pi?eur(pi.tot):'—'}</td><td data-l="${LG('D’où','From')}">${pi?partList(pi,5)+(pi.orig?` <span class="q">${LG('pays d’origine','country of origin')}</span>`:''):''}</td><td class="n" data-l="${LG('Exporté','Exported')}">${pe?eur(pe.tot):'—'}</td><td data-l="${LG('Vers où','To')}">${pe?partList(pe,5):''}</td></tr>`}).join('');}).join('');
  const srcs=new Set();for(const c in d)for(const k of ['import','export','origine'])if(d[c][k]?.MONDE)srcs.add(d[c][k].MONDE.s);const usd=srcs.has('comtrade');if(ix.dep!=null)srcs.add('nrgIndId');
  $('paysSrc').innerHTML=`${LG(`Valeurs en euros de ${esc(ix.an)}${usd?' (converties depuis le dollar au cours moyen annuel de la BCE)':''}, pourcentages en part de la valeur (ou du volume pour l’énergie). Sources : `,`Values in ${esc(ix.an)} euros${usd?' (converted from US dollars at the ECB annual average rate)':''}, percentages as a share of value (or of volume for energy). Sources: `)}${[...srcs].filter(k=>S[k]).map(k=>`<a href="${esc(S[k][1])}" target="_blank" rel="noopener">${esc(S[k][0])}</a>`).join(' ; ')}.`;}
-async function setPays(iso,push=true){pays=iso||null;pbien=null;sel=null;$('pq').value=pays?nomP(pays):'';$('pclear').hidden=!pays;closeList();
- if(push)try{history.replaceState(null,'',pays?'#pays='+pays:location.pathname+location.search)}catch(e){}
+async function setPays(iso){pays=iso||null;pbien=null;sel=null;$('pq').value=pays?nomP(pays):'';$('pclear').hidden=!pays;closeList();
  render();if(pays&&IDX[pays]&&!PD[pays]){try{await loadPays(pays)}catch(e){console.error(e)}if(pays===iso)render();}}
 /* liste déroulante avec recherche */
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
@@ -289,10 +288,10 @@ $('pclear').addEventListener('click',()=>setPays(null));
 $('paysTbl').addEventListener('click',e=>{const r=e.target.closest('tr[data-pbien]');if(r){pbien=r.dataset.pbien;render();panel.scrollIntoView({behavior:'smooth',block:'start'});}});
 
 /* interactions */
-function pick(id){const f=F.find(x=>x.id===id);if(!f)return;sel={f};if(!visP(f))setF('tous');if(!visT(f))setT('tous');try{history.replaceState(null,'','#'+id)}catch(e){}render();if(innerWidth<900)panel.scrollIntoView({behavior:'smooth',block:'start'});}
+function pick(id){const f=F.find(x=>x.id===id);if(!f)return;sel={f};if(!visP(f))setF('tous');if(!visT(f))setT('tous');render();if(innerWidth<900)panel.scrollIntoView({behavior:'smooth',block:'start'});}
 function pickInf(id){const x=INF.find(i=>i.id===id);if(!x)return;if(x.ty==='canal')return pickCP(x.cp);sel={inf:id};render();if(innerWidth<900)panel.scrollIntoView({behavior:'smooth',block:'start'});}
 function pickCP(c){sel={cp:c};render();if(innerWidth<900)panel.scrollIntoView({behavior:'smooth',block:'start'});}
-function clear(){sel=null;try{history.replaceState(null,'',pays?'#pays='+pays:location.pathname+location.search)}catch(e){}render();}
+function clear(){sel=null;render();}
 panel.addEventListener('click',e=>{const pd=e.target.closest('[data-pdir]');if(pd){pdir=pd.dataset.pdir;return render();}const pb=e.target.closest('[data-pbien]');if(pb){pbien=pb.dataset.pbien||null;return render();}if(pays&&!sel&&e.target.closest('[data-back]'))return setPays(null);const ib=e.target.closest('[data-inf]');if(ib)return pickInf(ib.dataset.inf);const r=e.target.closest('[data-id]');if(r)return pick(r.dataset.id);const md=e.target.closest('[data-mode]');if(md){setT(md.dataset.mode);setCol('transport');return render();}const c=e.target.closest('[data-cp]');if(c)return pickCP(c.dataset.cp);if(e.target.closest('[data-back]'))clear();});
 $('tbl').addEventListener('click',e=>{if(e.target.closest('a'))return;const r=e.target.closest('tr[data-id]');if(r){pick(r.dataset.id);fig.scrollIntoView({behavior:'smooth',block:'start'});}});
 let drag=null,moved=false;
@@ -314,7 +313,86 @@ addEventListener('keydown',e=>{if(e.key!=='Escape'||e.target===$('pq'))return;if
 const RTOP=new Set(F.filter(f=>f.rt).slice(0,20));
 $('tbl').querySelector('tbody').innerHTML=F.filter(f=>!f.rt||RTOP.has(f)).sort((a,b)=>a.c===b.c?width(b)-width(a):Object.keys(C).indexOf(a.c)-Object.keys(C).indexOf(b.c)).map(f=>`<tr data-id="${f.id}"><td data-l="${LG('Flux','Flow')}">${esc(f.a)} → ${esc(f.b)}</td><td data-l="${LG('Produit','Product')}"><span class="tag" style="--c:${cv(f.c)}"><i></i>${C[f.c].n}</span></td><td class="n" data-l="${LG('Volume publié','Published volume')}">${nv(f.v)} ${esc(ua(f.u))}${f.q?` <span class="q e">${esc(f.q)}</span>`:''}</td><td class="n" data-l="${LG('Mesure commune','Common measure')}">${nf(f.mt)} ${MES[f.ms].u}</td><td data-l="Transport">${f.tr.map(k=>`<span class="tag" style="--c:${cv('t-'+k)}"><i></i>${esc(TR[k].n.split(' (')[0])}</span>`).join('<br>')}</td><td data-l="${LG('Année','Year')}">${esc(f.y)}</td><td class="src" data-l="Source">${f.s.map(k=>`<a href="${esc(S[k][1])}" target="_blank" rel="noopener">${esc(S[k][0].split(/ ?: /)[0])}</a>`).join('')}</td></tr>`).join('')+(nR>20&&ISEN?`<tr><td colspan="7" class="sub">… and ${nR-20} more road links between European countries, from ${nf(Math.min(...F.filter(f=>f.rt).map(f=>f.mt)),2)} to ${nf([...F.filter(f=>f.rt)][20].mt)} Mt/yr: all on the map (Truck filter) and in the file <a href="data/routes.csv">data/routes.csv</a>.</td></tr>`:nR>20?`<tr><td colspan="7" class="sub">… et ${nR-20} autres liaisons routières entre pays européens, de ${nf(Math.min(...F.filter(f=>f.rt).map(f=>f.mt)),2)} à ${nf([...F.filter(f=>f.rt)][20].mt)} Mt/an : toutes sur la carte (filtre Camion) et dans le fichier <a href="data/routes.csv">data/routes.csv</a>.</td></tr>`:'');
 
+/* partage : l'adresse suit ce qu'on regarde, pour envoyer un lien direct vers un pays, un produit ou un flux.
+   Format : #pays=BEL&produit=petrole&transport=camion&bien=cafe&sens=export&flux=sa-cn-petrole (ou &passage=ORM, &infra=…).
+   Les anciens liens (#sa-cn-petrole, #pays=BEL) marchent toujours. */
+let lastHash=null,hashReady=false;
+function stateHash(){const q=[],a=(k,v)=>q.push(k+'='+encodeURIComponent(v).replace(/%3A/g,':'));
+ if(pays)a('pays',pays);if(filt!=='tous')a('produit',filt);if(tfilt!=='tous')a('transport',tfilt);
+ if(pays&&pbien)a('bien',pbien);if(pays&&pdir!=='import')a('sens',pdir);
+ if(sel?.f)a('flux',sel.f.id);else if(sel?.cp)a('passage',sel.cp);else if(sel?.inf)a('infra',sel.inf);
+ return q.length?'#'+q.join('&'):'';}
+function syncHash(){if(!hashReady)return;const h=stateHash();if(h===lastHash)return;lastHash=h;try{history.replaceState(null,'',location.pathname+location.search+h)}catch(e){}}
+async function applyHash(){const raw=decodeURIComponent(location.hash.slice(1));
+ if(raw&&!raw.includes('=')){if(F.some(f=>f.id===raw))pick(raw);return;}
+ const q=new URLSearchParams(raw),g=k=>q.get(k)||'';sel=null;
+ const f=g('produit'),t=g('transport');
+ setF(f==='tous'||C[f]||(f.startsWith('cat:')&&CAT[f.slice(4)])?f:'tous');
+ setT(usedTr.includes(t)?t:'tous');if(usedTr.includes(t))setCol('transport');
+ const ix=INF.find(x=>x.id===g('infra'));if(ix&&!infOn.has(ix.ty)){infOn.add(ix.ty);document.querySelector(`[data-ty="${ix.ty}"]`)?.setAttribute('aria-pressed','true');}
+ if(['import','export','tous'].includes(g('sens')))pdir=g('sens');
+ const p=PAYS[g('pays')]?g('pays'):null;
+ if(p!==pays)await setPays(p);else pbien=null;
+ if(pays&&BIENS[g('bien')]){pbien=g('bien');render();}
+ if(F.some(x=>x.id===g('flux')))pick(g('flux'));else if(CP[g('passage')])pickCP(g('passage'));else if(ix)pickInf(ix.id);else render();}
+
+/* ce que montre la carte, en une phrase : titre du lien partagé et de l'image */
+function shareTitle(){
+ if(sel?.f){const f=sel.f;return `${f.a} → ${f.b} · ${C[f.c].n.split(' (')[0]}`;}
+ if(sel?.cp)return CP[sel.cp];
+ if(sel?.inf)return INF.find(x=>x.id===sel.inf)?.n||'';
+ const prod=filt==='tous'?'':filt.startsWith('cat:')?CAT[filt.slice(4)]:C[filt]?.n.split(' (')[0],tr=tfilt==='tous'?'':TR[tfilt]?.n.split(' (')[0];
+ if(pays){const n=nomP(pays),b=pbien&&BIENS[pbien]?BIENS[pbien].n:prod;
+  const dir=ISEN?{import:'what comes in',export:'what goes out',tous:'what comes in and goes out'}[pdir]:{import:'ce qui entre',export:'ce qui sort',tous:'ce qui entre et ce qui sort'}[pdir];
+  return `${n} · ${dir}${b?` · ${b}`:''}`;}
+ const parts=[prod,tr].filter(Boolean);
+ return parts.length?parts.join(' · '):LG('Les grands flux de matières et de biens entre pays','The main flows of materials and goods between countries');}
+const shareURL=()=>location.origin+location.pathname+stateHash();
+
+/* image de la carte : copie le SVG avec ses styles calculés, puis le dessine dans un PNG avec un titre et l'adresse du site */
+const STY=['fill','fill-opacity','fill-rule','stroke','stroke-width','stroke-opacity','stroke-dasharray','stroke-linecap','stroke-linejoin','opacity','display','visibility','paint-order','font-family','font-size','font-weight','text-anchor'];
+async function mapPNG(){
+ const W=dims.W,H=dims.H,R=2,pad=24,hd=86,ft=46,cs=getComputedStyle(document.body),bg=cs.backgroundColor,ink=cs.color,mut=getComputedStyle(document.querySelector('.hint')||document.body).color;
+ const cl=svg.cloneNode(true),src=svg.querySelectorAll('*'),dst=cl.querySelectorAll('*');
+ src.forEach((el,i)=>{const c=getComputedStyle(el),d=dst[i];d.setAttribute('style',STY.map(k=>`${k}:${c.getPropertyValue(k)}`).join(';'));d.removeAttribute('class');});
+ cl.querySelectorAll('[data-id],[data-arc]').forEach(x=>{if(x.getAttribute('style').includes('stroke: transparent')||x.getAttribute('style').includes('rgba(0, 0, 0, 0)'))x.remove();});
+ cl.setAttribute('xmlns','http://www.w3.org/2000/svg');cl.setAttribute('width',W);cl.setAttribute('height',H);cl.removeAttribute('class');cl.setAttribute('style',`background:${bg}`);
+ const img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(cl));await img.decode();
+ const cv2=document.createElement('canvas');cv2.width=W*R;cv2.height=(H+hd+ft)*R;const x=cv2.getContext('2d');x.scale(R,R);
+ x.fillStyle=bg;x.fillRect(0,0,W,H+hd+ft);x.drawImage(img,0,hd,W,H);
+ try{await document.fonts.ready}catch(e){}const fam='"Hanken Grotesk",system-ui,sans-serif';
+ const fit=(t,w)=>{if(x.measureText(t).width<=w)return t;while(t.length>1&&x.measureText(t+'…').width>w)t=t.slice(0,-1);return t+'…';};
+ x.fillStyle=ink;x.textBaseline='alphabetic';x.font=`700 30px ${fam}`;x.fillText('PhysFlow',pad,44);const bw=x.measureText('PhysFlow ').width;
+ x.font=`400 22px ${fam}`;x.fillStyle=mut;x.fillText('· Physical Flows',pad+bw,44);
+ x.fillStyle=ink;x.font=`600 19px ${fam}`;x.fillText(fit(shareTitle(),W-2*pad),pad,74);
+ x.strokeStyle=mut;x.globalAlpha=.3;x.beginPath();x.moveTo(0,hd-.5);x.lineTo(W,hd-.5);x.moveTo(0,hd+H+.5);x.lineTo(W,hd+H+.5);x.stroke();x.globalAlpha=1;
+ x.fillStyle=mut;x.font=`400 14px ${fam}`;const url=location.host+location.pathname.replace(/\/$/,'');
+ x.fillText(fit(LG('Sources et détails : ','Sources and details: ')+url,W*.62),pad,hd+H+29);
+ x.textAlign='right';x.fillText(fit(LG('Fond de carte : Natural Earth','Base map: Natural Earth'),W*.34),W-pad,hd+H+29);
+ return new Promise((ok,ko)=>cv2.toBlob(b=>b?ok(b):ko(new Error('toBlob')),'image/png'));}
+const slug=()=>('physflow-'+(sel?.f?sel.f.id:[pays,pbien,filt!=='tous'&&filt.replace('cat:',''),tfilt!=='tous'&&tfilt].filter(Boolean).join('-')||'carte')).toLowerCase();
+async function saveImage(){const b=await mapPNG(),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=slug()+'.png';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);}
+
+/* bouton « Partager » et son menu */
+const shb=$('shareBtn'),shm=$('shareMenu'),toast=$('toast');let toastT;
+const say=t=>{toast.textContent=t;toast.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>toast.hidden=true,2600);};
+const enc=encodeURIComponent,canNative=!!navigator.share;
+function openShare(){const u=shareURL(),t=`PhysFlow · ${shareTitle()}`;
+ const net=[['WhatsApp',`https://wa.me/?text=${enc(t+' '+u)}`],['LinkedIn',`https://www.linkedin.com/sharing/share-offsite/?url=${enc(u)}`],['Facebook',`https://www.facebook.com/sharer/sharer.php?u=${enc(u)}`],['Bluesky',`https://bsky.app/intent/compose?text=${enc(t+' '+u)}`],['X',`https://x.com/intent/post?text=${enc(t)}&url=${enc(u)}`],[LG('E-mail','Email'),`mailto:?subject=${enc(t)}&body=${enc(u)}`]];
+ shm.innerHTML=`<p class="sm-t">${esc(shareTitle())}</p><div class="sm-u"><input id="shareUrl" readonly value="${esc(u)}" aria-label="${LG('Lien direct','Direct link')}"><button class="chip" data-sh="copy">${LG('Copier','Copy')}</button></div>`+
+  `<div class="sm-r">${canNative?`<button class="chip" data-sh="native">${LG('Partager…','Share…')}</button>`:''}${net.map(([n,h])=>`<a class="chip" href="${esc(h)}" target="_blank" rel="noopener">${esc(n)}</a>`).join('')}</div>`+
+  `<div class="sm-r"><button class="chip" data-sh="img">${LG('⤓ Télécharger l’image de la carte','⤓ Download the map as an image')}</button></div><p class="sub">${LG('Le lien ouvre la carte telle que vous la voyez : pays, produit, mode de transport ou flux choisi.','The link opens the map just as you see it: chosen country, product, mode of transport or flow.')}</p>`;
+ shm.hidden=false;shb.setAttribute('aria-expanded','true');$('shareUrl').select();}
+const closeShare=()=>{shm.hidden=true;shb.setAttribute('aria-expanded','false');};
+shb.addEventListener('click',()=>shm.hidden?openShare():closeShare());
+shm.addEventListener('click',async e=>{const b=e.target.closest('[data-sh]');if(!b)return;const k=b.dataset.sh;
+ if(k==='copy'){const u=$('shareUrl').value;try{await navigator.clipboard.writeText(u)}catch(er){$('shareUrl').select();document.execCommand('copy');}say(LG('Lien copié','Link copied'));closeShare();}
+ else if(k==='native'){try{await navigator.share({title:'PhysFlow',text:shareTitle(),url:shareURL()});closeShare();}catch(er){}}
+ else if(k==='img'){b.disabled=true;try{await saveImage();say(LG('Image enregistrée','Image saved'));closeShare();}catch(er){console.error(er);say(LG('L’image n’a pas pu être créée','The image could not be created'));}b.disabled=false;}});
+addEventListener('click',e=>{if(!shm.hidden&&!e.target.closest('#shareMenu,#shareBtn'))closeShare();});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!shm.hidden){closeShare();shb.focus();e.stopImmediatePropagation();}},true);
+
 let lastW=0;const ro=new ResizeObserver(()=>{if(fig.clientWidth===lastW)return;lastW=fig.clientWidth;draw();});
-$('loading').remove();ro.observe(fig);draw();{const h=location.hash.slice(1);if(h.startsWith('pays=')&&PAYS[h.slice(5)])setPays(h.slice(5),false);else if(h&&F.some(f=>f.id===h))pick(h);}
+$('loading').remove();ro.observe(fig);draw();await applyHash();hashReady=true;syncHash();addEventListener('hashchange',()=>{if(location.hash!==lastHash)applyHash();});
 renderPanel(F.filter(f=>vis(f)&&(!pays||touch(f))).sort((a,b)=>width(b)-width(a)));
 })().catch(e=>{console.error(e);const l=document.getElementById('loading');if(l)l.textContent=document.documentElement.lang==='en'?'The data could not be loaded.':'Les données n’ont pas pu être chargées.';});

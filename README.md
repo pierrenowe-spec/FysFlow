@@ -47,6 +47,12 @@ Le sélecteur « Mon pays » (ou un clic sur un pays de la carte) affiche les é
 
 Pour mettre à jour (nouvelle année, nouveau produit dans `biens.csv`) : onglet **Actions** du dépôt, workflow « Mettre à jour les données par pays », **Run workflow**. Le workflow enregistre lui-même les nouveaux fichiers dans `data/pays/`.
 
+## Partager
+
+Le bouton « Partager », en haut à gauche de la carte, donne un lien direct vers ce qu'on regarde, des boutons pour les réseaux et l'image de la carte en PNG. L'adresse suit la carte : `#pays=BEL` (un pays), `&produit=petrole` ou `&produit=cat:energie` (un produit ou une famille), `&transport=camion`, `&bien=0901` (un produit de « Mon pays », code SH), `&sens=export` ou `tous`, `&flux=sa-cn-petrole` (un flux), `&passage=ORM` (un détroit). Par exemple : https://pierrenowe-spec.github.io/FysFlow/#pays=BEL&produit=cat:energie
+
+L'aperçu affiché sur les réseaux et messageries vient des balises Open Graph d'`index.html` et de l'image `apercu.png` (1200 × 630). Pour la refaire, ouvrir le site, cliquer sur Partager puis « Télécharger l'image de la carte », et recadrer en 1200 × 630.
+
 ## Principes
 
 - **Chaque chiffre a une source** publique, citée avec son lien.
