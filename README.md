@@ -33,6 +33,8 @@ python3 -m http.server 8000
 | `data/centres_routiers.csv` | Pour chaque pays du réseau routier, le carrefour d'où partent ses lignes sur la carte |
 | `data/monde.json` | Fond de carte Natural Earth 1:110m (domaine public), sans l'Antarctique |
 | `scripts/maj_pays.py` | Télécharge les données par pays depuis l'API d'Eurostat ; lancé par le workflow GitHub Actions « Mettre à jour les données par pays » (onglet Actions, « Run workflow ») |
+| `scripts/maj_monde.py` | Télécharge depuis UN Comtrade les échanges des pays hors UE qui déclarent à l'ONU ; workflow « Mettre à jour les données mondiales » (secret `COMTRADE_KEY`) |
+| `scripts/maj_miroir.py` | Estime les pays qui ne déclarent pas à partir des déclarations de leurs partenaires (données miroir) ; workflow « Estimer les pays qui ne déclarent pas » (secret `COMTRADE_KEY`) |
 | `scripts/maj_routes.py` | Télécharge le fret routier international depuis Eurostat (`road_go_ia_rc`) ; lancé par le workflow « Mettre à jour le réseau routier » |
 | `scripts/valider.py` | Vérifie la cohérence des données ; lancé automatiquement par GitHub Actions |
 
@@ -43,7 +45,8 @@ Ajouter un flux se fait sans toucher au code : voir [CONTRIBUER.md](CONTRIBUER.m
 Le sélecteur « Mon pays » (ou un clic sur un pays de la carte) affiche les échanges du pays pour 29 produits essentiels, en euros, avec leurs principaux fournisseurs et clients. Source : Eurostat Comext (commerce extérieur de l'UE), année 2024. Deux précautions :
 
 - **Le commerce entre pays de l'UE est attribué au pays d'expédition**, pas au pays de production : du café brésilien débarqué à Rotterdam puis livré en Belgique compte comme venant des Pays-Bas. Ces partenaires sont marqués d'un astérisque. Pour le pétrole brut, le gaz et le charbon, PhysFlow utilise donc les statistiques de l'énergie d'Eurostat, qui donnent le **pays d'origine**.
-- Les autres pays du monde n'ont pas encore de données détaillées : le sélecteur montre seulement les grands flux de la carte qui les concernent.
+- Les pays hors UE viennent de **UN Comtrade** (ONU), tels que chaque pays les déclare (`scripts/maj_monde.py`, workflow « Mettre à jour les données mondiales »).
+- **Pays qui ne déclarent pas** (Russie, Venezuela, Syrie, Cuba, Corée du Nord…) : leur commerce est **estimé par données miroir**, c'est-à-dire à partir de ce que leurs partenaires déclarent leur acheter et leur vendre (`scripts/maj_miroir.py`, workflow « Estimer les pays qui ne déclarent pas »). Le site les signale par un encadré « Estimation ». Ces chiffres sont incomplets : le commerce entre deux pays qui ne déclarent ni l'un ni l'autre (Russie-Bélarus, Russie-Iran…) est invisible. Taïwan, que l'ONU compte comme « Autres pays d'Asie », est traité de la même façon.
 
 Pour mettre à jour (nouvelle année, nouveau produit dans `biens.csv`) : onglet **Actions** du dépôt, workflow « Mettre à jour les données par pays », **Run workflow**. Le workflow enregistre lui-même les nouveaux fichiers dans `data/pays/`.
 
