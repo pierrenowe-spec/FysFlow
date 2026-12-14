@@ -209,3 +209,6 @@ html[lang=en] [data-lang=fr],html:not([lang=en]) [data-lang=en]{display:none!imp
 [hidden]{display:none!important}
 /* v0.7 : Mon pays, un trait par produit, de la couleur du produit */
 .prow .sw{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:7px;vertical-align:baseline}
+/* pays estimés par données miroir (déclarations des partenaires) */
+.warn{margin:10px 0 14px;padding:10px 12px;border-left:4px solid light-dark(#b7791f,#f0b54a);background:light-dark(#fdf6e7,#2a2416);border-radius:4px;font-size:14px;line-height:1.45}
+.warn b{color:light-dark(#8a5a12,#f0b54a)}

@@ -18,7 +18,7 @@ on:
       - scripts/maj_miroir.py
 permissions:
   contents: write
-concurrency:
+concurrency:  # une seule mise à jour de data/pays à la fois
   group: donnees-pays
 jobs:
   maj:
