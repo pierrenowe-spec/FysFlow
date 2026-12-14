@@ -47,6 +47,8 @@ Le sélecteur « Mon pays » (ou un clic sur un pays de la carte) affiche les é
 
 Pour mettre à jour (nouvelle année, nouveau produit dans `biens.csv`) : onglet **Actions** du dépôt, workflow « Mettre à jour les données par pays », **Run workflow**. Le workflow enregistre lui-même les nouveaux fichiers dans `data/pays/`.
 
+**Mise à jour automatique** : le 2 de chaque mois, GitHub relance tout seul les trois chargements (réseau routier à 3 h, pays de l'UE à 4 h, reste du monde à 5 h, heure UTC). Chaque lancement vérifie les données avec `scripts/valider.py` avant d'enregistrer quoi que ce soit : si la vérification échoue, rien n'est modifié et GitHub envoie un e-mail. S'il n'y a rien de nouveau, rien n'est enregistré.
+
 ## Principes
 
 - **Chaque chiffre a une source** publique, citée avec son lien.

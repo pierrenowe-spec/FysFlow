@@ -2,8 +2,11 @@ name: Mettre à jour les données mondiales
 # Télécharge les échanges des pays hors UE depuis l'ONU (UN Comtrade, scripts/maj_monde.py) et enregistre data/pays/.
 # Nécessite le secret de dépôt COMTRADE_KEY (Settings > Secrets and variables > Actions).
 # Après chaque changement du script sur main : essai automatique sur 3 pays (USA, Chine, Brésil).
-# À lancer à la main depuis l'onglet Actions (« Run workflow ») : environ 200 appels, sous la limite gratuite de 500 par jour.
+# Tourne tout seul le 2 de chaque mois (tous les pays hors UE) ; on peut aussi le lancer à la main depuis l'onglet Actions (« Run workflow »).
+# Environ 200 appels par lancement, sous la limite gratuite de 500 par jour.
 on:
+  schedule:
+    - cron: "0 5 2 * *"  # chaque mois, automatiquement (heure UTC)
   workflow_dispatch:
     inputs:
       annee:
