@@ -152,10 +152,14 @@ def main():
             w.writerows(lignes)
         index_rows.append([iso, a.annee, round(totaux.get("import", 0)), round(totaux.get("export", 0)), dep, a.annee_energie])
         time.sleep(0.5)
-    with open(D / "pays" / "index.csv", "w", newline="", encoding="utf-8") as fh:
+    # garde les pays écrits par scripts/maj_monde.py (Comtrade, hors UE)
+    f = D / "pays" / "index.csv"
+    faits = {r[0] for r in index_rows}
+    autres = [list(r.values()) for r in csv.DictReader(open(f, encoding="utf-8")) if r["pays"] not in faits] if f.exists() else []
+    with open(f, "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh, lineterminator="\r\n")
         w.writerow(["pays", "annee", "import_total_meur", "export_total_meur", "dependance_energetique", "annee_energie"])
-        w.writerows(sorted(index_rows))
+        w.writerows(sorted(index_rows + autres, key=lambda r: r[0]))
     print(f"{len(index_rows)} pays écrits dans data/pays/", file=sys.stderr)
 
 
