@@ -209,3 +209,17 @@ html[lang=en] [data-lang=fr],html:not([lang=en]) [data-lang=en]{display:none!imp
 [hidden]{display:none!important}
 /* v0.7 : Mon pays, un trait par produit, de la couleur du produit */
 .prow .sw{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:7px;vertical-align:baseline}
+/* curseur d'années et évolution (Mon pays) */
+.yrs .opts{align-items:center}
+.yrs input[type=range]{width:min(320px,60vw);accent-color:var(--imp)}
+.yrs output{font-weight:600;font-variant-numeric:tabular-nums;min-width:3.2em}
+#yplay{min-width:40px;justify-content:center}
+.evo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr) max-content;gap:4px 8px;align-items:end;margin-top:8px;font-size:13px}
+.evo .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;align-self:center}
+.evo .v{align-self:center;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
+.evo .bs{display:flex;gap:2px;height:30px;align-items:stretch}
+.yb{flex:1;display:flex;align-items:flex-end;padding:0;border:0;background:color-mix(in srgb,var(--ink) 6%,transparent);cursor:pointer;border-radius:2px 2px 0 0;min-width:0}
+.yb span{display:block;width:100%;background:var(--c);border-radius:2px 2px 0 0}
+.yb:hover{background:color-mix(in srgb,var(--ink) 14%,transparent)}
+.yb.on{outline:2px solid var(--ink);outline-offset:1px}
+.evo .ax{display:flex;justify-content:space-between;color:var(--mut);font-size:11px}
