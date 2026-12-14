@@ -136,6 +136,9 @@ def main():
             rep = lire_json(f"{API}?{q}", cle)
         except Exception as e:
             print(f"{iso} : échec ({e})", file=sys.stderr)
+            if "429" in str(e):
+                print("Comtrade refuse de nouveaux appels (limite du jour atteinte ?) : relancer demain.", file=sys.stderr)
+                break
             continue
         finally:
             time.sleep(PAUSE)
