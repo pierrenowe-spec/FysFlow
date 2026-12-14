@@ -202,10 +202,12 @@ function buildPD(rows){const d={};
   if(r.partenaire==='MONDE'||r.partenaire==='HORS_UE')x[r.partenaire]={v:+r.valeur,u:r.unite,t:+r.tonnes,y:r.annee,s:r.source};
   else(x.p??=[]).push({i:r.partenaire,v:+r.valeur,u:r.unite,t:+r.tonnes});}
  return d;}
-async function loadPays(iso){if(!IDX[iso])return null;if(!PD[iso])PD[iso]=buildPD(CSV(await get(`data/pays/${iso}.csv`)));return PD[iso];}
+async function loadPays(iso){if(!IDX[iso])return null;if(!PD[iso])PD[iso]=IDX[iso].old?(await loadHist(iso))?.[IDX[iso].an]||{}:buildPD(CSV(await get(`data/pays/${iso}.csv`)));return PD[iso];}
 /* ---- années passées (data/historique/, scripts/maj_historique.py) : curseur d'années et évolution ----
    pan = année choisie (null = la plus récente, celle de data/pays/) ; PDY[iso][année] = mêmes données que PD[iso] */
 const HIX={};for(const r of CSV(tHix))if(r.pays&&r.annee)(HIX[r.pays]??={})[r.annee]={an:r.annee,imp:+r.import_total_meur,exp:+r.export_total_meur,dep:r.dependance_energetique===''?null:+r.dependance_energetique,ane:r.annee};
+/* pays sans année récente (pas de déclaration en 2023-2024) mais avec des années passées : on montre la dernière connue */
+for(const iso in HIX)if(!IDX[iso]){const y=Object.keys(HIX[iso]).sort().at(-1);IDX[iso]={...HIX[iso][y],old:1};}
 let pan=null,play=null;const PDY={};
 const yrs=iso=>[...new Set([...Object.keys(HIX[iso]||{}),...(IDX[iso]?[IDX[iso].an]:[])])].sort();
 const curY=()=>pan&&yrs(pays).includes(pan)?pan:IDX[pays]?.an;
