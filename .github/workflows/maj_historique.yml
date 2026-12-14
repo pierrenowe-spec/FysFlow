@@ -1,0 +1,57 @@
+name: Charger les années passées
+# Télécharge 2015 à 2023 pour le curseur d'années de « Mon pays » (scripts/maj_historique.py) et enregistre data/historique/.
+# Eurostat pour les 27 pays de l'UE, puis UN Comtrade (secret COMTRADE_KEY) pour les autres pays.
+# Se lance tout seul quand le script change ; sinon à la main depuis l'onglet Actions (« Run workflow »).
+# Les pays déjà complets sont sautés : relancer le lendemain si la limite d'appels Comtrade a été atteinte.
+on:
+  workflow_dispatch:
+    inputs:
+      de:
+        description: "Première année"
+        default: "2015"
+      a:
+        description: "Dernière année"
+        default: "2023"
+      forcer:
+        description: "Retélécharger même les années déjà présentes (oui/non)"
+        default: "non"
+  push:
+    paths:
+      - .github/workflows/maj_historique.yml
+      - scripts/maj_historique.py
+permissions:
+  contents: write
+concurrency:
+  group: donnees-pays
+jobs:
+  maj:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      DE: ${{ inputs.de || '2015' }}
+      A: ${{ inputs.a || '2023' }}
+      FORCER: ${{ inputs.forcer == 'oui' && '--forcer' || '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: git config user.name "github-actions[bot]" && git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+      - name: Union européenne (Eurostat)
+        run: |
+          python3 scripts/maj_historique.py --source eurostat --de "$DE" --a "$A" $FORCER
+          python3 scripts/valider.py
+          git add data/historique
+          if git diff --cached --quiet; then echo "Rien de nouveau"; exit 0; fi
+          git commit -m "Années passées : pays de l'UE depuis Eurostat"
+          git pull --rebase && git push
+      - name: Reste du monde (UN Comtrade)
+        env:
+          COMTRADE_KEY: ${{ secrets.COMTRADE_KEY }}
+        run: |
+          python3 scripts/maj_historique.py --source comtrade --de "$DE" --a "$A" $FORCER
+          python3 scripts/valider.py
+          git add data/historique
+          if git diff --cached --quiet; then echo "Rien de nouveau"; exit 0; fi
+          git commit -m "Années passées : reste du monde depuis UN Comtrade"
+          git pull --rebase && git push
