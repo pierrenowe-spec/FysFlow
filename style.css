@@ -223,3 +223,14 @@ html[lang=en] [data-lang=fr],html:not([lang=en]) [data-lang=en]{display:none!imp
 .sharemenu .sub{margin:0}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:15px;z-index:20;box-shadow:0 6px 18px rgb(0 0 0/.2)}
 @media(max-width:600px){.sharemenu{position:fixed;left:12px;right:12px;bottom:12px;top:auto;width:auto;max-height:80svh;overflow:auto;z-index:15}}
+/* vulnérabilité des approvisionnements (Mon pays) */
+:root{--vc0:light-dark(#3a8a4a,#7fd08e);--vc1:light-dark(#b07800,#f2c14e);--vc2:light-dark(#c0362c,#ff7a6e)}
+.vb{display:inline-block;min-width:2.2em;padding:1px 7px;border-radius:999px;font-weight:600;font-size:13px;text-align:center;color:#fff;font-variant-numeric:tabular-nums;vertical-align:middle}
+.vb.v0{background:var(--vc0)}.vb.v1{background:var(--vc1)}.vb.v2{background:var(--vc2)}
+.big .vb{font-size:22px;padding:2px 12px}
+.vt0{color:var(--vc0)}.vt1{color:var(--vc1)}.vt2{color:var(--vc2)}
+.vrow .tr span{background:var(--vc2)}
+.vcard{margin:10px 0 14px;padding:10px 12px;border:1px solid var(--rule);border-radius:6px;background:var(--soft)}
+details.how{margin:8px 0 4px;font-size:14px}
+details.how summary{cursor:pointer;color:var(--imp);padding:6px 0}
+details.how p{margin:6px 0}
