@@ -67,7 +67,8 @@ def lire_index():
 
 
 def ecrire_index(rows):
-    cols = ["pays", "annee", "import_total_meur", "export_total_meur", "dependance_energetique", "annee_energie"]
+    cols = ["pays", "annee", "import_total_meur", "export_total_meur", "dependance_energetique", "annee_energie", "methode"]
+    # methode : vide = déclaré par le pays lui-même ; « miroir » = reconstitué par scripts/maj_miroir.py
     with open(D / "pays" / "index.csv", "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh, lineterminator="\r\n")
         w.writerow(cols)
@@ -89,6 +90,8 @@ def traiter(iso, donnees, biens, connus):
         if str(x.get("period")) != an or x.get("flowCode") not in ("M", "X") or not x.get("primaryValue"):
             continue
         p = "MONDE" if str(x.get("partnerCode")) == "0" else x.get("partnerISO")
+        if str(x.get("partnerCode")) == "490":
+            p = "TWN"  # l'ONU compte Taïwan comme « Other Asia, nes » (code 490)
         if p != "MONDE" and (p not in connus or p == iso):
             continue  # zones non attribuées (« Other Asia, nes »…), soutes, réimportations
         kg = x.get("netWgt") or 0
