@@ -31,7 +31,7 @@ if(l!=='fr'&&l!=='en')l=/^fr\b/i.test(navigator.language||'fr')?'fr':'en';docume
 if(l==='en')document.title='PhysFlow · Physical Flows, the world\u2019s physical flows';})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=0.9.1">
+<link rel="stylesheet" href="style.css?v=1.0">
 </head>
 <body>
 <header class="band top"><div class="wrap topbar">
@@ -111,6 +111,6 @@ if(l==='en')document.title='PhysFlow · Physical Flows, the world\u2019s physica
 
 <script>/* sélecteur de langue : mémorise le choix et recharge la page dans l'autre langue */
 (function(){var sl=document.getElementById('lang');sl.value=document.documentElement.lang;sl.addEventListener('change',function(){try{localStorage.setItem('lang',sl.value)}catch(e){}var u=new URL(location.href);u.searchParams.set('lang',sl.value);location.href=u.href;});})();</script>
-<script src="app.js?v=0.9.1"></script>
+<script src="app.js?v=1.0"></script>
 </body>
 </html>

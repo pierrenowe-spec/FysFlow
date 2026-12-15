@@ -120,3 +120,4 @@ bi24,"Brewbound, from the Beer Institute: beer imported into the United States i
 comtrade,"UN Comtrade: trade of non-EU countries by product and partner, as reported by each country (2024, or 2023 if not yet available)"
 hhiDoj,"US Department of Justice and FTC: Horizontal Merger Guidelines (2010), HHI thresholds"
 ceDep,"European Commission: EU strategic dependencies and capacities, second stage of in-depth reviews, SWD(2022) 41 (import concentration, import share, production capacity)"
+comtradeMiroir,"UN Comtrade, mirror data: trade of countries that no longer report to the UN (Russia, Venezuela, Syria…), rebuilt from what their partners report; an estimate (2024, or 2023 for partners that have not yet published)"

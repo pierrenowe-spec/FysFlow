@@ -248,3 +248,7 @@ html[lang=en] [data-lang=fr],html:not([lang=en]) [data-lang=en]{display:none!imp
 details.how{margin:8px 0 4px;font-size:14px}
 details.how summary{cursor:pointer;color:var(--imp);padding:6px 0}
 details.how p{margin:6px 0}
+
+/* pays estimés par données miroir (déclarations des partenaires) */
+.warn{margin:10px 0 14px;padding:10px 12px;border-left:4px solid light-dark(#b7791f,#f0b54a);background:light-dark(#fdf6e7,#2a2416);border-radius:4px;font-size:14px;line-height:1.45}
+.warn b{color:light-dark(#8a5a12,#f0b54a)}
