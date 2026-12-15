@@ -30,6 +30,9 @@ from maj_monde import API, D, NB_PARTENAIRES, PAUSE, UE, USD_PAR_EUR, ecrire_ind
 PARTENAIRES = "https://comtradeapi.un.org/files/v1/app/reference/partnerAreas.json"
 # Taïwan n'apparaît pas sous son nom dans Comtrade : l'ONU le compte comme « Autres pays d'Asie, n.d.a. » (code 490)
 SPECIAUX = {"TWN": 490}
+# déclarants dont « Other Asia, nes » n'est manifestement pas Taïwan : l'Iran y range ses ventes de pétrole
+# à des acheteurs qu'il ne nomme pas (Taïwan n'achète pas de brut iranien)
+EXCLUS = {"TWN": {"IRN"}}
 SEUIL_MEUR = 20  # en dessous de 20 M€ d'échanges en tout, on n'écrit rien (îles inhabitées, bases…)
 
 
@@ -57,7 +60,7 @@ def traiter(iso, donnees, biens, connus, annee):
     annee_de = {}
     for x in donnees:
         r, an = x.get("reporterISO"), str(x.get("period"))
-        if x.get("primaryValue") and r in connus and r != iso:
+        if x.get("primaryValue") and r in connus and r != iso and r not in EXCLUS.get(iso, ()):
             annee_de[r] = max(annee_de.get(r, an), an)
     t = {}  # (produit, sens vu depuis iso) -> {déclarant: [M€, kg]}
     for x in donnees:
