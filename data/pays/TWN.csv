@@ -1,6 +1,5 @@
 produit,sens,partenaire,valeur,unite,tonnes,annee,source
-2709,import,MONDE,31851.35,M€,59941326,2024,comtradeMiroir
-2709,import,IRN,20889.4,M€,37303056,2023,comtradeMiroir
+2709,import,MONDE,10961.95,M€,22638270,2024,comtradeMiroir
 2709,import,USA,5927.81,M€,12736320,2024,comtradeMiroir
 2709,import,MEX,3994.84,M€,7944796,2024,comtradeMiroir
 2709,import,QAT,1039.3,M€,1957154,2024,comtradeMiroir
@@ -60,8 +59,7 @@ produit,sens,partenaire,valeur,unite,tonnes,annee,source
 1005,import,THA,0.98,M€,247,2024,comtradeMiroir
 1005,import,CHN,0.79,M€,90,2024,comtradeMiroir
 1005,import,AUS,0.73,M€,1417,2024,comtradeMiroir
-1005,export,MONDE,5.82,M€,19223,2024,comtradeMiroir
-1005,export,IRN,5.6,M€,19099,2023,comtradeMiroir
+1005,export,MONDE,0.22,M€,125,2024,comtradeMiroir
 1005,export,USA,0.1,M€,10,2024,comtradeMiroir
 1005,export,IRQ,0.08,M€,33,2024,comtradeMiroir
 1005,export,MYS,0.02,M€,67,2024,comtradeMiroir
@@ -73,7 +71,7 @@ produit,sens,partenaire,valeur,unite,tonnes,annee,source
 1006,import,JPN,6.2,M€,3607,2024,comtradeMiroir
 1006,import,MMR,0.73,M€,1500,2024,comtradeMiroir
 1006,import,ITA,0.41,M€,202,2024,comtradeMiroir
-1006,export,MONDE,68.55,M€,87733,2024,comtradeMiroir
+1006,export,MONDE,67.66,M€,86749,2024,comtradeMiroir
 1006,export,PNG,23.39,M€,37115,2024,comtradeMiroir
 1006,export,AUS,9.89,M€,10295,2024,comtradeMiroir
 1006,export,USA,4.76,M€,4722,2024,comtradeMiroir
@@ -218,7 +216,7 @@ produit,sens,partenaire,valeur,unite,tonnes,annee,source
 8517,import,VNM,409.14,M€,,2023,comtradeMiroir
 8517,import,SGP,338.05,M€,1658,2024,comtradeMiroir
 8517,import,JPN,199.42,M€,82,2024,comtradeMiroir
-8517,export,MONDE,19798.74,M€,67137,2024,comtradeMiroir
+8517,export,MONDE,19798.36,M€,67135,2024,comtradeMiroir
 8517,export,USA,6729.6,M€,27549,2024,comtradeMiroir
 8517,export,CHN,1564.09,M€,6159,2024,comtradeMiroir
 8517,export,HKG,1227.23,M€,3724,2024,comtradeMiroir
@@ -232,7 +230,7 @@ produit,sens,partenaire,valeur,unite,tonnes,annee,source
 8471,import,HKG,662.78,M€,2399,2024,comtradeMiroir
 8471,import,MYS,316.46,M€,1244,2024,comtradeMiroir
 8471,import,THA,278.58,M€,1709,2024,comtradeMiroir
-8471,export,MONDE,80605.04,M€,186376,2024,comtradeMiroir
+8471,export,MONDE,80602.86,M€,186331,2024,comtradeMiroir
 8471,export,USA,24222.55,M€,86860,2024,comtradeMiroir
 8471,export,CHN,23256.22,M€,9095,2024,comtradeMiroir
 8471,export,HKG,9514.11,M€,31782,2024,comtradeMiroir
@@ -246,7 +244,7 @@ produit,sens,partenaire,valeur,unite,tonnes,annee,source
 8542,import,MYS,7769.33,M€,9532,2024,comtradeMiroir
 8542,import,JPN,7415.17,M€,5556,2024,comtradeMiroir
 8542,import,HKG,6696.67,M€,4876,2024,comtradeMiroir
-8542,export,MONDE,315406.32,M€,139333,2024,comtradeMiroir
+8542,export,MONDE,315406.27,M€,139333,2024,comtradeMiroir
 8542,export,CHN,129114.2,M€,18044,2024,comtradeMiroir
 8542,export,HKG,44628.41,M€,29624,2024,comtradeMiroir
 8542,export,SGP,43658.74,M€,27911,2024,comtradeMiroir
@@ -260,7 +258,7 @@ produit,sens,partenaire,valeur,unite,tonnes,annee,source
 8507,import,JPN,112.95,M€,6850,2024,comtradeMiroir
 8507,import,VNM,98.36,M€,5372,2023,comtradeMiroir
 8507,import,HKG,63.41,M€,1382,2024,comtradeMiroir
-8507,export,MONDE,945.86,M€,64696,2024,comtradeMiroir
+8507,export,MONDE,945.86,M€,64695,2024,comtradeMiroir
 8507,export,USA,321.94,M€,24327,2024,comtradeMiroir
 8507,export,CHN,55.69,M€,1856,2024,comtradeMiroir
 8507,export,JPN,54.06,M€,2839,2024,comtradeMiroir
@@ -309,7 +307,7 @@ produit,sens,partenaire,valeur,unite,tonnes,annee,source
 64,export,DEU,22.79,M€,,2024,comtradeMiroir
 64,export,HKG,19.78,M€,,2024,comtradeMiroir
 64,export,ISR,13.85,M€,,2024,comtradeMiroir
-8703,import,MONDE,6772.6,M€,365484,2024,comtradeMiroir
+8703,import,MONDE,6772.6,M€,365483,2024,comtradeMiroir
 8703,import,DEU,2297.81,M€,98033,2024,comtradeMiroir
 8703,import,JPN,1968.03,M€,121792,2024,comtradeMiroir
 8703,import,USA,747.71,M€,43086,2024,comtradeMiroir
