@@ -121,6 +121,19 @@ if (D / "pays" / "index.csv").exists():
             if x["sens"] not in ("import", "export", "origine"): erreurs.append(f"pays/{iso}.csv ligne {n}: sens inconnu {x['sens']}")
             if x["partenaire"] not in pays and x["partenaire"] not in ("MONDE", "HORS_UE"): erreurs.append(f"pays/{iso}.csv ligne {n}: partenaire inconnu {x['partenaire']}")
             if x["source"] not in sources: erreurs.append(f"pays/{iso}.csv ligne {n}: source inconnue {x['source']}")
+# années passées (data/historique/, écrit par scripts/maj_historique.py) : même format, une ligne d'index par pays et par année
+nb_hist = 0
+if (D / "historique" / "index.csv").exists():
+    for iso in sorted({r["pays"] for r in lire("historique/index.csv")}):
+        if iso not in pays: erreurs.append(f"historique/index.csv: pays inconnu {iso}"); continue
+        if not (D / "historique" / f"{iso}.csv").exists(): erreurs.append(f"historique/{iso}.csv manquant"); continue
+        nb_hist += 1
+        for n, x in enumerate(lire(f"historique/{iso}.csv"), 2):
+            if x["produit"] not in biens: erreurs.append(f"historique/{iso}.csv ligne {n}: produit inconnu {x['produit']}")
+            if x["sens"] not in ("import", "export", "origine"): erreurs.append(f"historique/{iso}.csv ligne {n}: sens inconnu {x['sens']}")
+            if x["partenaire"] not in pays and x["partenaire"] not in ("MONDE", "HORS_UE"): erreurs.append(f"historique/{iso}.csv ligne {n}: partenaire inconnu {x['partenaire']}")
+            if x["source"] not in sources: erreurs.append(f"historique/{iso}.csv ligne {n}: source inconnue {x['source']}")
+            if not re.fullmatch(r"(19|20)\d\d", x["annee"]): erreurs.append(f"historique/{iso}.csv ligne {n}: année invalide {x['annee']}")
 
 # réseau routier (data/routes.csv, écrit par scripts/maj_routes.py) et ses centres routiers
 centres = {c["iso3"]: c for c in lire("centres_routiers.csv")}
@@ -160,4 +173,4 @@ if manque_en:
 
 if erreurs:
     print("\n".join(erreurs)); print(f"\n{len(erreurs)} erreur(s)."); sys.exit(1)
-print(f"OK : {len(vus)} flux, {nb_inf} infrastructures, {len(points)} points, {len(sources)} sources, {nb_pays} pays détaillés, {nb_routes} liaisons routières.")
+print(f"OK : {len(vus)} flux, {nb_inf} infrastructures, {len(points)} points, {len(sources)} sources, {nb_pays} pays détaillés ({nb_hist} avec les années passées), {nb_routes} liaisons routières.")

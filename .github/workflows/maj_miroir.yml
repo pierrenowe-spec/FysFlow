@@ -1,9 +1,12 @@
 name: Estimer les pays qui ne déclarent pas (données miroir)
 # Reconstitue le commerce des pays absents de UN Comtrade (Russie, Venezuela, Syrie…) à partir des déclarations
 # de leurs partenaires (scripts/maj_miroir.py) et enregistre data/pays/. Nécessite le secret COMTRADE_KEY.
-# Se lance tout seul quand le script change (environ 80 appels), ou à la main depuis l'onglet Actions (« Run workflow »).
+# Se lance tout seul le 3 de chaque mois (lendemain des données mondiales) et quand le script change (environ 80 appels),
+# ou à la main depuis l'onglet Actions (« Run workflow »).
 # À lancer APRÈS « Mettre à jour les données mondiales », un autre jour si possible (limite gratuite : 500 appels par jour).
 on:
+  schedule:
+    - cron: "0 5 3 * *"  # le 3 de chaque mois (heure UTC)
   workflow_dispatch:
     inputs:
       annee:
