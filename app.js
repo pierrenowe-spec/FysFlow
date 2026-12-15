@@ -115,36 +115,66 @@ function draw(){
  for(const f of F)f.d=dPath(routeParts(f.r.map(k=>W[k])));for(const x of INF)if(x.ty==='cable')x.d=dPath(routeParts(x.tr));
  view={k:1,x:cover?Wd/2-(ox+P(62,0)[0]):0,y:0};clamp();
  svg.setAttribute('viewBox',`0 0 ${Wd} ${Hd}`);
+ org={x:ox,y:oy};sizeDots(Wd,Hd);
  svg.innerHTML=`<g id="vp"><g transform="translate(${ox},${oy})"><path class="grat" vector-effect="non-scaling-stroke" d="${grat}"/><g id="land">${land}</g><g id="cables"></g><g id="flows"></g><g id="arcs"></g><g id="infpts"></g><g id="cps"></g></g></g>`;
  render();}
 
+/* les petits points qui défilent le long des flux, dessinés sur un canvas posé sur la carte.
+   En SVG, chaque déplacement des points obligeait le navigateur à redessiner toute la carte (pays, centaines de lignes) :
+   c'était la principale cause de lenteur. Ici seuls les points sont redessinés, environ 12 fois par seconde,
+   et rien du tout quand la carte n'est pas à l'écran, que l'onglet est caché ou que l'utilisateur préfère moins d'animations. */
+let org={x:0,y:0},DOTS=[],dotOff=0,dotT=0,dotRaf=0;
+const dcv=document.createElement('canvas');dcv.className='dots';dcv.setAttribute('aria-hidden','true');fig.append(dcv);
+const dcx=dcv.getContext('2d'),RM=matchMedia('(prefers-reduced-motion: reduce)');
+const PC=new Map(),p2d=d=>{let p=PC.get(d);if(!p){p=new Path2D(d);PC.set(d,p);}return p;};
+const probe=document.createElement('i');probe.hidden=true;document.body.append(probe);let CC={};
+const rgb=c=>CC[c]??=(probe.style.color=c,getComputedStyle(probe).color);
+for(const q of['(prefers-color-scheme: dark)','(prefers-reduced-motion: reduce)'])matchMedia(q).addEventListener?.('change',()=>{CC={};setDots(DOTS.src||[]);});
+new MutationObserver(()=>{CC={};setDots(DOTS.src||[]);}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+function sizeDots(Wd,Hd){PC.clear();const r=devicePixelRatio||1;dcv.width=Math.round(Wd*r);dcv.height=Math.round(Hd*r);}
+function setDots(list){DOTS=RM.matches?[]:list.map(o=>({p:p2d(o.d),c:rgb(o.c),w:o.w}));DOTS.src=list;paintDots();loopDots();}
+/* pendant qu'on fait glisser la carte, le canvas est simplement décalé (sans redessin) ; pv = position au dernier dessin */
+let pv={x:0,y:0};
+function paintDots(){const r=devicePixelRatio||1,k=view.k;pv={x:view.x,y:view.y};dcv.style.transform='';dcx.setTransform(1,0,0,1,0,0);dcx.clearRect(0,0,dcv.width,dcv.height);if(!DOTS.length)return;
+ dcx.setTransform(r*k,0,0,r*k,r*(view.x+k*org.x),r*(view.y+k*org.y));dcx.lineCap='round';dcx.globalAlpha=.9;
+ dcx.setLineDash([1/k,9/k]);dcx.lineDashOffset=-dotOff/k;for(const o of DOTS){dcx.strokeStyle=o.c;dcx.lineWidth=o.w/k;dcx.stroke(o.p);}
+ /* le rond du pays choisi est redessiné par-dessus les points, comme dans le SVG */
+ if(pays&&PAYS[pays]?.ll&&!sel){const[x,y]=P(...PAYS[pays].ll);dcx.setLineDash([]);dcx.globalAlpha=1;dcx.beginPath();dcx.arc(x,y,7/k,0,2*Math.PI);dcx.fillStyle=rgb('var(--imp)');dcx.fill();dcx.lineWidth=2.5/k;dcx.strokeStyle=rgb('var(--bg)');dcx.stroke();}}
+function loopDots(){if(dotRaf||!DOTS.length)return;dotRaf=requestAnimationFrame(function tick(t){dotRaf=0;
+ if(!DOTS.length||fig.classList.contains('still')||document.hidden)return;
+ if(!fig.classList.contains('drag')&&t-dotT>=90){dotT=t;dotOff=(dotOff+20/12)%10;paintDots();}dotRaf=requestAnimationFrame(tick);});}
+document.addEventListener('visibilitychange',loopDots);
+
+/* ne remplace le contenu d'un calque que s'il a changé : le navigateur n'a alors rien à reconstruire (curseur d'années, panneau, partage…) */
+function setHTML(el,h){if(el._h!==h){el._h=h;el.innerHTML=h;}}
 function render(){
  if(!world)return;const g=$('flows');if(!g)return;const k=view.k;
  const list=F.filter(f=>vis(f)&&(!pays||touch(f))).sort((a,b)=>width(b)-width(a));
  const on=f=>sel&&((sel.f&&sel.f===f)||(sel.cp&&f.r.includes(sel.cp)));
- g.innerHTML=list.map(f=>{const w=width(f),end=P(...W[f.r[f.r.length-1]]),o=on(f)?' on':'',c=col(f),val=f.ms==='valeur';
+ const dots=[];
+ setHTML(g,list.map(f=>{const w=width(f),end=P(...W[f.r[f.r.length-1]]),o=on(f)?' on':'',c=col(f),val=f.ms==='valeur';
   return `<path class="fl ${f.ms}${f.rt?' rt':''}${o}" d="${f.d}" stroke="${c}" stroke-width="${w}" vector-effect="non-scaling-stroke"/>`+
   (val?`<path class="fl hollow${o}" d="${f.d}" stroke="var(--bg)" stroke-width="${Math.max(1,w-4)}" vector-effect="non-scaling-stroke"/>`:'')+
-  (f.rt&&f.mt<2&&!o?'':`<path class="fl anim${o}" d="${f.d}" stroke="${val?c:'var(--bg)'}" stroke-width="${Math.max(1,w*.35)}" vector-effect="non-scaling-stroke"/>`)+
+  ((f.rt&&f.mt<2&&!o)||(sel?!o:pays)?'':(dots.push({d:f.d,c:val?c:'var(--bg)',w:Math.max(1,w*.35)}),''))+
   (f.rt?'':`<circle class="dest" cx="${end[0]}" cy="${end[1]}" r="${(w/2+1.5)/k}" fill="${c}" stroke-width="${1.5/k}"/>`)+
-  `<path class="hit" data-id="${f.id}" d="${f.d}" vector-effect="non-scaling-stroke"/>`}).join('');
+  `<path class="hit" data-id="${f.id}" d="${f.d}" vector-effect="non-scaling-stroke"/>`}).join(''));
  svg.classList.toggle('sel',!!sel);svg.classList.toggle('paysmode',!!pays);
- $('arcs').innerHTML=pays&&PAYS[pays]?.ll?arcsSVG(k):(ARCS=[],'');landClasses();renderPaysTable();
+ setHTML($('arcs'),pays&&PAYS[pays]?.ll?arcsSVG(k,sel?null:dots):(ARCS=[],''));setDots(dots);landClasses();renderPaysTable();
  renderInfra(k);
  const cg=$('cps');
- cg.innerHTML=showCP&&!pays?Object.keys(CP).filter(c=>through(c).some(vis)).map(c=>{const[x,y]=P(...W[c]);const right=!['MAL','LOM','BAB','GIB'].includes(c),dy={SUE:-6,ORM:16,BOS:-4}[c]??4;
-  return `<g class="cp${sel&&sel.cp===c?' on':''}" data-cp="${c}"><circle cx="${x}" cy="${y}" r="${6/k}" stroke-width="${2.5/k}"/><text x="${x+(right?10:-10)/k}" y="${y+dy/k}" font-size="${13/k}" stroke-width="${3.5/k}" text-anchor="${right?'start':'end'}">${esc(CP[c])}</text></g>`}).join(''):'';
+ setHTML(cg,showCP&&!pays?Object.keys(CP).filter(c=>through(c).some(vis)).map(c=>{const[x,y]=P(...W[c]);const right=!['MAL','LOM','BAB','GIB'].includes(c),dy={SUE:-6,ORM:16,BOS:-4}[c]??4;
+  return `<g class="cp${sel&&sel.cp===c?' on':''}" data-cp="${c}"><circle cx="${x}" cy="${y}" r="${6/k}" stroke-width="${2.5/k}"/><text x="${x+(right?10:-10)/k}" y="${y+dy/k}" font-size="${13/k}" stroke-width="${3.5/k}" text-anchor="${right?'start':'end'}">${esc(CP[c])}</text></g>`}).join(''):'');
  const vp=$('vp');vp.setAttribute('transform',`translate(${view.x},${view.y}) scale(${k})`);
  fig.classList.toggle('zoomed',k>1.01);
  renderPanel(list);syncHash();}
 
 function renderInfra(k){const on=x=>infOn.has(x.ty),is=x=>sel&&sel.inf===x.id?' on':'';
- $('cables').innerHTML=INF.filter(x=>x.ty==='cable'&&on(x)).map(x=>`<path class="cab${is(x)}" d="${x.d}" vector-effect="non-scaling-stroke"/><path class="hit" data-inf="${x.id}" d="${x.d}" vector-effect="non-scaling-stroke"/>`).join('');
+ setHTML($('cables'),INF.filter(x=>x.ty==='cable'&&on(x)).map(x=>`<path class="cab${is(x)}" d="${x.d}" vector-effect="non-scaling-stroke"/><path class="hit" data-inf="${x.id}" d="${x.d}" vector-effect="non-scaling-stroke"/>`).join(''));
  const mxp=Math.max(1,...INF.filter(x=>x.ty==='port').map(x=>x.v||0));
- $('infpts').innerHTML=INF.filter(x=>x.ty!=='cable'&&on(x)).map(x=>{const[cx,cy]=P(...x.ll);
+ setHTML($('infpts'),INF.filter(x=>x.ty!=='cable'&&on(x)).map(x=>{const[cx,cy]=P(...x.ll);
   if(x.ty==='port'){const r=(3+9*Math.sqrt((x.v||0)/mxp))/k;return `<circle class="port${is(x)}" data-inf="${x.id}" cx="${cx}" cy="${cy}" r="${r}" stroke-width="${1.5/k}"/>`;}
   if(x.ty==='canal'){const r=9/k;return `<path class="canal${sel&&sel.cp===x.cp?' on':''}" data-inf="${x.id}" d="M${cx},${cy-r}L${cx+r},${cy}L${cx},${cy+r}L${cx-r},${cy}Z" stroke-width="${2/k}"/>`;}
-  const r=6/k;return `<rect class="demo${is(x)}" data-inf="${x.id}" x="${cx-r}" y="${cy-r}" width="${2*r}" height="${2*r}" stroke-width="${1.5/k}"/>`;}).join('');}
+  const r=6/k;return `<rect class="demo${is(x)}" data-inf="${x.id}" x="${cx-r}" y="${cy-r}" width="${2*r}" height="${2*r}" stroke-width="${1.5/k}"/>`;}).join(''));}
 const infVal=x=>x.v==null?'':`${nf(x.v,x.v<100?2:0)} ${esc(ua(x.u))}`;
 const infSub=x=>ISEN?(x.ty==='cable'?`${x.v!=null?'design capacity · ':''}in service since ${esc(x.y)}`:x.ty==='port'?`containers handled in ${esc(x.y)}`:x.ty==='canal'?`ship transits · ${esc(x.y)}`:`ships broken up in ${esc(x.y)}`)
  :x.ty==='cable'?`${x.v!=null?'capacité théorique · ':''}en service depuis ${esc(x.y)}`:x.ty==='port'?`conteneurs manutentionnés en ${esc(x.y)}`:x.ty==='canal'?`passages de navires · ${esc(x.y)}`:`navires démolis en ${esc(x.y)}`;
@@ -268,10 +298,10 @@ function arcPath(a){const[p0,p1]=[PAYS[a.i].ll,PAYS[pays].ll];let A=P(...p0),B=P
  const dx=B[0]-A[0],dy=B[1]-A[1],L=Math.hypot(dx,dy)||1,h=Math.min(.22*L,100)*(.55+.22*Math.min(a.j||0,6));const cx=(A[0]+B[0])/2-dy/L*h,cy=(A[1]+B[1])/2+dx/L*h;
  return `M${A[0].toFixed(1)},${A[1].toFixed(1)}Q${cx.toFixed(1)},${cy.toFixed(1)} ${B[0].toFixed(1)},${B[1].toFixed(1)}`;}
 let ARCS=[];
-function arcsSVG(k){const d=pdat();if(!d)return '';ARCS=arcData(d);const mx=ARCS[0]?.v||1;
+function arcsSVG(k,dots){const d=pdat();if(!d)return '';ARCS=arcData(d);const mx=ARCS[0]?.v||1;
  /* ARCS est trié du plus gros au plus petit : les petits sont dessinés par-dessus et restent visibles */
  return ARCS.map((a,j)=>{const w=1.2+10*Math.sqrt(a.v/mx),dd=arcPath(a),c=bcol(a.code),end=a.dir==='export'?P(...PAYS[a.i].ll):null;
-  return `<path class="arc${a.ue?' ue':''}" d="${dd}" stroke="${c}" stroke-width="${w.toFixed(1)}" vector-effect="non-scaling-stroke"/><path class="arc anim" d="${dd}" stroke="var(--bg)" stroke-width="${Math.max(1,w*.3).toFixed(1)}" vector-effect="non-scaling-stroke"/>${end?`<circle class="dest" cx="${end[0]}" cy="${end[1]}" r="${(w/2+1.5)/k}" fill="${c}" stroke-width="${1.5/k}"/>`:''}<path class="hit" data-arc="${j}" d="${dd}" vector-effect="non-scaling-stroke"/>`}).join('')+
+  return `<path class="arc${a.ue?' ue':''}" d="${dd}" stroke="${c}" stroke-width="${w.toFixed(1)}" vector-effect="non-scaling-stroke"/>${dots?(dots.push({d:dd,c:'var(--bg)',w:Math.max(1,w*.3)}),''):''}${end?`<circle class="dest" cx="${end[0]}" cy="${end[1]}" r="${(w/2+1.5)/k}" fill="${c}" stroke-width="${1.5/k}"/>`:''}<path class="hit" data-arc="${j}" d="${dd}" vector-effect="non-scaling-stroke"/>`}).join('')+
   (()=>{const[x,y]=P(...PAYS[pays].ll);return `<circle class="me" cx="${x}" cy="${y}" r="${7/k}" stroke-width="${2.5/k}"/>`})();}
 function arcTip(a){const mir=IDX[pays]?.mir;
  return `${mir?'≈ ':''}${a.dir==='import'?`${nomP(a.i)} → ${nomP(pays)}`:`${nomP(pays)} → ${nomP(a.i)}`} · ${BIENS[a.code].n} · ${a.est?'≈ ':''}${eur(a.v)}${a.est?LG(' (pays d’origine)',' (country of origin)'):''}${a.ue?LG(' · pays de l’UE par où la marchandise est passée',' · EU country the goods passed through'):''}${mir?LG(' · estimation d’après les déclarations des partenaires',' · estimate from partners’ reports'):''}`;}
@@ -371,14 +401,15 @@ $('tbl').addEventListener('click',e=>{if(e.target.closest('a'))return;const r=e.
 let drag=null,moved=false;
 svg.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,vx:view.x,vy:view.y};moved=false;});
 addEventListener('pointermove',e=>{
- if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>4){moved=true;fig.classList.add('drag');}if(moved){view.x=drag.vx+dx;view.y=drag.vy+dy;clamp();$('vp').setAttribute('transform',`translate(${view.x},${view.y}) scale(${view.k})`);}tip.style.display='none';return;}
+ if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>4){moved=true;fig.classList.add('drag');}if(moved){view.x=drag.vx+dx;view.y=drag.vy+dy;clamp();$('vp').setAttribute('transform',`translate(${view.x},${view.y}) scale(${view.k})`);dcv.style.transform=`translate(${view.x-pv.x}px,${view.y-pv.y}px)`;}tip.style.display='none';return;}
  const h=e.target.closest&&e.target.closest('#map .hit, #map .cp, #map [data-inf], #map #land path');
  if(h){const t=h.dataset.id?F.find(f=>f.id===h.dataset.id):null;const ix=h.dataset.inf?INF.find(x=>x.id===h.dataset.inf):null;tip.textContent=ix?`${ix.n}${ix.v!=null?' · '+infVal(ix).replace(/&#39;/g,"'"):''} · ${TY[ix.ty].t.toLowerCase()}`:h.dataset.arc!=null?arcTip(ARCS[+h.dataset.arc]):h.dataset.iso?nomP(h.dataset.iso)+(IDX[h.dataset.iso]?(IDX[h.dataset.iso].mir?LG(' · estimation',' · estimate'):'')+LG(' · cliquez pour voir ce qui entre et sort',' · click to see what comes in and goes out'):''):t?`${t.a} → ${t.b} · ${C[t.c].n} · ${t.tr.map(k=>TR[k].n.split(' (')[0]).join(' + ')} · ≈ ${nf(t.mt)} ${MES[t.ms].u}`:CP[h.dataset.cp];tip.style.display='block';const x=Math.min(e.clientX+14,innerWidth-270);tip.style.left=x+'px';tip.style.top=(e.clientY+14)+'px';}else tip.style.display='none';});
-addEventListener('pointerup',()=>{drag=null;fig.classList.remove('drag');});
-addEventListener('pointercancel',()=>{drag=null;moved=false;fig.classList.remove('drag');});
+addEventListener('pointerup',()=>{if(drag&&moved)paintDots();drag=null;fig.classList.remove('drag');});
+addEventListener('pointercancel',()=>{if(drag)paintDots();drag=null;moved=false;fig.classList.remove('drag');});
 svg.addEventListener('click',e=>{if(moved){moved=false;return;}const ih=e.target.closest('[data-inf]');if(ih)return pickInf(ih.dataset.inf);const h=e.target.closest('.hit');if(h&&h.dataset.arc!=null){const a=ARCS[+h.dataset.arc];if(!a)return;if(pbien===a.code&&IDX[a.i])return setPays(a.i);pbien=a.code;return render();}if(h)return pick(h.dataset.id);const ld=e.target.closest('#land path');if(ld&&PAYS[ld.dataset.iso]){if(ld.dataset.iso===pays&&!sel)return;return setPays(ld.dataset.iso);}const c=e.target.closest('.cp');if(c)return pickCP(c.dataset.cp);if(sel)clear();});
 function clamp(){const{W:Wd,H:Hd}=dims,k=view.k;let a=Wd-k*cb.x1,b=-k*cb.x0;view.x=a>b?(a+b)/2:Math.min(b,Math.max(a,view.x));a=Hd-k*cb.y1;b=-k*cb.y0;view.y=a>b?(a+b)/2:Math.min(b,Math.max(a,view.y));}
-function zoomAt(f,cx,cy){const k0=view.k,k=Math.max(1,Math.min(8,k0*f));view.x=cx-(cx-view.x)*k/k0;view.y=cy-(cy-view.y)*k/k0;view.k=k;clamp();render();}
+function zoomAt(f,cx,cy){const k0=view.k,k=Math.max(1,Math.min(8,k0*f));view.x=cx-(cx-view.x)*k/k0;view.y=cy-(cy-view.y)*k/k0;view.k=k;clamp();$('vp').setAttribute('transform',`translate(${view.x},${view.y}) scale(${k})`);paintDots();if(!zraf)zraf=requestAnimationFrame(()=>{zraf=0;render();});}
+let zraf=0;
 $('zin').onclick=()=>zoomAt(1.6,dims.W/2,dims.H/2);$('zout').onclick=()=>zoomAt(1/1.6,dims.W/2,dims.H/2);$('zre').onclick=()=>draw();
 svg.addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey))return;e.preventDefault();const b=svg.getBoundingClientRect();zoomAt(e.deltaY<0?1.25:0.8,e.clientX-b.left,e.clientY-b.top);},{passive:false});
 addEventListener('keydown',e=>{if(e.key!=='Escape'||e.target===$('pq'))return;if(sel)clear();else if(pbien){pbien=null;render();}else if(pays)setPays(null);});
@@ -434,7 +465,7 @@ async function mapPNG(){
  cl.setAttribute('xmlns','http://www.w3.org/2000/svg');cl.setAttribute('width',W);cl.setAttribute('height',H);cl.removeAttribute('class');cl.setAttribute('style',`background:${bg}`);
  const img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(cl));await img.decode();
  const cv2=document.createElement('canvas');cv2.width=W*R;cv2.height=(H+hd+ft)*R;const x=cv2.getContext('2d');x.scale(R,R);
- x.fillStyle=bg;x.fillRect(0,0,W,H+hd+ft);x.drawImage(img,0,hd,W,H);
+ x.fillStyle=bg;x.fillRect(0,0,W,H+hd+ft);x.drawImage(img,0,hd,W,H);x.drawImage(dcv,0,hd,W,H);
  try{await document.fonts.ready}catch(e){}const fam='"Hanken Grotesk",system-ui,sans-serif';
  const fit=(t,w)=>{if(x.measureText(t).width<=w)return t;while(t.length>1&&x.measureText(t+'…').width>w)t=t.slice(0,-1);return t+'…';};
  x.fillStyle=ink;x.textBaseline='alphabetic';x.font=`700 30px ${fam}`;x.fillText('PhysFlow',pad,44);const bw=x.measureText('PhysFlow ').width;
@@ -467,6 +498,8 @@ shm.addEventListener('click',async e=>{const b=e.target.closest('[data-sh]');if(
 addEventListener('click',e=>{if(!shm.hidden&&!e.target.closest('#shareMenu,#shareBtn'))closeShare();});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!shm.hidden){closeShare();shb.focus();e.stopImmediatePropagation();}},true);
 
+/* la carte n'est pas à l'écran (on lit le tableau plus bas) : on arrête l'animation des flux */
+if('IntersectionObserver'in window)new IntersectionObserver(es=>{for(const e of es)fig.classList.toggle('still',!e.isIntersecting);loopDots();}).observe(fig);
 let lastW=0;const ro=new ResizeObserver(()=>{if(fig.clientWidth===lastW)return;lastW=fig.clientWidth;draw();});
 $('loading').remove();ro.observe(fig);draw();await applyHash();hashReady=true;syncHash();addEventListener('hashchange',()=>{if(location.hash!==lastHash)applyHash();});
 renderPanel(F.filter(f=>vis(f)&&(!pays||touch(f))).sort((a,b)=>width(b)-width(a)));
