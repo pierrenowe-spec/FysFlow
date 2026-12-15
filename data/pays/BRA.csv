@@ -165,9 +165,9 @@ produit,sens,partenaire,valeur,unite,tonnes,annee,source
 03,export,USA,207.05,M€,,2024,comtrade
 03,export,CHN,38.28,M€,,2024,comtrade
 03,export,HKG,21.21,M€,,2024,comtrade
+03,export,TWN,14.56,M€,,2024,comtrade
 03,export,AUS,6.93,M€,,2024,comtrade
 03,export,PER,6.01,M€,,2024,comtrade
-03,export,GAB,5.19,M€,,2024,comtrade
 2601,import,MONDE,6.35,M€,,2024,comtrade
 2601,import,ZAF,5.05,M€,28806,2024,comtrade
 2601,import,USA,1.26,M€,2163,2024,comtrade
@@ -240,9 +240,9 @@ produit,sens,partenaire,valeur,unite,tonnes,annee,source
 8517,import,CHN,2344.41,M€,,2024,comtrade
 8517,import,VNM,755.15,M€,2673,2024,comtrade
 8517,import,USA,336.54,M€,3205,2024,comtrade
+8517,import,TWN,113.37,M€,590,2024,comtrade
 8517,import,MEX,92.52,M€,381,2024,comtrade
 8517,import,MYS,81.36,M€,198,2024,comtrade
-8517,import,THA,64.04,M€,71,2024,comtrade
 8517,export,MONDE,212.67,M€,,2024,comtrade
 8517,export,USA,55.26,M€,258,2024,comtrade
 8517,export,MEX,42.55,M€,417,2024,comtrade
@@ -254,9 +254,9 @@ produit,sens,partenaire,valeur,unite,tonnes,annee,source
 8471,import,CHN,510.3,M€,10137,2024,comtrade
 8471,import,USA,402.45,M€,988,2024,comtrade
 8471,import,MEX,191.06,M€,820,2024,comtrade
+8471,import,TWN,106.7,M€,158,2024,comtrade
 8471,import,VNM,88.02,M€,392,2024,comtrade
 8471,import,MYS,66.35,M€,325,2024,comtrade
-8471,import,DEU,65.23,M€,63,2024,comtrade
 8471,export,MONDE,139.48,M€,638,2024,comtrade
 8471,export,USA,82.44,M€,59,2024,comtrade
 8471,export,PAN,20.91,M€,148,2024,comtrade
@@ -267,10 +267,10 @@ produit,sens,partenaire,valeur,unite,tonnes,annee,source
 8542,import,MONDE,5477.78,M€,2799,2024,comtrade
 8542,import,CHN,1559.03,M€,1676,2024,comtrade
 8542,import,KOR,1296.0,M€,140,2024,comtrade
+8542,import,TWN,1016.44,M€,227,2024,comtrade
 8542,import,VNM,700.08,M€,169,2024,comtrade
 8542,import,MYS,275.88,M€,260,2024,comtrade
 8542,import,SGP,191.7,M€,30,2024,comtrade
-8542,import,JPN,92.69,M€,66,2024,comtrade
 8542,export,MONDE,63.34,M€,42,2024,comtrade
 8542,export,VNM,26.22,M€,2,2024,comtrade
 8542,export,HKG,7.08,M€,6,2024,comtrade
